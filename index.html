@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Reparieren statt Wegwerfen</title>
+<meta name="claude:search" content="Reparatur-Hilfe und Lern-App auf Deutsch. Man wählt ein Gerät und ein Problem, beantwortet einfache Fragen und bekommt eine Anleitung mit Zeichnungen, Werkzeug, Dauer und Sicherheits-Check. Dazu Entscheidungshilfe Reparieren oder neu kaufen, Rechte-Check, Repair-Café-Tipps und Quiz. Dunkles Kacheldesign mit hellem Modus. Auch bekannt als Fehlersuche, Troubleshooting oder Heimwerker-Ratgeber.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05080d">
+<meta name="description" content="Fehler finden und einfach selbst reparieren: 10 Geräte, einfache Fragen, Zeichnungen Schritt für Schritt, deine Rechte und Repair-Cafés.">
+<link rel="canonical" href="https://reparieren.kompassapps.de/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reparieren">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Reparieren statt Wegwerfen">
+<meta property="og:description" content="Fehler finden und einfach selbst reparieren: 10 Geräte, einfache Fragen, Zeichnungen Schritt für Schritt, deine Rechte und Repair-Cafés.">
+<meta property="og:url" content="https://reparieren.kompassapps.de/">
+<meta property="og:image" content="https://reparieren.kompassapps.de/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Inter";src:url(schrift/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url(schrift/jetbrains-mono.woff2) format("woff2");font-weight:100 800;font-display:swap}
+:root{--bg:#05080d;--card:#0f1620;--card2:#0b1118;--line:#1b2532;--txt:#dfe6ef;--mut:#93a0b2;
+ --grn:#1fcf8f;--red:#f5706d;--gold:#f5c542;--blue:#4c9aff;--lila:#b388ff;--orange:#ff9f43;--tuerkis:#35cfd6;--acc:var(--grn);
+ --mono:"JetBrains Mono","JetBrains Mono Variable",ui-monospace,Consolas,monospace;--sans:"Inter","Inter Variable",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+html[data-thema=hell]{--bg:#f3f5f8;--card:#fff;--card2:#eef1f5;--line:#d3dae3;--txt:#111a26;--mut:#526072;
+ --grn:#08784f;--red:#c2322d;--gold:#8a6200;--blue:#1f65c4;--lila:#7544d6;--orange:#aa5200;--tuerkis:#07757b;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:14px}
+body{font:16px/1.55 var(--sans);background:var(--bg);color:var(--txt);padding:16px 16px 56px;min-height:100vh;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}h1:focus{outline:none}
+.weg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap{max-width:900px;margin:0 auto;position:relative}
+.oben{position:absolute;right:0;top:0;display:flex;gap:6px;align-items:center;z-index:3}
+.thema{height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:700 13px var(--mono);cursor:pointer}
+.zeile1{min-height:44px;display:flex;align-items:center;margin-bottom:16px;padding-right:170px}
+.meta,.nr{font:700 13px/1.4 var(--mono);color:var(--mut)}.kopf .meta,.nr{color:var(--acc);margin-bottom:4px}.zeile1 .meta{color:var(--mut)}
+.zurueck{display:inline-flex;align-items:center;min-height:44px;font:700 13px var(--mono);color:var(--txt);background:var(--card);border:1px solid var(--line);padding:0 14px;border-radius:12px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zurueck:hover,.thema:hover{border-color:var(--acc)}
+h1{font:800 clamp(26px,6.5vw,38px)/1.12 var(--mono);letter-spacing:-.02em;color:var(--acc);overflow-wrap:break-word;hyphens:auto;text-wrap:balance}
+h2{font:800 18px/1.3 var(--mono);margin:28px 0 12px}
+.sub{color:var(--mut);margin:10px 0 18px;max-width:62ch;font-size:17px}
+/* Kacheln */
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:680px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}.bento .k:first-child:not(.klein){grid-column:span 2;grid-row:span 1}.bento .k:nth-child(10):not(.klein){grid-column:span 1}.zwei2{grid-template-columns:1fr 1fr}}
+.k{position:relative;display:flex;flex-direction:column;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:176px;text-decoration:none;color:var(--txt);overflow:hidden;transition:border-color .2s}
+.k::before,.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--acc)}
+.k:hover,.lk:hover{border-color:var(--acc)}
+.sym{width:46px;height:46px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.k .sym{width:58px;height:58px;margin-bottom:4px}
+.kn{font:800 16px/1.25 var(--mono);color:var(--acc);overflow-wrap:break-word;hyphens:auto}
+.kd{color:var(--mut);font-size:14.5px;line-height:1.4;flex:1}
+.klein{min-height:150px}.klein .sym{width:42px;height:42px}
+.zwei2{margin-bottom:14px}.zwei2 .kn{font-size:14px}
+@media(max-width:480px){.zwei2{grid-template-columns:1fr}}
+@media(max-width:380px){.kn{font-size:14px}.k{padding:14px 12px}}
+.fort{display:flex;align-items:center;gap:8px;margin-top:6px}
+.bal{flex:1;height:6px;border-radius:9px;background:var(--card2);border:1px solid var(--line);overflow:hidden;display:block}
+.bal i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.kz{font:700 13px var(--mono)}
+.warn{display:flex;gap:14px;align-items:center;margin-top:14px;padding:16px;border-radius:20px;border:2px solid var(--red);background:color-mix(in srgb,var(--red) 10%,var(--card));color:var(--txt);text-decoration:none;--acc:var(--red)}
+.warn b{display:block}
+/* Suche */
+.suche{position:relative}
+input[type=search],input[type=number],input[type=date],select,textarea{width:100%;min-height:48px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px}
+#treffer a{display:block;padding:10px 14px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--txt)}
+#treffer:not(:empty){margin-top:8px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+#treffer a:hover{background:var(--card2)}#treffer span{display:block;color:var(--mut);font-size:14px}#treffer p{padding:12px 14px;color:var(--mut)}
+/* Listen */
+.liste{display:grid;gap:10px}
+@media(min-width:680px){.liste.zwei{grid-template-columns:1fr 1fr}}
+.lk{position:relative;display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 50px 14px 16px;text-decoration:none;color:var(--txt)}
+.lk b{display:block;font-size:17px;line-height:1.3}.lk .d{color:var(--mut);font-size:14.5px}
+.lk .ok{position:absolute;right:14px;top:14px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent}
+.lk.ges .ok{border-color:var(--grn);color:var(--grn)}
+.frage{border-left:4px solid var(--acc)}.pfeil{position:absolute;right:18px;top:50%;transform:translateY(-50%);font:800 26px var(--mono);color:var(--acc)}
+.lk .sym{float:left;margin-right:12px}.weg2{position:absolute;right:10px;top:12px}
+.schutz{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--grn) 11%,var(--card));border:1px solid color-mix(in srgb,var(--grn) 45%,transparent);margin-bottom:14px;--acc:var(--grn)}
+.schutz .sym{width:34px;height:34px}
+/* Karten */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;overflow:hidden}
+.t{font:800 15px/1.35 var(--mono);color:var(--acc);margin-bottom:6px;display:flex;align-items:center;gap:8px}.t .sym{width:24px;height:24px}
+.qk,.text,.stopp,.wz,.check,.form,.urt,.notiz,.erg{padding:18px 16px 16px}
+.q{margin:4px 0 10px;font:700 21px/1.3 var(--sans)}
+.hilfe{color:var(--mut);margin-bottom:12px;max-width:62ch}
+.gef{list-style:none;margin:0 0 14px}.gef li{padding:9px 0 9px 28px;border-bottom:1px solid var(--line);position:relative}.gef li::before{content:"!";position:absolute;left:2px;top:11px;width:18px;height:18px;border-radius:5px;background:var(--red);color:var(--bg);font:800 13px/18px var(--mono);text-align:center}
+.ant{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:52px;margin-bottom:9px;cursor:pointer;font-weight:500}
+.ant:hover:not(:disabled){border-color:var(--acc)}
+.ant.rot{border-color:var(--red)}.ant.gruen{border-color:var(--grn)}
+.ant.ri{border-color:var(--grn);background:color-mix(in srgb,var(--grn) 14%,var(--card));font-weight:700}.ant.fa{border-color:var(--red);background:color-mix(in srgb,var(--red) 13%,var(--card))}
+.frage+.ant{margin-top:0}.qk .frage{border:0;font-weight:700;font-size:19px;margin:8px 0 12px}
+.fakten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fakten div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}.fakten dt{color:var(--mut);font-size:13px}.fakten dd{font-weight:700;font-size:15px;line-height:1.35}
+@media(max-width:430px){.fakten{grid-template-columns:1fr}.fakten div{display:flex;justify-content:space-between;gap:12px}.fakten dd{text-align:right}}
+.pk{display:inline-flex;gap:3px;margin-right:4px}.pk i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--acc)}.pk i.an{background:var(--acc)}
+.wz ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}.wz li{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 11px;font-size:15px}
+.check{--acc:var(--grn);border:2px solid var(--grn)}.check p{margin-bottom:8px}
+.check label{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:48px}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--grn);flex:none}.check .btn{margin:14px 0 10px}
+.mini{color:var(--mut);font-size:14px}.fuss{color:var(--mut);font-size:14px;margin-top:26px;max-width:70ch}
+/* Zeichnung */
+.bild{display:block;width:100%;max-height:min(56vh,470px);background:var(--card2);stroke-linecap:round;stroke-linejoin:round}
+.bild .g{stroke:var(--txt);stroke-width:2.2;fill:var(--card)}.bild .m{stroke:var(--mut);stroke-width:1.5;fill:none}.bild .zart{opacity:.4}
+.bild .k{stroke:var(--gold);stroke-width:2.6;fill:none}.bild .w{stroke:var(--blue);stroke-width:2.6;fill:none}.bild .x{stroke:var(--red);stroke-width:2.8;fill:none}.bild .o{stroke:var(--grn);stroke-width:3;fill:none}
+.bild path.g{fill:none}.bild path.g[d$="Z"]{fill:var(--card)}
+.bild .k.f{fill:color-mix(in srgb,var(--gold) 40%,var(--card))}.bild .w.f{fill:color-mix(in srgb,var(--blue) 40%,var(--card))}.bild .x.f{fill:color-mix(in srgb,var(--red) 45%,var(--card))}.bild .o.f{fill:color-mix(in srgb,var(--grn) 45%,var(--card))}
+.bild .dick{stroke-width:6}.bild .rohr{stroke-width:14;stroke:color-mix(in srgb,var(--mut) 75%,var(--card))}.bild .k.rohr{stroke:var(--gold)}.bild .strich{stroke-dasharray:6 5}
+.bild .sp{stroke:none;fill:var(--gold)}.bild .sp.w{fill:var(--blue)}.bild .sp.x{fill:var(--red)}.bild .sp.o{fill:var(--grn)}
+.pille rect{fill:var(--card);stroke:var(--gold);stroke-width:1.4}.pille text{font:600 11px var(--sans);fill:var(--txt);stroke:none;text-anchor:middle}
+.bild .pille.k,.bild .pille.w,.bild .pille.x,.bild .pille.o{stroke:none}.pille.w rect{stroke:var(--blue)}.pille.x rect{stroke:var(--red)}.pille.o rect{stroke:var(--grn)}
+.bild.ohne .pille{display:none}
+.bild .neu{animation:auf .5s ease-out both}@keyframes auf{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.schritt{padding:16px 16px 6px;min-height:150px}.schritt b{display:block;font-size:19px;line-height:1.3;margin:2px 0 6px}.schritt p{max-width:66ch;font-size:16.5px}
+.strg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px 4px}.strg input{flex:1;min-width:90px;accent-color:var(--acc);height:32px}
+.b{background:var(--card2);border:1px solid var(--line);border-radius:11px;min-width:44px;height:44px;padding:0 8px;font:700 14px var(--mono);cursor:pointer}
+.b:hover,.b.an{border-color:var(--acc);color:var(--acc)}.b.an{background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.gruppe{display:flex;gap:6px;flex-wrap:wrap}.trenner{flex-basis:100%;height:0}
+.nav2{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.innen{padding:4px 14px 16px}
+.btn{flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:50px;background:color-mix(in srgb,var(--acc) 15%,var(--card));color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 65%,transparent);padding:10px 14px;border-radius:14px;font:700 15px/1.25 var(--mono);cursor:pointer;text-decoration:none}
+.card>.btn,.wrap main>.btn{width:100%}.btn:hover{border-color:var(--acc)}.btn.grau{background:var(--card);color:var(--txt);border-color:var(--line)}.btn:disabled{opacity:.42;cursor:default}
+.gr.btn{--acc:var(--grn)}.erg>b{font-size:19px}.erg #ergt{margin-top:12px}.gut{color:var(--grn);font-weight:700}#ergt p{margin-bottom:10px}
+.infos{display:grid;gap:10px;margin:14px 0}@media(min-width:680px){.infos{grid-template-columns:1fr 1fr}}
+.info{background:color-mix(in srgb,var(--acc) 7%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));border-radius:16px;padding:14px 16px}.info p{font-size:15.5px}
+.quelle{margin-top:8px;font-size:13px!important;color:var(--mut)}.quelle a{color:var(--mut);display:inline-block;padding:3px 0}
+.stopp{--acc:var(--red);border:2px solid var(--red)}ol{padding-left:24px}ol li{padding:6px 0}.wer{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.notiz label span{display:block;color:var(--mut);font-size:14.5px;margin-bottom:8px}.notiz textarea{resize:vertical;background:var(--card2);margin-bottom:10px;display:block}
+.form{display:grid;gap:14px}@media(min-width:680px){.form{grid-template-columns:1fr 1fr;align-items:start}.form .t,#rerg{grid-column:1/-1}}
+.form label>span:first-child{display:block;font-weight:600;margin-bottom:5px}.form small{color:var(--mut);font-size:13px}.form input,.form select{background:var(--card2)}
+.feld{display:flex;align-items:center;position:relative}.feld i{position:absolute;right:40px;font-style:normal;color:var(--mut);pointer-events:none}
+.urt{border:2px solid var(--acc)}.urt h2{margin:0 0 6px;font-size:23px;color:var(--acc)}.urt .btn{margin-top:12px}
+.vgl{margin:14px 0 10px;display:grid;gap:10px}.vgl div{display:grid;grid-template-columns:84px 1fr;gap:4px 10px;align-items:center}.vgl b{grid-column:2;font-size:15px}.bal.gr{height:18px}.neu2 i{background:var(--mut)}
+.text p{margin-bottom:8px;max-width:70ch}
+.erkl{border-radius:14px;padding:14px;margin:4px 0 12px;background:var(--card2);border:1px solid var(--line)}.erkl a{display:inline-block;padding:8px 0 0}
+.punkte{font:800 52px var(--mono);color:var(--acc)}.qk .liste{margin-bottom:14px}.qk h2{margin-top:16px}
+.wzg{margin:0}.wzg summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;min-height:52px}.wzg summary span{color:var(--mut);font-size:14px;white-space:nowrap}.wzg p{padding:0 16px 12px}.links{display:flex;flex-wrap:wrap;gap:4px 16px}.links a{padding:6px 0}
+/* Seitenleiste am PC */
+#leiste{display:none}
+@media(min-width:1040px){body{padding-left:326px}#leiste{display:block;position:fixed;left:0;top:0;bottom:0;width:300px;padding:18px 14px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto}}
+.marke{display:block;font:800 16px/1.25 var(--mono);color:var(--grn);text-decoration:none;margin-bottom:12px}#leiste input{background:var(--card2);margin-bottom:8px}
+.bh{display:block;font:700 13px var(--mono);color:var(--acc);text-decoration:none;margin:12px 0 2px;padding:4px 8px}.sl{display:flex;justify-content:space-between;gap:8px;color:var(--txt);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:14.5px;border:1px solid transparent}.sl:hover{background:var(--card2)}.sl.an{border-color:var(--grn);color:var(--grn)}.sl i{font-style:normal;color:var(--grn)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav id="leiste" aria-label="Alle Anleitungen"></nav>
+<div class="wrap">
+<div class="oben"><button class="thema" id="thema" aria-label="Hell, Dunkel oder Auto"></button></div>
+<main id="haupt"></main>
+</div>
+<script>
+{
+/* ===== Zeichen-Bausteine: jede Funktion gibt SVG-Text zurück. Fläche: 320 x 200 =====
+   Klassen: g Gegenstand · m leise Linie · k Akzent · w Wasser · x Gefahr · o gut · f Fläche */
+const r=(x,y,w,h,q=4,c="g")=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}"/>`;
+const c=(x,y,q,k="g")=>`<circle class="${k}" cx="${x}" cy="${y}" r="${q}"/>`;
+const l=(d,k="m")=>`<path class="${k}" d="${d}"/>`;
+const pf=(x1,y1,x2,y2,k="k")=>{const w=Math.atan2(y2-y1,x2-x1),s=8,p=a=>`${(x2-s*Math.cos(w+a)).toFixed(1)},${(y2-s*Math.sin(w+a)).toFixed(1)}`;
+ return `<path class="${k} pf" d="M${x1} ${y1}L${x2} ${y2}"/><polygon class="${k} sp" points="${x2},${y2} ${p(.5)} ${p(-.5)}"/>`};
+const pi=(x,y,t,k="k")=>{const w=t.length*6.1+16;x=Math.max(w/2+3,Math.min(317-w/2,x));y=Math.max(12,Math.min(188,y));
+ return `<g class="pille ${k}"><rect x="${(x-w/2).toFixed(1)}" y="${y-10}" width="${w.toFixed(1)}" height="20" rx="10"/><text x="${x.toFixed(1)}" y="${y+4}">${t}</text></g>`};
+const nein=(x,y,s=9)=>l(`M${x-s} ${y-s}L${x+s} ${y+s}M${x+s} ${y-s}L${x-s} ${y+s}`,"x");
+const ja=(x,y,s=1)=>l(`M${x-9*s} ${y}l${6*s} ${7*s}l${12*s} ${-14*s}`,"o");
+const tropf=(x,y,s=1)=>l(`M${x} ${y}c${5*s} ${7*s} ${6*s} ${9*s} ${6*s} ${12*s}a${6*s} ${6*s} 0 0 1 ${-12*s} 0c0 ${-3*s} ${s} ${-5*s} ${6*s} ${-12*s}z`,"w f");
+/* Stecker neben der Dose */
+const stecker=(x,y)=>r(x,y,34,34,6)+c(x+17,y+17,12,"m")+c(x+12,y+17,1.6)+c(x+22,y+17,1.6)+r(x+52,y+9,20,16,4)+l(`M${x+52} ${y+13}h-7M${x+52} ${y+21}h-7M${x+72} ${y+17}h14`,"g")+nein(x+43,y+38,5);
+/* Geräte */
+const WM=()=>r(100,20,120,164,8)+l("M100 48H220M112 34H142")+c(200,34,6)+c(160,104,36)+c(160,104,26,"m")+r(108,156,28,18,3)+r(106,184,12,5,1)+r(202,184,12,5,1);
+const SM=()=>r(60,16,200,156,8)+l("M60 60H260","m")+l("M84 60V44M104 60V44M124 60V44M144 60V44M164 60V44M184 60V44M204 60V44M224 60V44","m")+l("M80 118H240V98H80Z","m")+r(100,132,120,8,4)+c(160,136,7)+r(142,156,36,14,4);
+const KS=()=>r(105,10,110,176,8)+l("M105 66H215")+l("M116 36V54M116 80V112","g")+r(112,186,12,5,1)+r(196,186,12,5,1);
+const KI=()=>r(70,10,180,176,8)+r(82,20,156,156,4,"m")+l("M82 62H238M82 102H238M82 140H238");
+const SS=()=>r(40,104,104,56,24)+c(62,164,14)+c(128,164,12)+l("M144 122C200 70 210 60 238 64","g dick")+l("M238 64L276 158","g dick")+r(246,156,62,14,6);
+const RAD=(x=160,y=100,q=78)=>c(x,y,q)+c(x,y,q-11,"m")+c(x,y,7)+l([0,1,2,3,4,5].map(i=>{const w=i*Math.PI/6;return `M${(x-(q-11)*Math.cos(w)).toFixed(1)} ${(y-(q-11)*Math.sin(w)).toFixed(1)}L${(x+(q-11)*Math.cos(w)).toFixed(1)} ${(y+(q-11)*Math.sin(w)).toFixed(1)}`}).join(""),"m");
+const KET=()=>c(220,96,40)+c(220,96,7)+l("M220 96L258 140","g dick")+c(84,104,20)+c(84,104,5)+l("M84 84L220 56M84 124L220 136","g strich");
+const HA=(x=122,y=12)=>r(x,y,76,168,12)+r(x+6,y+14,64,138,4,"m")+c(x+38,y+160,3,"m")+r(x+28,y+5,20,3,1.5,"m");
+const LA=()=>r(84,14,152,98,8)+r(92,22,136,82,3,"m")+l("M66 176L84 116H236L254 176Z","g")+l("M84 128H236M80 142H240M76 156H244","m");
+const HN=()=>l("M96 184V98C96 62 190 56 194 100V112H172V102C168 84 124 86 122 104V184Z","g")+r(84,184,150,6,2)+l("M108 76V58M88 54H132","g dick");
+const E1=()=>r(120,92,40,96,6)+l("M158 112L232 126V142L158 136Z","g")+l("M122 92C122 72 158 72 158 92Z","g")+l("M140 78L196 50","g dick")+r(84,186,130,5,2);
+const nadel=(x,y,w=0)=>`<g transform="translate(${x} ${y}) rotate(${w})">`+l("M0 0L34 -34","k")+c(31,-31,2.4,"m")+"</g>";
+const STOFF=()=>r(40,30,240,140,6)+l("M40 58H280M40 86H280M40 114H280M40 142H280M80 30V170M120 30V170M160 30V170M200 30V170M240 30V170","m zart");
+
+/* ===== Gerätesymbole 48 x 48 ===== */
+const SYM={
+ waschmaschine:'<rect x="8" y="5" width="32" height="38" rx="4"/><path d="M8 14h32M13 9.5h7"/><circle cx="34" cy="9.5" r="1.5"/><circle cx="24" cy="28" r="10"/><path d="M15 29c3-3 6 2 9 0s6-3 9 0"/>',
+ spuelmaschine:'<rect x="6" y="5" width="36" height="38" rx="4"/><path d="M6 13h36M12 9h8"/><circle cx="17" cy="28" r="7"/><circle cx="31" cy="28" r="7"/><path d="M10 39h28"/>',
+ kuehlschrank:'<rect x="11" y="3" width="26" height="40" rx="4"/><path d="M11 17h26M16 8v5M16 22v9M15 43v3M33 43v3"/>',
+ staubsauger:'<rect x="4" y="24" width="24" height="14" rx="7"/><circle cx="10" cy="39" r="4"/><circle cx="23" cy="39" r="3.5"/><path d="M26 27C32 10 36 8 38 12l4 26M34 42h12v-4H36z"/>',
+ fahrrad:'<circle cx="11" cy="32" r="8.5"/><circle cx="37" cy="32" r="8.5"/><path d="M11 32l8-15h13l5 15M19 17l6 15h-14M25 32l8-15M31 10h5M32 17l-1-7M15 13h7"/>',
+ handy:'<rect x="13" y="3" width="22" height="42" rx="5"/><path d="M21 8h6M27 15l-5 7 5 4-5 8"/><path d="M21 40h6"/>',
+ laptop:'<rect x="9" y="8" width="30" height="21" rx="3"/><path d="M3 39l5-7h32l5 7zM20 36h8"/>',
+ wasserhahn:'<path d="M6 40V22C6 10 34 8 34 22v4h-8v-3c-1-5-12-5-12 1v16zM10 12V7M5 6h11"/><path d="M30 32c3 4 3.500 5.500 3.500 7a3.500 3.500 0 0 1-7 0c0-1.500.500-3 3.500-7z"/>',
+ moebel:'<path d="M14 4v22h20V4M14 10h20M14 16h20M12 26h24v5H12zM14 31v14M34 31v14M14 38h20"/>',
+ kleidung:'<path d="M17 6L5 13l4 9 5-2v23h20V20l5 2 4-9-12-7c-2 5-12 5-14 0z"/><circle cx="24" cy="22" r="1.200"/><circle cx="24" cy="29" r="1.200"/><circle cx="24" cy="36" r="1.200"/>',
+ waage:'<path d="M24 6v36M14 42h20M8 13h32M8 13L3 27h10zM40 13l-5 14h10z"/>',
+ recht:'<path d="M24 4l17 6v12c0 11-7 18-17 22C14 40 7 33 7 22V10z"/><path d="M16 23l6 6 11-12"/>',
+ cafe:'<path d="M8 18h26v13a9 9 0 0 1-9 9h-8a9 9 0 0 1-9-9zM34 22h4a5 5 0 0 1 0 11h-4M15 6c-3 4 3 4 0 8M24 6c-3 4 3 4 0 8"/>',
+ stopp:'<path d="M16 4h16l12 12v16L32 44H16L4 32V16z"/><path d="M24 13v14M24 33v2"/>',
+ kiste:'<rect x="4" y="17" width="40" height="24" rx="4"/><path d="M16 17v-6h16v6M4 27h40M20 24h8v7h-8z"/>',
+ quiz:'<circle cx="24" cy="24" r="20"/><path d="M17 19c0-9 14-9 14 0 0 5-7 5-7 10M24 34v2"/>',
+ buch:'<path d="M24 11C18 6 10 6 5 8v31c6-2 13-2 19 3 6-5 13-5 19-3V8c-5-2-13-2-19 3zM24 11v31"/>',
+ herz:'<path d="M24 42C8 30 4 22 6 14c3-9 14-9 18 0 4-9 15-9 18 0 2 8-2 16-18 28z"/>'
+};
+const sym=(n)=>`<svg class="sym" viewBox="0 0 48 48" aria-hidden="true">${SYM[n]}</svg>`;
+
+/* ===== Inhalte. Einzige Quelle für App, Quiz und später Shorts. ===== */
+const GERAETE=[
+ {id:"waschmaschine",n:"Waschmaschine",f:"blue",d:"Pumpt nicht ab, läuft aus, wackelt oder riecht.",gef:"strom",schutz:"Stecker ziehen und Wasserhahn zudrehen."},
+ {id:"spuelmaschine",n:"Spülmaschine",f:"tuerkis",d:"Geschirr bleibt schmutzig, Wasser steht, startet nicht.",gef:"strom",schutz:"Stecker ziehen und Wasserhahn zudrehen."},
+ {id:"kuehlschrank",n:"Kühlschrank",f:"lila",d:"Kühlt schlecht, vereist oder hat eine Pfütze.",gef:"strom",schutz:"Stecker ziehen. Nie mit spitzen Dingen ans Eis."},
+ {id:"staubsauger",n:"Staubsauger",f:"gold",d:"Saugt schwach, geht aus oder die Bürste steht.",gef:"strom",schutz:"Stecker ziehen oder Akku herausnehmen."},
+ {id:"fahrrad",n:"Fahrrad",f:"grn",d:"Platter Reifen, Kette, Bremse, Schaltung.",gef:"rad",schutz:"Rad sicher hinstellen. Beim E-Bike den Akku herausnehmen."},
+ {id:"handy",n:"Handy",f:"orange",d:"Lädt nicht, Akku schnell leer, nass oder langsam.",gef:"akku",schutz:"Ausschalten und Ladekabel abziehen."},
+ {id:"laptop",n:"Laptop",f:"blue",d:"Geht nicht an, wird heiß und laut, ist langsam.",gef:"akku",schutz:"Ausschalten und Netzteil abziehen."},
+ {id:"wasserhahn",n:"Wasserhahn",f:"tuerkis",d:"Tropft, spritzt oder läuft nur noch schwach.",gef:"wasser",schutz:"Wasser abdrehen, bevor du etwas löst."},
+ {id:"moebel",n:"Möbel",f:"gold",d:"Tür hängt schief, Schublade klemmt, Stuhl wackelt.",gef:null,schutz:"Möbel leer räumen und gegen Kippen sichern."},
+ {id:"kleidung",n:"Kleidung",f:"red",d:"Knopf ab, Naht offen, Loch oder Reißverschluss.",gef:null,schutz:"Nadeln zählen und danach wegräumen."}
+];
+
+/* Gefahrenfrage vor jeder Fehlersuche */
+const GEFAHR={
+ strom:{q:"Siehst oder merkst du eins davon?",l:["Rauch, Brandgeruch oder Funken","Kabel oder Stecker ist beschädigt oder verschmort","Es kribbelt beim Anfassen","Die Sicherung oder der FI-Schalter fliegt heraus","Wasser läuft an Stecker, Kabel oder Steckdose"],z:"!strom"},
+ akku:{q:"Siehst oder merkst du eins davon?",l:["Gehäuse ist gewölbt oder das Display steht hoch","Der Akku ist dicker geworden","Es riecht süßlich, scharf oder verbrannt","Das Gerät wird sehr heiß, ohne dass du es benutzt","Es raucht oder zischt"],z:"!akku"},
+ wasser:{q:"Siehst du eins davon?",l:["Wasser spritzt oder läuft stark","Wasser kommt aus der Wand oder aus einem festen Rohr","Wasser läuft an eine Steckdose oder Lampe","Das Absperrventil lässt sich nicht zudrehen oder tropft"],z:"!wasser"},
+ rad:{q:"Siehst du eins davon?",l:["Riss oder Delle im Rahmen, in der Gabel oder am Lenker","Das Rad hatte einen Sturz und etwas ist verbogen","Der Akku vom E-Bike ist beschädigt, gewölbt oder sehr heiß"],z:"!rad"}
+};
+
+/* Stopp-Seiten: hier gibt es bewusst KEINE Anleitung */
+const STOPP={
+ strom:{t:"Hier droht Stromschlag oder Brand",w:"Bei Rauch, Funken, Kribbeln oder einem kaputten Kabel ist Selbermachen lebensgefährlich.",so:["Das Gerät nicht mehr anfassen und nicht mehr einschalten.","Schalte die Sicherung für den Raum aus, wenn du sie gefahrlos erreichst.","Zieh den Stecker nur, wenn alles trocken und unbeschädigt ist.","Bei Feuer oder dichtem Rauch: raus, Tür zu, 112 anrufen."],wer:"Kundendienst des Herstellers oder ein Elektro-Fachbetrieb"},
+ akku:{t:"Akku-Gefahr: nicht öffnen, nicht laden",w:"Ein aufgeblähter oder beschädigter Akku kann plötzlich brennen. Das ist keine Arbeit für zu Hause.",so:["Gerät ausschalten und sofort vom Ladekabel trennen.","Nicht drücken, nicht biegen, nicht aufstechen, nicht öffnen.","Auf eine Unterlage legen, die nicht brennt, zum Beispiel Fliesen oder Stein. Weg von Papier, Bett und Vorhang.","Nicht in den Hausmüll und nicht per Post verschicken. Ruf vor dem Transport beim Händler oder Wertstoffhof an.","Bei Rauch oder Zischen: raus aus dem Raum und 112 anrufen."],wer:"Fachwerkstatt, Händler oder Wertstoffhof (vorher anrufen)"},
+ netzteil:{t:"Netzteil nie öffnen, sondern tauschen",w:"In Netzteilen und Ladegeräten bleibt Spannung gespeichert, auch wenn der Stecker gezogen ist.",so:["Netzteil aus der Steckdose ziehen und nicht mehr benutzen.","Nicht aufschrauben, nicht aufhebeln, nicht mit Klebeband flicken.","Ein passendes Netzteil besorgen: Stecker und Volt müssen stimmen, Watt mindestens so hoch wie beim alten.","Das alte Netzteil zum Elektroschrott bringen."],wer:"Hersteller oder Fachhandel für ein passendes Ersatz-Netzteil"},
+ innen:{t:"Der Fehler sitzt im Inneren",w:"Pumpe, Motor, Heizung oder Elektronik liegen hinter der Verkleidung. Dort gibt es Teile mit Netzspannung.",so:["Stecker ziehen, bei Wasser-Geräten auch den Hahn zudrehen.","Gehäuse geschlossen lassen.","Modellnummer vom Typenschild und das Fehlerbild aufschreiben.","Einen Kostenvoranschlag holen und mit der Entscheidungshilfe vergleichen."],wer:"Kundendienst oder freie Fachwerkstatt"},
+ dose:{t:"Steckdose, Sicherung, feste Leitung",w:"Arbeiten an der festen Elektroinstallation dürfen nur Fachleute machen.",so:["Die Steckdose nicht mehr benutzen und nicht aufschrauben.","Fliegt eine Sicherung immer wieder heraus: nicht ständig neu einschalten.","Zur Miete? Sag sofort der Vermietung Bescheid."],wer:"Elektro-Fachbetrieb"},
+ kaelte:{t:"Der Kühlkreislauf braucht Fachleute",w:"Im Kühlkreislauf steckt Kältemittel unter Druck. Es kann brennbar sein.",so:["Nichts anbohren, nicht am Kompressor oder an den Rohren arbeiten.","Riecht oder zischt es: nichts ein- oder ausschalten, keine Flamme, Fenster auf und Raum verlassen.","Lebensmittel umräumen und das Alter des Geräts notieren.","Lass dir den Preis vorher nennen. Diese Reparatur ist oft teuer."],wer:"Kundendienst oder Kältetechnik-Fachbetrieb"},
+ wasser:{t:"Das ist Arbeit für die Installation",w:"An festen Rohren und Eckventilen kann ein kleiner Fehler einen großen Wasserschaden machen.",so:["Haupthahn der Wohnung zudrehen.","Wasser aufwischen und Eimer unterstellen.","Läuft Wasser an Strom: Sicherung ausschalten und nichts anfassen.","Zur Miete? Sofort der Vermietung melden."],wer:"Sanitär-Fachbetrieb, bei Miete über die Vermietung"},
+ rad:{t:"So nicht mehr fahren",w:"Risse und verbogene Teile können beim Fahren brechen. Ein beschädigter E-Bike-Akku kann brennen.",so:["Das Rad schieben und stehen lassen.","Rahmen, Gabel und Lenker nicht selbst biegen oder kleben.","E-Bike-Akku nicht laden und nicht öffnen.","Raucht oder zischt der Akku: Abstand halten und 112 anrufen."],wer:"Fahrradwerkstatt"},
+ bremse:{t:"Diese Bremse gehört in die Werkstatt",w:"Eine Bremse mit Flüssigkeit (hydraulisch) muss dicht und ohne Luft sein. Fehler merkst du erst beim Bremsen.",so:["Mit dieser Bremse nicht mehr fahren.","Bremsscheibe nicht mit Öl oder den Fingern berühren.","Bremshebel nicht ziehen, wenn das Rad ausgebaut ist."],wer:"Fahrradwerkstatt"},
+ display:{t:"Display oder Akku tauschen lassen",w:"Display und Akku sind oft verklebt. Beim Aufhebeln kann der Akku verletzt werden und brennen.",so:["Daten sichern, solange das Handy noch geht.","Bei gesplittertem Glas eine Folie aufkleben, damit du dich nicht schneidest.","Zwei Preise vergleichen: Hersteller und freie Werkstatt.","Fragen: Welches Ersatzteil? Wie lange Garantie auf die Arbeit?"],wer:"Hersteller-Service oder Handy-Werkstatt"},
+ laptop:{t:"Laptop zur Werkstatt bringen",w:"Im Laptop sitzen Akku und empfindliche Elektronik dicht beieinander.",so:["Netzteil abziehen.","Nicht auf Verdacht Teile kaufen.","Sag gleich dazu, ob deine Daten gesichert sind.","Frag, ob die Festplatte notfalls ausgelesen werden kann."],wer:"Computer-Werkstatt oder Repair-Café"},
+ schneider:{t:"Lieber zur Schneiderei",w:"Ein ganzer Reißverschluss, Leder, Futter oder feiner Strick brauchen Übung und eine passende Maschine.",so:["Kleidungsstück waschen, bevor du es abgibst.","Lose Teile und Ersatzknöpfe mitnehmen.","Preis vorher nennen lassen."],wer:"Änderungsschneiderei, Schuhmacher (bei Leder) oder Nähcafé"},
+ holz:{t:"Hier hilft die Tischlerei",w:"Gebrochene tragende Teile halten mit einfachem Kleben oft nicht. Dann droht ein Sturz.",so:["Das Möbel nicht mehr belasten.","Alle Bruchstücke aufheben.","Foto machen und nach einem Preis fragen.","Fehlt nur ein Beschlag? Viele Möbelhäuser schicken Ersatzteile."],wer:"Tischlerei oder Repair-Café"}
+};
+
+const SICHER={
+ strom:"Der Stecker ist gezogen.",hahn:"Der Wasserhahn am Gerät ist zugedreht.",kalt:"Gerät und Wasser sind abgekühlt.",trocken:"Hände und Boden sind trocken.",
+ haupt:"Das Wasser ist abgedreht (Eckventil oder Haupthahn) und der Hahn einmal geöffnet: Es kommt nichts mehr.",
+ aus:"Das Gerät ist ganz aus und hängt nicht am Ladekabel.",akkuok:"Der Akku ist nicht gewölbt, nicht heiß und riecht nicht.",sakku:"Stecker gezogen oder Akku herausgenommen.",
+ stand:"Das Rad steht fest und kann nicht umfallen.",ebike:"Beim E-Bike: ausgeschaltet und Akku herausgenommen.",kipp:"Das Möbel ist leer und kann nicht kippen.",
+ nadel:"Gutes Licht, keine Kinder oder Tiere in der Nähe der Nadeln.",luft:"Fenster offen, keine Flamme in der Nähe.",daten:"Wichtige Daten sind gesichert.",stopfen:"Der Abfluss ist zu, damit nichts hineinfällt."
+};
+
+/* Fehlersuche: F(Frage, Hilfe, [[Antwort, Ziel]…]). Ziel = nächste Frage, Anleitung "id" oder Stopp "!id" */
+const F=(q,h,a)=>({q,h,a});
+const PROBLEME=[
+ {id:"wm-pumpt",g:"waschmaschine",t:"Wasser bleibt in der Trommel",f:F("Hörst du beim Abpumpen ein Brummen?","Starte das Programm „Abpumpen“ und hör unten rechts oder links hin.",[["Ja, es brummt, aber das Wasser bleibt","flusensieb"],["Ja, und ein wenig Wasser läuft ab","ablauf"],["Nein, es ist ganz still",F("Wann hast du das Flusensieb zuletzt gereinigt?","Das Flusensieb sitzt meist unten vorne hinter einer Klappe.",[["Noch nie oder lange her","flusensieb"],["Erst vor Kurzem","!innen"]])]])},
+ {id:"wm-aus",g:"waschmaschine",t:"Wasser läuft aus",f:F("Wo kommt das Wasser heraus?","Wisch alles trocken. Dann siehst du, wo es neu nass wird.",[["Vorne an der Tür","tuer"],["Oben an der Waschmittel-Schublade","fach"],["Unten vorne an der Klappe","flusensieb"],["Hinten an einem Schlauch","zulauf"],["Von unten, ich sehe die Stelle nicht","!innen"]])},
+ {id:"wm-kein",g:"waschmaschine",t:"Es kommt kein Wasser",f:F("Ist der Wasserhahn an der Maschine ganz offen?","Dreh ihn gegen den Uhrzeigersinn auf. Ist der Schlauch geknickt?",[["Er war zu oder der Schlauch geknickt","zulauf"],["Er ist offen und der Schlauch liegt gut","zulauf"],["Der Hahn lässt sich nicht drehen","!wasser"]])},
+ {id:"wm-wackelt",g:"waschmaschine",t:"Sie wackelt und ist laut",f:F("Wann ist es laut?","",[["Nur beim Schleudern","fuesse"],["Neue oder umgezogene Maschine wandert durchs Zimmer","fuesse"],["Es klappert metallisch, wie eine Münze","flusensieb"],["Es kreischt oder mahlt immer","!innen"]])},
+ {id:"wm-riecht",g:"waschmaschine",t:"Sie riecht muffig",f:F("Woher kommt der Geruch?","Riecht es verbrannt? Dann geh zurück und wähle die Gefahrenseite.",[["Aus der Trommel oder Wäsche","geruch"],["Aus der Waschmittel-Schublade","fach"],["Unten aus der Klappe","flusensieb"]])},
+ {id:"wm-start",g:"waschmaschine",t:"Sie startet nicht",f:F("Leuchtet etwas an der Maschine?","",[["Nein, alles ist dunkel","start"],["Ja, aber sie läuft nicht los",F("Rastet die Tür mit einem Klick ein?","Prüfe auch: Kindersicherung oder Startzeit eingestellt?",[["Nein","tuer"],["Ja, Kindersicherung und Startzeit sind aus","!innen"]])]])},
+
+ {id:"sm-schmutz",g:"spuelmaschine",t:"Geschirr wird nicht sauber",f:F("Wie sieht das Geschirr aus?","",[["Essensreste kleben noch dran",F("Drehen sich die Sprüharme frei?","Bei ausgeschalteter Maschine mit dem Finger anstoßen.",[["Ja","smsieb"],["Nein oder nur schwer","arme"],["Weiß nicht","arme"]])],["Weiße Flecken oder Belag","salz"],["Sandige Krümel","smsieb"]])},
+ {id:"sm-steht",g:"spuelmaschine",t:"Wasser steht unten drin",f:F("Läuft das Spülbecken in der Küche gut ab?","Oft hängen beide am selben Abfluss.",[["Ja","smsieb"],["Nein, auch dort staut es sich","siphon"]])},
+ {id:"sm-start",g:"spuelmaschine",t:"Sie startet nicht",f:F("Leuchtet etwas am Bedienfeld?","",[["Nein, alles ist dunkel","start"],["Ja, aber es kommt kein Wasser","zulauf"],["Ja, die Tür schließt nicht richtig","smtuer"],["Ja, sonst ist alles normal","!innen"]])},
+
+ {id:"ks-warm",g:"kuehlschrank",t:"Er kühlt schlecht",f:F("Geht das Licht innen an?","",[["Nein","start"],["Ja",F("Siehst du eine dicke Eisschicht?","Schau an die Rückwand und ins Gefrierfach.",[["Ja, dickes Eis","abtauen"],["Nein",F("Halte ein Blatt Papier in die Tür und schließ sie. Hält es fest?","Zieh vorsichtig am Papier. Mach das an mehreren Stellen.",[["Nein, es rutscht heraus","ksdicht"],["Ja, es hält","ksstaub"]])]])]])},
+ {id:"ks-eis",g:"kuehlschrank",t:"Er vereist schnell",f:F("Schließt die Tür dicht?","Papier in die Tür klemmen und daran ziehen.",[["Nein, das Papier rutscht","ksdicht"],["Ja, alles dicht","abtauen"]])},
+ {id:"ks-pfuetze",g:"kuehlschrank",t:"Wasser im oder unter dem Kühlschrank",f:F("Wo ist das Wasser?","",[["Innen, unten am Gemüsefach","rinne"],["Außen auf dem Boden",F("Hast du gerade abgetaut oder war der Strom weg?","",[["Ja","abtauen"],["Nein","rinne"]])]])},
+ {id:"ks-laut",g:"kuehlschrank",t:"Er brummt laut",f:F("Wird es leiser, wenn du mit der Hand leicht gegen die Seite drückst?","Etwas Brummen und Gluckern ist normal.",[["Ja","kslaut"],["Nein, es brummt weiter","ksstaub"],["Es klackt immer wieder und kühlt nicht","!kaelte"]])},
+
+ {id:"ss-schwach",g:"staubsauger",t:"Er saugt schwach",f:F("Nimm das Rohr ab. Saugt es direkt am Schlauch stark?","So findest du heraus, wo es klemmt.",[["Ja, dort saugt er stark","rohr"],["Nein, auch dort schwach","beutel"],["Weiß nicht","beutel"]])},
+ {id:"ss-aus",g:"staubsauger",t:"Er geht nach kurzer Zeit aus",f:F("Was für ein Staubsauger ist es?","",[["Mit Kabel. Er wird warm und geht aus","filter"],["Mit Akku. Er ist frisch geladen und schnell leer","filter"],["Der Akku ist sehr heiß oder gewölbt","!akku"]])},
+ {id:"ss-start",g:"staubsauger",t:"Er geht gar nicht an",f:F("Was für ein Staubsauger ist es?","",[["Mit Kabel","start"],["Mit Akku, das Ladegerät leuchtet nicht","!netzteil"],["Mit Akku, geladen, aber keine Reaktion","!innen"]])},
+ {id:"ss-buerste",g:"staubsauger",t:"Die Bürste dreht sich nicht",f:F("Sind Haare oder Fäden um die Walze gewickelt?","Erst Stecker ziehen oder Akku herausnehmen, dann schauen.",[["Ja","buerste"],["Nein, sie ist sauber und steht trotzdem","!innen"]])},
+ {id:"ss-riecht",g:"staubsauger",t:"Die Luft riecht schlecht",f:F("Wonach riecht es?","",[["Muffig oder nach Staub","filter"],["Verbrannt","!strom"]])},
+
+ {id:"fa-platt",g:"fahrrad",t:"Der Reifen ist platt",f:F("Hält die Luft nach dem Aufpumpen?","",[["Nein, sie geht gleich wieder raus","flicken"],["Sie hält ein paar Tage","flicken"],["Der Mantel hat einen großen Riss","mantel"]])},
+ {id:"fa-kette",g:"fahrrad",t:"Probleme mit der Kette",f:F("Was macht die Kette?","",[["Sie ist abgesprungen","ketteab"],["Sie quietscht oder ist rostig","kette"],["Sie springt beim Treten durch",F("Wie alt ist die Kette?","",[["Mehr als 3.000 km oder weiß nicht","!rad2"],["Ziemlich neu","schaltung"]])]])},
+ {id:"fa-bremse",g:"fahrrad",t:"Die Bremse macht Probleme",f:F("Welche Bremse hast du?","Schau, wo gebremst wird: außen an der Felge oder an einer Scheibe in der Mitte. Führt ein dünner Draht hin oder ein dicker Schlauch?",[["Felgenbremse mit Draht (Bowdenzug)","bremse"],["Scheibenbremse oder Schlauch mit Flüssigkeit","!bremse"],["Rücktritt oder weiß nicht","!bremse2"]])},
+ {id:"fa-schalt",g:"fahrrad",t:"Die Schaltung springt oder rattert",f:F("Ist dein Rad umgefallen und das Schaltwerk verbogen?","Schau von hinten: Kette und Schaltwerk sollen eine gerade Linie bilden.",[["Ja, es ist schief","!rad2"],["Nein, es ist gerade","schaltung"]])},
+
+ {id:"ha-laedt",g:"handy",t:"Es lädt nicht",f:F("Lädt es mit einem anderen Kabel und einem anderen Netzteil?","Probier beides aus. Meist ist das Kabel schuld.",[["Ja",F("Woran lag es?","",[["Am Kabel","kabel"],["Am Netzteil","!netzteil"]])],["Nein, es lädt mit keinem","buchse"],["Nur, wenn ich am Stecker wackle","buchse"]])},
+ {id:"ha-leer",g:"handy",t:"Der Akku ist schnell leer",f:F("Wie alt ist der Akku?","",[["Jünger als 2 Jahre","hakku"],["Älter als 2 Jahre",F("Hast du schon geschaut, welche App viel Strom braucht?","",[["Nein","hakku"],["Ja, hat nichts geholfen","!display"]])]])},
+ {id:"ha-display",g:"handy",t:"Das Display ist kaputt",f:F("Was ist zu sehen?","",[["Risse im Glas","!display"],["Schwarz, aber das Handy klingelt noch","!display"],["Alles schwarz, keine Reaktion","hneu"],["Es reagiert nicht auf Berührung","hneu"]])},
+ {id:"ha-nass",g:"handy",t:"Es ist ins Wasser gefallen",f:F("Wo hängt das Handy gerade?","",[["Es hängt am Ladekabel im Wasser","!strom"],["Es ist frei und hängt an keinem Kabel","nass"]])},
+ {id:"ha-lahm",g:"handy",t:"Es ist langsam oder hängt",f:F("Kannst du es noch bedienen?","",[["Ja, aber langsam","hspeicher"],["Nein, es ist eingefroren","hneu"]])},
+
+ {id:"la-an",g:"laptop",t:"Er geht nicht an",f:F("Leuchtet die Lade-Lampe, wenn das Netzteil steckt?","Prüfe zuerst mit einem anderen Gerät, ob die Steckdose geht.",[["Ja","lreset"],["Nein, auch mit einem anderen passenden Netzteil nicht","lreset"],["Nur mit einem anderen Netzteil","!netzteil"],["Er piept oder bleibt immer schwarz","!laptop"]])},
+ {id:"la-heiss",g:"laptop",t:"Er wird heiß und laut",f:F("Wo steht der Laptop meistens?","",[["Auf Bett, Sofa oder Decke","lluft"],["Auf dem Tisch","lluft"],["Der Lüfter schleift oder rattert","!laptop"]])},
+ {id:"la-lahm",g:"laptop",t:"Er ist sehr langsam",f:F("Seit wann ist er langsam?","",[["Schon länger, es wurde immer schlimmer","lschnell"],["Plötzlich, und er klackert","!laptop"],["Nur wenn er heiß ist","lluft"]])},
+ {id:"la-taste",g:"laptop",t:"Tasten klemmen",f:F("Ist Flüssigkeit in die Tastatur gelaufen?","",[["Ja, gerade eben","lnass"],["Nein, eher Krümel","ltaste"]])},
+
+ {id:"wh-tropft",g:"wasserhahn",t:"Er tropft vorne",f:F("Wie sieht dein Wasserhahn aus?","",[["Zwei Griffe: warm und kalt","dichtung"],["Ein Hebel","kartusche"]])},
+ {id:"wh-schwach",g:"wasserhahn",t:"Er läuft schwach oder spritzt",f:F("Ist es nur an diesem Hahn so?","",[["Ja, nur hier","perlator"],["Nein, in der ganzen Wohnung","!wasser"]])},
+ {id:"wh-unten",g:"wasserhahn",t:"Es ist nass unter dem Becken",f:F("Woher kommt das Wasser?","Trockne alles ab und halte Küchenpapier an die Stellen.",[["Aus dem Abflussrohr, nur wenn Wasser abläuft","siphon"],["Vom Schlauch oder Ventil, auch wenn der Hahn zu ist","!wasser"]])},
+
+ {id:"mo-tuer",g:"moebel",t:"Schranktür hängt schief",f:F("Sitzen die Schrauben im Scharnier fest?","",[["Ja","scharnier"],["Nein, eine Schraube dreht durch","schraube"]])},
+ {id:"mo-schub",g:"moebel",t:"Schublade klemmt",f:F("Wie läuft die Schublade?","",[["Holz auf Holz","schub"],["Auf Metallschienen","schub"],["Die Front ist abgerissen","leim"]])},
+ {id:"mo-stuhl",g:"moebel",t:"Stuhl oder Tisch wackelt",f:F("Was ist lose?","",[["Eine geleimte Verbindung","leim"],["Eine Schraube","schraube"],["Ein Bein ist gebrochen","!holz"]])},
+ {id:"mo-kratzer",g:"moebel",t:"Kratzer im Holz",f:F("Wie tief ist der Kratzer?","Fahr mit dem Fingernagel darüber.",[["Ich spüre ihn kaum","kratzer"],["Der Nagel bleibt hängen","kratzer"]])},
+
+ {id:"kl-knopf",g:"kleidung",t:"Knopf ist ab",f:F("Ist der Stoff unter dem Knopf noch heil?","",[["Ja","knopf"],["Nein, dort ist ein Loch","loch"]])},
+ {id:"kl-naht",g:"kleidung",t:"Eine Naht ist offen",f:F("Ist nur der Faden gerissen?","",[["Ja, der Stoff ist heil","naht"],["Nein, der Stoff ist eingerissen","loch"]])},
+ {id:"kl-loch",g:"kleidung",t:"Loch im Stoff",f:F("Was für ein Stoff ist es?","",[["Jeans oder fester Stoff","loch"],["Socke oder Wollpullover","stopf"],["Leder oder sehr feiner Stoff","!schneider"]])},
+ {id:"kl-zip",g:"kleidung",t:"Reißverschluss spinnt",f:F("Was macht er?","",[["Er klemmt","zipklemm"],["Er geht hinter dem Schieber wieder auf","zipauf"],["Zähne fehlen oder er ist ausgerissen","!schneider"]])}
+];
+STOPP.rad2={t:"Das macht besser die Werkstatt",w:"Eine verschlissene Kette hat meist auch die Zahnräder abgenutzt. Ein verbogenes Schaltwerk braucht Spezialwerkzeug.",so:["Vorsichtig fahren und nicht stark in die Pedale treten.","Schaltwerk nicht mit Kraft zurückbiegen.","Nach dem Preis für Kette und Zahnkranz zusammen fragen."],wer:"Fahrradwerkstatt oder Selbsthilfe-Werkstatt"};
+STOPP.bremse2={t:"Bremse zeigen lassen",w:"Eine Rücktrittbremse sitzt in der Nabe. Wenn du nicht weißt, welche Bremse du hast, lass jemanden mit Erfahrung schauen.",so:["Mit einer unsicheren Bremse nicht fahren.","Prüfe, ob die zweite Bremse gut geht, und schiebe trotzdem."],wer:"Fahrradwerkstatt oder Selbsthilfe-Werkstatt"};
+
+/* ===== Anleitungen =====
+   g Gerät · t Titel · u Ursache · z Dauer · s Schwierigkeit 1–3 · k Kosten (grobe Schätzung) · w Werkzeug · si Sicherheits-Check
+   st Schritte [Titel, Text] · b Zeichnung [ab Schritt, bis Schritt (0 = Ende), SVG] · tipp · sonst: nächste Ziele, wenn es nicht hilft */
+const LOES={
+flusensieb:{g:"waschmaschine",t:"Flusensieb reinigen",u:"Das Flusensieb ist verstopft. Flusen, Münzen oder Knöpfe halten das Wasser auf.",z:"20 Min.",s:1,k:"0 €",w:["Flache Schale","Handtuch","Taschenlampe"],si:["strom","hahn","kalt","trocken"],
+ st:[["Klappe öffnen","Unten vorne sitzt eine kleine Klappe. Öffne sie mit der Hand oder mit einer Münze."],["Schale und Handtuch hinlegen","Gleich kommt Wasser heraus, oft mehrere Liter. Leg ein Handtuch aus und stell die flache Schale davor."],["Langsam aufdrehen","Dreh das Sieb nur ein Stück gegen den Uhrzeigersinn. Lass das Wasser ab, dreh wieder zu, leere die Schale. Wiederhole das, bis nichts mehr kommt."],["Sieb reinigen","Zieh das Sieb heraus. Entferne Flusen und Münzen und spül es unter Wasser ab."],["In die Öffnung schauen","Leuchte hinein. Hol sichtbare Teile heraus. Steckt etwas fest? Dann nicht mit Gewalt ziehen."],["Fest zudrehen und testen","Sieb gerade einsetzen und handfest zudrehen. Erst dann Hahn auf, Stecker rein und „Abpumpen“ starten. Bleibt es trocken, ist alles gut."]],
+ b:[[1,0,WM()],[1,1,pi(60,158,"Klappe öffnen")+pf(60,170,106,170)],[2,3,l("M86 188h64l-6 9H92z","k")+pi(58,176,"Schale","w")],[3,3,tropf(120,170,.7)+tropf(134,172,.7)+l("M104 178a22 17 0 1 1 36 0","k")+pi(56,142,"Langsam drehen")],[4,5,c(270,150,22,"k")+c(270,150,12,"m")+l("M262 142l16 16M278 142l-16 16","m")],[4,4,pi(264,112,"Sieb abspülen","w")+tropf(256,182,.6)+tropf(276,182,.6)],[5,5,l("M44 120L112 160","k strich")+pi(50,108,"Hineinleuchten")],[6,6,ja(122,170,1)+pi(56,170,"Fest zu","o")]],
+ tipp:"Alle 2 bis 3 Monate reinigen. Das dauert dann nur 5 Minuten.",sonst:["ablauf","!innen"]},
+
+ablauf:{g:"waschmaschine",t:"Ablaufschlauch frei machen",u:"Der Schlauch für das Schmutzwasser ist geknickt oder am Anschluss verstopft.",z:"30 Min.",s:2,k:"0 €",w:["Eimer","Handtuch","Zange für die Schelle","Alte Bürste"],si:["strom","hahn","kalt","trocken"],
+ st:[["Schlauch ansehen","Zieh die Maschine vorsichtig etwas vor, am besten zu zweit. Folge dem dicken grauen Schlauch. Ist er geknickt oder eingeklemmt?"],["Knick beseitigen","Leg den Schlauch in einem weiten Bogen. Er darf nicht unter der Maschine klemmen."],["Anschluss am Siphon lösen","Stell einen Eimer darunter. Löse die Schelle und zieh den Schlauch ab."],["Anschluss reinigen","Im Stutzen sitzt oft ein Pfropfen aus Seife und Flusen. Entferne ihn mit einer alten Bürste."],["Anschließen und testen","Schlauch aufstecken, Schelle fest anziehen. Dann abpumpen lassen und die Stelle beobachten."]],
+ b:[[1,0,r(20,40,104,130,8)+c(72,108,30)+l("M20 64h104")+r(236,20,60,10,3)+l("M262 30v46a16 16 0 0 0 32 0V66h20","g dick")],[1,1,l("M124 150h40l-14-30 40 10V84h66","x dick")+pi(170,176,"Knick?","x")],[2,0,l("M124 150c60 0 70-10 80-40s20-34 54-34","k dick")],[2,2,pi(190,170,"Weiter Bogen","o")],[3,4,l("M226 150h60l-6 36h-48z","k")+pi(190,186,"Eimer","w")],[3,3,pi(206,58,"Schelle lösen")+pf(222,66,250,76)],[4,4,l("M196 40l50 32","k")+pi(170,34,"Pfropfen raus")],[5,5,ja(258,78)+pi(200,54,"Dicht?","o")]],
+ tipp:"Hängt der Schlauch im Waschbecken? Dann muss er gut befestigt sein, sonst springt er heraus.",sonst:["flusensieb","!innen"]},
+
+tuer:{g:"waschmaschine",t:"Türdichtung reinigen",u:"Schmutz, Haare oder ein Riss in der Gummidichtung machen die Tür undicht. Oder die Tür schließt nicht ganz.",z:"15 Min.",s:1,k:"0 €",w:["Weiches Tuch","Spülmittel","Taschenlampe"],si:["strom","kalt"],
+ st:[["Tür öffnen und schauen","Zieh die Falte im Gummi vorsichtig auf. Dort liegen oft Haare, Münzen oder kleine Socken."],["Gummi abwischen","Wisch mit Tuch, warmem Wasser und etwas Spülmittel rundherum. Auch das Glas der Tür abwischen."],["Nach Rissen suchen","Leuchte den ganzen Gummi ab. Bei einem Riss muss eine neue Dichtung her. Das ist Arbeit für den Kundendienst."],["Türschloss prüfen","Wisch den Haken und die Öffnung im Schloss sauber. Die Tür muss mit einem Klick schließen."],["Testen","Stecker rein. Lass ein kurzes Programm laufen und beobachte die Tür."]],
+ b:[[1,0,c(130,104,78)+c(130,104,60,"k")+c(130,104,46)+c(130,104,38,"m")],[1,1,l("M176 60l-12 10","x")+c(170,64,6,"x")+pi(232,46,"In die Falte schauen")],[2,2,r(166,120,30,18,5,"k f")+l("M200 130c10 14 0 34-16 44","k")+pi(250,130,"Abwischen","w")],[3,3,l("M84 142l10 8-4 6 10 6","x")+pi(66,180,"Riss = Kundendienst","x")],[4,4,r(262,84,14,40,3)+l("M222 104h40","k")+pi(262,66,"Klick!")],[5,5,ja(130,104,2)+pi(130,188,"Bleibt trocken","o")]],
+ tipp:"Nach dem Waschen die Tür offen lassen. Dann bleibt der Gummi trocken.",sonst:["!innen"]},
+
+fach:{g:"waschmaschine",t:"Waschmittel-Schublade reinigen",u:"Altes Waschmittel verklebt die Schublade. Das Wasser läuft dann über oder es riecht muffig.",z:"15 Min.",s:1,k:"0 €",w:["Alte Zahnbürste","Warmes Wasser","Tuch"],si:["strom","hahn"],
+ st:[["Schublade herausziehen","Zieh sie bis zum Anschlag. Drück dann auf die markierte Stelle, meist „Push“, und nimm sie ganz heraus."],["Einweichen","Leg sie 10 Minuten in warmes Wasser. Nimm den Einsatz für den Weichspüler heraus."],["Schrubben","Bürste Ecken und Röhrchen frei."],["Schacht auswischen","Wisch auch den leeren Schacht und die Düsen oben sauber. Nicht mit Wasser hineinspritzen."],["Einsetzen","Schieb die Schublade zurück. Nimm künftig nicht mehr Waschmittel, als auf der Packung steht."]],
+ b:[[1,0,r(40,24,240,60,8)+l("M160 24v60")+c(240,54,12)+c(200,54,5)],[1,1,r(54,36,96,36,4)+pf(100,84,100,128)+pi(196,120,"Drücken und ziehen")],[2,3,r(50,118,130,52,6,"k")+l("M94 118v52M138 118v52","m")],[2,2,l("M30 150c10-6 20 6 30 0s20 6 30 0 20 6 30 0 20 6 30 0 20 6 40 0","w")+pi(246,146,"Einweichen","w")],[3,3,l("M206 110l-40 34","k dick")+pi(250,104,"Bürsten")],[4,4,r(54,36,96,36,4,"m")+l("M70 42v8M90 42v8M110 42v8M130 42v8","k")+pi(102,104,"Düsen abwischen")],[5,5,r(54,36,96,36,4,"o")+ja(102,54)+pi(102,108,"Sauber zurück","o")]],
+ tipp:"Schublade immer einen Spalt offen lassen, damit sie trocknet.",sonst:["zulauf","geruch"]},
+
+zulauf:{g:"waschmaschine",t:"Zulauf und Sieb prüfen",u:"Der Hahn ist zu, der Schlauch geknickt oder das kleine Sieb im Anschluss ist voll Kalk. Bei einem Leck sitzt oft die Dichtung schief.",z:"25 Min.",s:2,k:"0–15 €",w:["Eimer","Handtuch","Zange mit Lappen","Alte Zahnbürste"],si:["strom","hahn","trocken"],
+ st:[["Hahn und Schlauch prüfen","Prüfe zuerst: War der Hahn nur zu oder der Schlauch geknickt? Dann ist der Fehler schon gefunden. Zum Weiterarbeiten bleibt der Hahn zu."],["Schlauch am Gerät abschrauben","Halte einen Eimer darunter. Dreh die Kunststoff-Mutter mit der Hand ab. Sitzt sie fest, nimm die Zange mit einem Lappen. Hat der Schlauch einen dicken Kasten mit Kabel (Aquastop)? Dann nicht aufschneiden."],["Sieb reinigen","Im Anschluss steckt ein kleines Sieb. Zieh es vorsichtig heraus und bürste es unter Wasser ab."],["Dichtung ansehen","In der Mutter liegt ein Gummiring. Ist er rissig oder platt, kauf einen neuen in der gleichen Größe."],["Anschrauben und beobachten","Alles gerade ansetzen und handfest anziehen. Hahn langsam öffnen. Halte Küchenpapier an die Verbindung: Es muss trocken bleiben."]],
+ b:[[1,0,r(20,20,20,160,2)+r(40,56,30,18,4)+l("M56 56V40M44 40h24","g dick")+r(236,30,70,150,8)+r(222,88,14,22,3)],[1,1,l("M70 66c50 0 40 50 70 50s40-16 82-16","g dick")+pi(80,26,"Offen? Geknickt?")],[2,0,l("M70 66c50 0 30 80 80 80","g dick")],[2,2,l("M150 146l20-10","g dick")+l("M190 130h44l-6 34h-32z","k")+pi(196,60,"Mutter abdrehen")+pf(204,70,226,86)],[3,3,c(176,96,16,"k")+l("M164 90h24M162 96h28M164 102h24M170 82v28M176 80v32M182 82v28","m")+pi(172,62,"Kleines Sieb","w")],[4,4,c(176,96,17,"k")+c(176,96,9,"k")+pi(172,62,"Gummiring heil?")],[5,5,l("M150 146c40 0 30-46 72-46","g dick")+ja(200,76)+pi(170,176,"Trocken?","o")]],
+ tipp:"Dreh den Hahn nach dem Waschen zu. Das schützt vor einem Wasserschaden.",sonst:["!wasser","!innen"]},
+
+fuesse:{g:"waschmaschine",t:"Maschine gerade stellen",u:"Die Maschine steht schief, ist falsch beladen oder die Transportsicherung ist noch drin.",z:"20 Min.",s:1,k:"0 €",w:["Wasserwaage oder Handy-App","Schraubenschlüssel","Zweite Person"],si:["strom","trocken"],
+ st:[["Beladung prüfen","Liegt ein einzelnes schweres Teil in der Trommel? Dann mehr dazulegen. Ist sie randvoll, etwas herausnehmen."],["Transportsicherung prüfen","Bei neuen oder umgezogenen Maschinen stecken hinten oft 3 oder 4 lange Schrauben. Sie müssen vor dem Waschen heraus."],["Wasserwaage auflegen","Leg sie einmal quer und einmal längs auf die Maschine."],["Füße einstellen","Löse die Kontermutter. Dreh den Fuß heraus oder hinein, bis die Maschine gerade steht. Lass sie dabei von jemandem halten. Nie darunter greifen."],["Festziehen und rütteln","Kontermutter anziehen. Drück auf alle vier Ecken: Nichts darf kippeln. Dann mit Wäsche schleudern lassen."]],
+ b:[[1,0,WM()],[1,1,l("M140 120c4-16 36-18 42 0-8 14-36 14-42 0z","k f")+pi(262,104,"Gut verteilt?")],[2,2,c(116,64,5,"x")+c(204,64,5,"x")+c(116,146,5,"x")+c(204,146,5,"x")+pi(160,192,"Hinten: Schrauben raus","x")],[3,5,r(124,6,72,13,4,"k")+r(150,8,20,9,4,"m")],[3,3,c(163,12.5,3.5,"x")+pi(256,12,"Blase in die Mitte")],[4,4,pf(76,188,102,188)+l("M226 176a12 9 0 1 1-4 14","k")+pi(48,170,"Fuß drehen")],[5,5,c(160,12.5,3.5,"o")+ja(160,104,2)+pi(266,170,"Steht fest","o")]],
+ tipp:"Eine Gummimatte macht es leiser, ersetzt aber das Geradestellen nicht.",sonst:["flusensieb","!innen"]},
+
+geruch:{g:"waschmaschine",t:"Trommel frisch machen",u:"Wer nur kalt wäscht, lässt Seifenreste und Keime in der Trommel.",z:"10 Min. + Waschgang",s:1,k:"unter 5 €",w:["Vollwaschmittel in Pulverform","Tuch"],si:["strom","kalt"],
+ st:[["Dichtung und Fach reinigen","Wisch zuerst die Türdichtung und das Waschmittelfach aus."],["Flusensieb leeren","Auch dort steht altes Wasser, das riecht. Die Anleitung findest du unter „Flusensieb reinigen“."],["Leere Trommel, 60 Grad","Stecker rein, Hahn auf. Gib Vollwaschmittel-Pulver hinein und starte ein 60-Grad-Programm ohne Wäsche."],["Trocknen lassen","Tür und Schublade offen lassen. Kinder und Haustiere fernhalten."]],
+ b:[[1,0,WM()],[1,1,c(160,104,31,"k")+r(108,24,30,14,3,"k")+pi(56,60,"Hier wischen","w")],[2,2,r(108,156,28,18,3,"k")+pi(56,166,"Sieb leeren")],[3,3,l("M136 110c8-6 16 6 24 0s16 6 24 0","w")+pi(264,104,"60 °C, leer","x")],[4,4,l("M196 104c30-30 46-24 46 10s-20 30-46 -10z","o")+pi(262,160,"Offen lassen","o")]],
+ tipp:"Einmal im Monat mit 60 Grad und Pulver waschen. Das reicht meistens.",sonst:["flusensieb","fach"]},
+
+start:{g:"waschmaschine",t:"Strom-Check ohne Werkzeug",u:"Oft ist nicht das Gerät kaputt. Der Stecker sitzt lose, die Leiste ist aus oder die Sicherung ist draußen.",z:"5 Min.",s:1,k:"0 €",w:["Lampe zum Testen"],si:["trocken"],gilt:"Gilt für Waschmaschine, Spülmaschine, Kühlschrank und Staubsauger.",
+ st:[["Stecker und Kabel ansehen","Sieht alles heil aus? Bei schwarzen Stellen oder Rissen nichts mehr anfassen und Fachleute holen."],["Steckdose testen","Zieh den Stecker und steck eine Lampe ein. Leuchtet sie, ist die Steckdose in Ordnung."],["Ohne Leiste probieren","Große Geräte gehören direkt in die Wandsteckdose, nicht in eine Mehrfachleiste."],["Sicherung ansehen","Schau in den Sicherungskasten. Ist ein Schalter unten? Schalte ihn einmal wieder ein. Fliegt er noch einmal heraus: ausgeschaltet lassen und Fachleute rufen."],["Gerät einschalten","Tür richtig schließen, Kindersicherung aus, Startzeit löschen. Staubsauger, der heiß war: 1 Stunde abkühlen lassen."]],
+ b:[[1,1,l("M40 100h80","g dick")+r(120,78,50,44,8)+l("M170 90h20M170 110h20","g dick")+pi(145,146,"Heil und sauber?")],[2,3,r(200,70,60,60,8)+c(230,100,22,"m")+c(222,100,2.5)+c(238,100,2.5)],[2,2,l("M70 130v-34M46 96h48l-12-44H58z","k")+l("M70 130c0 30 100 30 126-20","g")+l("M40 34l8 10M70 26v12M100 34l-8 10","k")+pi(230,152,"Lampe leuchtet?")],[3,3,r(40,88,110,26,8,"m")+c(62,101,7,"m")+c(95,101,7,"m")+c(128,101,7,"m")+nein(95,101,22)+pi(95,146,"Keine Leiste","x")+pi(230,152,"Direkt","o")],[4,4,r(60,30,200,140,8)+[0,1,2,3,4].map(i=>r(80+i*34,66,24,58,3)+(i==2?r(86+i*34,100,12,16,2,"x f"):r(86+i*34,74,12,16,2,"o f"))).join("")+pi(160,148,"Nur 1-mal einschalten")],[5,5,r(100,40,120,110,10)+c(160,95,26,"k")+l("M160 78v18","k dick")+pi(160,172,"Einschalten","o")]],
+ tipp:"Fliegt der FI-Schalter nur bei diesem Gerät, ist das Gerät defekt. Nicht weiter benutzen.",sonst:["!dose","!innen"]},
+
+smsieb:{g:"spuelmaschine",t:"Sieb und Boden reinigen",u:"Essensreste verstopfen das Sieb. Dann läuft Wasser schlecht ab und Geschirr bleibt schmutzig.",z:"15 Min.",s:1,k:"0 €",w:["Alte Zahnbürste","Schwamm","Handschuhe"],si:["strom","hahn","kalt"],
+ st:[["Unteren Korb herausnehmen","Zieh ihn ganz heraus. Unten in der Mitte siehst du das runde Sieb."],["Wasser abschöpfen","Steht Wasser darin, schöpf es mit einem Becher in einen Eimer. Zieh Handschuhe an, denn Glasscherben sind möglich."],["Sieb herausdrehen","Dreh es gegen den Uhrzeigersinn und zieh es nach oben."],["Abbürsten","Alle Teile unter warmem Wasser mit der Bürste reinigen."],["In die Mulde schauen","Hol mit Handschuhen Kerne, Glas und Etiketten heraus."],["Einsetzen und testen","Sieb einsetzen, bis es fest einrastet. Hahn auf, Stecker rein und ein kurzes Programm starten."]],
+ b:[[1,0,r(40,20,240,150,8)+r(120,130,80,14,4,"m")],[1,1,l("M66 110V80H254V110Z","k")+pf(230,95,300,95)+pi(160,56,"Korb heraus")],[2,2,l("M44 126c12-6 24 6 36 0s24 6 36 0 24 6 36 0 24 6 36 0 24 6 36 0 24 6 50 0","w")+pi(160,96,"Abschöpfen","w")],[3,5,r(140,60,40,54,6,"k")+l("M148 60v54M156 60v54M164 60v54M172 60v54M140 78h40M140 96h40","m")],[3,3,l("M120 60a42 16 0 0 1 80-4","k")+pf(110,110,110,70)+pi(240,90,"Drehen, hochziehen")],[4,4,l("M236 60l-50 30","k dick")+tropf(152,34,.7)+tropf(168,34,.7)+pi(250,46,"Bürsten","w")],[5,5,r(130,132,60,30,4,"x")+pi(236,152,"Vorsicht, Glas","x")],[6,6,r(132,126,56,20,4,"o")+ja(160,100,1.4)+pi(160,60,"Eingerastet","o")]],
+ tipp:"Einmal pro Woche kurz ausspülen. Teller vorher abkratzen, aber nicht vorspülen.",sonst:["arme","siphon","!innen"]},
+
+arme:{g:"spuelmaschine",t:"Sprüharme frei machen",u:"Kalk oder Kerne verstopfen die Löcher. Oder ein hoher Topf bremst den Arm.",z:"20 Min.",s:1,k:"0 €",w:["Zahnstocher aus Holz","Schüssel","Zitronensäure oder Essig"],si:["strom","hahn","kalt"],
+ st:[["Drehen lassen","Stoß beide Arme mit dem Finger an. Sie müssen sich leicht drehen."],["Arme abnehmen","Den unteren Arm meist gerade nach oben abziehen. Oben ist oft eine Mutter zum Drehen."],["Löcher frei stechen","Drück den Schmutz mit einem Zahnstocher heraus. Kein Metall nehmen."],["Kalk lösen","Leg die Arme 30 Minuten in kaltes Wasser mit etwas Zitronensäure. Danach gut abspülen. Nie zusammen mit Chlorreiniger benutzen."],["Einsetzen und richtig einräumen","Arme aufstecken und drehen. Hohe Teile so stellen, dass nichts anstößt."]],
+ b:[[1,0,r(56,82,208,18,9)+c(160,91,13)+[78,102,126,194,218,242].map(x=>c(x,91,3.5,"m")).join("")],[1,1,l("M60 70c40-30 160-30 200 0","k")+pf(250,62,262,74)+pi(160,30,"Dreht er frei?")],[2,2,pf(160,70,160,28)+pi(236,40,"Nach oben abziehen")],[3,3,l("M102 90L70 30","k")+c(102,91,5,"k")+c(218,91,5,"x")+pi(140,40,"Zahnstocher aus Holz")],[4,4,l("M36 60v70a14 14 0 0 0 14 14h220a14 14 0 0 0 14-14V60","g")+l("M38 72c16-6 24 6 40 0s24 6 40 0 24 6 40 0 24 6 40 0 24 6 40 0 24 6 42 0","w")+pi(160,166,"30 Min. einweichen","w")],[5,5,ja(160,140,1.5)+pi(160,176,"Alle Löcher frei","o")]],
+ tipp:"Vor jedem Start einmal am Arm drehen. Das kostet 2 Sekunden.",sonst:["smsieb","salz","!innen"]},
+
+salz:{g:"spuelmaschine",t:"Salz und Klarspüler auffüllen",u:"Weiße Flecken sind meist Kalk. Es fehlt Salz oder Klarspüler.",z:"10 Min.",s:1,k:"unter 5 €",w:["Spülmaschinen-Salz","Klarspüler","Trichter"],si:["strom"],
+ st:[["Salzdeckel öffnen","Er sitzt unten im Boden. Dreh ihn auf. Wasser darin ist normal."],["Salz einfüllen","Nur grobes Spezialsalz mit dem Trichter einfüllen. Kein Speisesalz. Körner am Rand abwischen."],["Fest zudrehen","Starte danach gleich ein Programm. Salz auf dem Metall kann sonst Rost machen."],["Klarspüler auffüllen","Das Fach ist in der Tür. Bis zur Markierung füllen und Tropfen abwischen."],["Wasserhärte einstellen","Die Härte steht auf der Seite deines Wasserwerks. Wie du sie einstellst, steht in der Bedienungsanleitung."]],
+ b:[[1,3,r(30,110,260,60,8)+r(120,96,80,20,5)],[1,1,l("M128 84a34 12 0 1 1 60 4","k")+pi(160,54,"Deckel aufdrehen")],[2,2,l("M126 56h68l-24 32v12h-20V88z","k")+[140,152,164,176,158].map((x,i)=>c(x,30+i%3*8,2.5,"k")).join("")+pi(246,60,"Grobes Salz")],[3,3,ja(160,70,1.4)+pi(160,142,"Fest zu, dann starten","o")],[4,4,r(60,30,200,140,8)+r(90,70,60,50,5,"m")+c(196,95,22,"k")+tropf(196,84,1)+pi(196,140,"Klarspüler","w")],[5,5,r(70,44,180,104,10)+[0,1,2,3,4].map(i=>r(90+i*30,116-i*14,20,14+i*14,2,i<3?"k f":"m")).join("")+pi(160,170,"Härte einstellen")]],
+ tipp:"Auch bei Tabs mit „Alles in einem“ hilft Salz, wenn dein Wasser hart ist.",sonst:["arme"]},
+
+siphon:{g:"wasserhahn",t:"Siphon reinigen",u:"Im gebogenen Rohr unter dem Becken sitzen Fett und Haare. Oder eine Dichtung ist verrutscht.",z:"25 Min.",s:2,k:"0–5 €",w:["Eimer","Handtuch","Flaschenbürste","Handschuhe"],si:["trocken"],gilt:"Gilt für Waschbecken und Spüle, auch wenn die Spülmaschine dort angeschlossen ist.",
+ st:[["Platz und Eimer","Räum den Schrank leer. Stell den Eimer genau unter den Bogen. Kein Wasser laufen lassen und angeschlossene Maschinen aus lassen."],["Muttern lösen","Dreh die zwei großen Muttern am Bogen mit der Hand auf. Es kommt schmutziges Wasser."],["Bogen ausbürsten","Reinige ihn über dem Eimer oder in einem anderen Becken."],["Dichtungen einlegen","Schau dir die Gummiringe an. Rissige Ringe ersetzen. Die schräge Seite zeigt zum Rohr, das hineingesteckt wird."],["Zusammenbauen und testen","Muttern gerade ansetzen und handfest anziehen. Wasser laufen lassen und mit Küchenpapier prüfen."]],
+ b:[[1,0,l("M70 20h160l-20 34H90z","g")+l("M150 54v40","g rohr")+l("M206 94V84h70","g rohr")],[1,2,l("M150 94v20c0 36 56 36 56 0V94","g rohr")],[1,5,l("M130 164h98l-8 32h-82z","k")],[1,1,pi(70,176,"Eimer","w")],[2,2,r(138,88,24,10,3,"k")+r(194,88,24,10,3,"k")+tropf(178,146,.8)+pi(84,92,"Muttern lösen")],[3,3,l("M50 90v20c0 36 56 36 56 0V90","k rohr")+l("M26 70l34 40","k dick")+pi(80,164,"Ausbürsten")],[4,4,c(150,112,13,"k")+c(150,112,7,"k")+c(206,112,13,"k")+c(206,112,7,"k")+pi(80,112,"Gummiringe")],[5,5,l("M150 94v20c0 36 56 36 56 0V94","g rohr")+ja(178,118)+pi(80,130,"Bleibt trocken","o")]],
+ tipp:"Keine scharfen Rohrreiniger nehmen. Sie verätzen Haut und Augen und schaden alten Rohren.",sonst:["!wasser"]},
+
+smtuer:{g:"spuelmaschine",t:"Tür und Dichtung reinigen",u:"Schmutz am Rand oder ein Teller im Weg hält die Tür offen.",z:"10 Min.",s:1,k:"0 €",w:["Tuch","Spülmittel"],si:["strom"],
+ st:[["Körbe ganz hineinschieben","Steht ein Griff oder Topf vor? Dann schließt die Tür nicht."],["Dichtung abwischen","Wisch den Gummi rundherum und den unteren Türrand ab. Dort klebt oft Fett."],["Schloss säubern","Entferne Krümel aus der Öffnung oben. Der Haken darf nicht verbogen sein."],["Tür schließen","Drück oben in der Mitte, bis es klickt. Hahn auf, Stecker rein und starten."]],
+ b:[[1,0,r(70,16,180,164,8)+r(84,30,152,136,5,"k")],[1,1,l("M100 84h120v30H100zM100 124h120v30H100z")+pf(272,100,226,100)+pi(268,74,"Hinein")],[2,2,r(222,90,28,20,5,"w f")+pi(270,130,"Abwischen","w")],[3,3,r(144,18,32,10,3,"x")+pi(160,50,"Schloss")],[4,4,ja(160,98,2)+pi(160,52,"Klick!","o")]],
+ tipp:"Den unteren Türrand trifft das Spülwasser nicht. Deshalb einmal im Monat von Hand wischen.",sonst:["!innen"]},
+
+abtauen:{g:"kuehlschrank",t:"Kühlschrank abtauen",u:"Eine dicke Eisschicht hält die Kälte zurück. Das kostet Strom und Kühlkraft.",z:"30 Min. + 4–12 Std. Tauzeit",s:1,k:"0 €",w:["Handtücher","Schüssel mit warmem Wasser","Teigschaber aus Kunststoff","Kühltasche"],si:["strom","trocken"],
+ st:[["Lebensmittel umräumen","Alles in Kühltaschen packen. Im Winter hilft der kalte Balkon."],["Handtücher auslegen","Leg sie unten hinein und vor das Gerät. Tür offen lassen."],["Warmes Wasser hineinstellen","Eine Schüssel mit warmem Wasser hilft beim Tauen. Nie Föhn, Heizlüfter, Messer oder Schraubendreher benutzen. Ein Loch im Kühlkreislauf ist gefährlich und macht das Gerät kaputt."],["Loses Eis abnehmen","Nimm nur Eis weg, das von allein locker ist. Mit der Hand oder dem Teigschaber."],["Trocknen und einschalten","Alles trocken wischen. Stecker rein und auf etwa 7 Grad stellen. Erst einräumen, wenn es kalt ist."]],
+ b:[[1,0,KI()],[1,1,r(16,110,46,40,5,"k")+l("M26 110c0-20 26-20 26 0","k")+pf(80,120,62,126)+pi(44,88,"Kühltasche")],[2,5,l("M60 188h200","k dick")],[2,2,pi(160,170,"Handtücher")],[1,3,l("M84 24h152v14c-10 12-16-2-26 6s-18 6-28-2-20 10-32 2-20 6-30-2-24 8-36-4z","w f")],[3,3,l("M126 108h68l-10 28h-48z","k")+l("M146 100c-6-8 6-10 0-18M162 100c-6-8 6-10 0-18","x")+pi(160,72,"Warmes Wasser","x")],[4,4,l("M100 70l30-8 8 20-26 10z","w f")+l("M210 60l-50 24","k dick")+pi(196,120,"Kein Messer!","x")],[5,5,pi(160,82,"7 °C","o")+ja(160,120,1.6)]],
+ tipp:"Abtauen, sobald das Eis etwa einen halben Zentimeter dick ist.",sonst:["ksdicht","!kaelte"]},
+
+ksdicht:{g:"kuehlschrank",t:"Türdichtung richten",u:"Die Gummidichtung ist schmutzig oder platt gedrückt. Warme Luft kommt hinein.",z:"20 Min.",s:1,k:"0–60 €",w:["Tuch","Spülmittel","Blatt Papier","Föhn"],si:["strom"],
+ st:[["Papier-Test machen","Papier in die Tür klemmen und ziehen. Wo es leicht rutscht, ist die Stelle undicht."],["Dichtung reinigen","Mit warmem Wasser und Spülmittel abwischen. Auch in den Falten."],["Gummi in Form bringen","Bei offener Tür den Gummi mit dem Föhn lauwarm machen und mit den Fingern hochziehen. Nur außen am Gummi, nie am Eis. Nichts darf nass sein."],["Noch einmal testen","Tür schließen und 10 Minuten warten. Dann den Papier-Test wiederholen."],["Neue Dichtung","Ist der Gummi rissig, kauf eine neue mit der Nummer vom Typenschild. Viele sind nur eingesteckt."]],
+ b:[[1,0,r(80,14,90,172,8)+r(170,14,22,172,5)+l("M170 20v160","k dick")],[1,1,l("M150 84h70v30h-70z","k f")+pf(224,99,272,99)+pi(256,72,"Hält es?")],[2,2,r(160,120,24,18,5,"w f")+pi(256,130,"Abwischen","w")],[3,3,l("M226 80h44v22h-44zM256 102v28","k")+l("M216 84l-16-4M216 91h-16M216 98l-16 4","x")+pi(252,58,"Nur lauwarm","x")],[4,4,l("M150 84h70v30h-70z","o")+ja(254,100)+pi(254,130,"Papier hält","o")],[5,5,l("M214 20c14 0 14 160 0 160","k dick")+pf(212,100,198,100)+pi(262,100,"Einstecken")]],
+ tipp:"Beim Kauf der Dichtung hilft die E-Nummer oder Modellnummer innen an der Seitenwand.",sonst:["ksstaub","!kaelte"]},
+
+ksstaub:{g:"kuehlschrank",t:"Rückseite entstauben",u:"Hinten gibt das Gerät Wärme ab. Mit Staub oder zu nah an der Wand klappt das schlecht.",z:"25 Min.",s:1,k:"0 €",w:["Staubsauger mit weicher Bürste","Zweite Person","Thermometer"],si:["strom","trocken"],
+ st:[["Einstellung prüfen","Etwa 7 Grad im Kühlschrank und minus 18 Grad im Gefrierfach sind gut. Hat jemand am Regler gedreht?"],["Vorsichtig vorziehen","Zu zweit gerade nach vorne ziehen. Nicht kippen und das Kabel nicht einklemmen. Einbaugeräte nicht ausbauen, sondern nur die Lüftungsgitter frei machen."],["Gitter absaugen","Mit der weichen Bürste den Staub vom schwarzen Gitter saugen. Nicht drücken, nicht biegen, nichts abschrauben."],["Abstand lassen","Schieb ihn zurück und lass hinten ein paar Zentimeter Luft. Nicht neben Herd oder Heizung stellen."],["Einen Tag warten","Stecker rein. Nach 24 Stunden mit dem Thermometer messen. Am besten in einem Glas Wasser."]],
+ b:[[1,1,r(90,20,140,150,8)+c(160,84,34,"k")+l("M160 84l18-22","k dick")+pi(160,142,"7 °C innen")],[2,0,r(100,14,100,172,8)+l("M116 40h68M116 54h68M116 68h68M116 82h68M116 96h68M116 110h68M116 40v70M184 40v70","m")+r(124,140,52,32,8)],[2,2,pf(94,100,40,100)+pi(60,72,"Zu zweit")+l("M290 10v180","g dick")],[3,3,l("M300 60c-50 0-50 20-92 20","g dick")+r(180,66,28,28,4,"k")+pi(260,112,"Sanft saugen","w")],[4,4,l("M290 10v180","g dick")+pf(206,60,286,60)+pf(286,60,206,60)+pi(246,86,"Luft lassen","o")],[5,5,ja(60,100,1.6)+pi(52,140,"Nach 24 Std.","o")]],
+ tipp:"Einmal im Jahr entstauben. Das spart auch Strom.",sonst:["ksdicht","!kaelte"]},
+
+rinne:{g:"kuehlschrank",t:"Ablaufloch frei machen",u:"Das Tauwasser läuft hinten durch ein kleines Loch ab. Es ist verstopft.",z:"10 Min.",s:1,k:"0 €",w:["Wattestäbchen","Trinkhalm oder Reinigungsstäbchen","Warmes Wasser","Tuch"],si:["strom","trocken"],
+ st:[["Loch finden","An der Rückwand, unten über dem Gemüsefach, ist eine Rinne mit einem kleinen Loch."],["Krümel entfernen","Nimm groben Schmutz mit dem Tuch weg."],["Loch durchstoßen","Schieb das Stäbchen vorsichtig hinein und dreh es. Nichts Spitzes und nichts aus Metall."],["Mit Wasser spülen","Gib ein wenig warmes Wasser hinein. Es muss ablaufen. Es verdunstet hinten in einer Schale."],["Trocknen und einschalten","Alles trocken wischen, Stecker rein."]],
+ b:[[1,0,r(60,14,200,172,8)+l("M60 130h200","m")+l("M84 104L160 114L236 104","g")+c(160,114,5,"k")+r(76,140,168,36,5,"m")],[1,1,pf(160,64,160,104)+pi(160,50,"Hier ist das Loch")],[2,2,c(130,106,3,"x")+c(144,109,2.5,"x")+c(182,108,3,"x")+pi(160,70,"Krümel weg")],[3,3,l("M190 40L161 112","k dick")+pi(116,60,"Sanft drehen")],[4,4,tropf(160,70,1)+tropf(160,90,.7)+pi(224,76,"Läuft es ab?","w")],[5,5,ja(160,80,1.6)]],
+ tipp:"Lebensmittel nicht an die Rückwand drücken. Dann bleibt die Rinne sauber.",sonst:["ksdicht","!innen"]},
+
+kslaut:{g:"kuehlschrank",t:"Brummen abstellen",u:"Das Gerät steht schief oder berührt Wand, Möbel oder Geschirr.",z:"15 Min.",s:1,k:"0 €",w:["Wasserwaage oder Handy-App","Zweite Person","Filzgleiter"],si:["strom"],
+ st:[["Alles wegnehmen, was klirrt","Flaschen, Magnete und Sachen oben auf dem Gerät."],["Abstand schaffen","Es darf keine Wand und kein Möbel berühren."],["Füße einstellen","Wasserwaage auflegen und an den vorderen Füßen drehen. Eine Person hält das Gerät. Es soll ganz leicht nach hinten geneigt sein, damit die Tür zufällt."],["Einschalten und hören","Stecker rein. Leises Brummen, Knacken und Gluckern ist normal."]],
+ b:[[1,0,KS()],[1,1,c(146,36,6,"x f")+c(168,46,6,"x f")+c(192,32,6,"x f")+pi(262,36,"Magnete weg")+l("M150 94v-8h20v8M150 94h20v46h-20zM156 86V76h8v10","x")+pi(264,112,"Flaschen weg")],[2,2,l("M76 10v180M244 10v180","g dick")+pf(80,120,102,120)+pf(240,120,218,120)+pi(160,150,"Nichts berührt","o")],[3,3,pf(80,188,108,188)+pf(240,188,212,188)+pi(56,166,"Füße drehen")],[4,4,ja(160,130,1.6)+pi(160,90,"Leise","o")]],
+ tipp:"Ein lautes, neues Klackern kommt vom Kompressor. Das ist Sache der Fachleute.",sonst:["ksstaub","!kaelte"]},
+
+beutel:{g:"staubsauger",t:"Beutel oder Behälter leeren",u:"Ein voller Beutel oder dichter Filter lässt keine Luft durch.",z:"10 Min.",s:1,k:"0–10 €",w:["Neuer Beutel","Mülltüte","Trockenes Tuch"],si:["sakku"],
+ st:[["Deckel öffnen","Drück die Taste vorne und klapp den Deckel auf."],["Beutel herausnehmen","Zieh ihn an der Pappe heraus und steck ihn gleich in die Mülltüte. Ohne Beutel: Behälter über der Tonne leeren."],["Innenraum auswischen","Mit einem trockenen Tuch. Kein Wasser am Motor."],["Neuen Beutel einsetzen","Die Pappe muss einrasten. Achte auf den richtigen Typ."],["Testen","Deckel schließen. Saugt er jetzt am Schlauch wieder stark? Dann ist alles gut."]],
+ b:[[1,0,r(60,96,200,70,30)+c(100,168,18)+c(222,168,14)],[1,1,l("M80 96L110 34H230L240 96","k")+pi(160,20,"Taste drücken")],[2,2,l("M110 40h90v50h-90z","k f")+r(134,34,42,10,2)+pf(155,30,155,8)+pi(250,60,"Voller Beutel")],[3,3,r(90,108,140,40,12,"m")+r(140,118,34,18,5,"w f")+pi(160,70,"Trocken wischen","w")],[4,4,r(100,106,120,44,8,"o")+r(94,116,10,24,2)+pf(160,60,160,100)+pi(160,46,"Bis es einrastet")],[5,5,l("M260 120c30-20 40-60 40-90","g dick")+ja(160,60,1.6)]],
+ tipp:"Beutel wechseln, wenn er zu zwei Dritteln voll ist.",sonst:["filter","rohr"]},
+
+filter:{g:"staubsauger",t:"Filter reinigen oder tauschen",u:"Der Filter ist zu. Der Motor bekommt keine Kühlluft und schaltet ab.",z:"10 Min. + 24 Std. trocknen",s:1,k:"0–20 €",w:["Weiche Bürste","Waschbecken","Neuer Filter bei Bedarf"],si:["sakku","kalt"],
+ st:[["Abkühlen lassen","Lass das Gerät 1 Stunde stehen. Ein Schutzschalter gibt es danach oft wieder frei."],["Filter finden","Einer sitzt vor dem Motor, einer hinten am Luftauslass. Klappe öffnen und herausziehen."],["Waschbar oder nicht?","Schau auf den Filter oder in die Anleitung. Steht dort „waschbar“, spül ihn mit kaltem Wasser. Papierfilter nur ausklopfen oder ersetzen."],["Ganz trocknen lassen","Mindestens 24 Stunden an der Luft. Ein feuchter Filter kann den Motor zerstören."],["Einsetzen und testen","Erst einschalten, wenn der Filter wieder drin ist."]],
+ b:[[1,1,SS()+l("M70 90c-6-10 6-14 0-24M92 90c-6-10 6-14 0-24","x")+pi(80,50,"1 Stunde warten","x")],[2,5,r(110,50,100,80,6,"k")+l("M126 50v80M142 50v80M158 50v80M174 50v80M190 50v80","m")],[2,2,pf(160,170,160,136)+pi(160,182,"Filter herausziehen")],[3,3,tropf(130,20,.9)+tropf(160,14,.9)+tropf(190,20,.9)+pi(160,156,"Nur wenn waschbar","w")],[4,4,c(50,60,16,"k")+l("M50 34v-8M50 94v-8M24 60h-8M84 60h-8","k")+pi(160,156,"24 Stunden trocknen")],[5,5,ja(160,90,2)+pi(160,156,"Trocken einsetzen","o")]],
+ tipp:"Schreib das Datum auf den Filter. Dann weißt du, wann du ihn zuletzt gewechselt hast.",sonst:["rohr","!innen"]},
+
+rohr:{g:"staubsauger",t:"Verstopfung lösen",u:"In Rohr, Schlauch oder Düse steckt etwas fest.",z:"15 Min.",s:1,k:"0 €",w:["Besenstiel","Taschenlampe","Schere"],si:["sakku"],
+ st:[["Auseinandernehmen","Trenne Düse, Rohr und Schlauch."],["Durchschauen","Halte das Rohr gegen das Licht. Siehst du durch?"],["Rohr freischieben","Schieb die Verstopfung mit dem Besenstiel heraus. Nur im geraden Rohr."],["Schlauch lang ziehen","Schüttel ihn aus. Im Schlauch nichts Spitzes benutzen, er bekommt sonst Löcher."],["Düse säubern","Haare mit der Schere aufschneiden und herausziehen. Alles zusammenstecken und testen."]],
+ b:[[1,3,r(60,70,200,30,6)],[1,1,r(16,60,30,50,6)+l("M274 85c20 0 26 20 26 50","g dick")+pi(160,40,"Alles trennen")],[2,3,c(160,85,11,"x f")],[2,2,l("M20 85h30","k")+pf(270,85,300,85)+pi(160,128,"Siehst du Licht?")],[3,3,l("M6 85h140","k dick")+pf(176,85,250,85)+pi(80,124,"Besenstiel")],[4,4,l("M40 60c60 0 40 80 100 80s60-90 130-80","g rohr")+pf(150,40,90,30)+pf(170,40,240,30)+pi(160,180,"Ziehen und schütteln")],[5,5,r(80,70,160,50,12)+l("M100 100l14 10 14-10 14 10 14-10 14 10 14-10 14 10 14-10","m")+l("M130 92c10 20 20-10 30 10","x")+pi(160,146,"Haare aufschneiden")]],
+ tipp:"Socken und Spielzeug sind die häufigsten Täter.",sonst:["beutel","filter"]},
+
+buerste:{g:"staubsauger",t:"Bürstenwalze frei schneiden",u:"Haare und Fäden bremsen die Walze.",z:"15 Min.",s:1,k:"0 €",w:["Schere","Pinzette","Münze oder Schraubendreher"],si:["sakku"],
+ st:[["Düse umdrehen","Leg sie auf ein Tuch."],["Walze herausnehmen","Meist hält sie ein Riegel an der Seite. Dreh ihn mit einer Münze."],["Haare aufschneiden","Schneide längs an der Rille entlang. Dann ziehst du die Haare leicht ab. Nicht in die Borsten schneiden."],["Enden säubern","An den Lagern links und rechts sitzen auch Haare. Nimm die Pinzette."],["Einsetzen und drehen","Mit der Hand muss sich die Walze leicht drehen. Riegel schließen."]],
+ b:[[1,2,r(40,50,240,60,14)+r(60,64,200,32,14,"m")],[1,0,l("M70 80h180","m")],[2,2,r(256,66,20,28,4,"k")+pi(240,134,"Riegel drehen")],[3,0,r(60,66,200,28,14,"k")+l("M76 70l20 20M106 70l20 20M136 70l20 20M166 70l20 20M196 70l20 20M226 70l20 20","m")],[3,3,l("M120 60c4 14-4 26 0 40M140 60c4 14-4 26 0 40M160 60c4 14-4 26 0 40","x")+l("M60 140l40-30M60 120l44 6","g dick")+pi(200,130,"Längs schneiden")],[4,4,c(62,80,10,"x")+c(258,80,10,"x")+pi(160,128,"Beide Enden")],[5,5,l("M110 50a50 14 0 0 1 100 0","o")+pf(206,44,212,54,"o")+ja(160,130,1.2)]],
+ tipp:"Bei langen Haaren im Haushalt einmal im Monat nachschauen.",sonst:["!innen"]},
+
+flicken:{g:"fahrrad",t:"Schlauch flicken",u:"Der Schlauch hat ein kleines Loch, oft durch Glas oder einen Dorn.",z:"30–45 Min.",s:2,k:"3–12 €",w:["Reifenheber","Flickzeug","Luftpumpe","Schraubenschlüssel"],si:["stand","ebike"],
+ st:[["Rad ausbauen","Öffne Schnellspanner oder Muttern. Lass die restliche Luft ab."],["Mantel abheben","Setz zwei Reifenheber an und heb eine Seite über die Felge. Kein Schraubendreher, der sticht neue Löcher."],["Loch finden","Schlauch herausnehmen und aufpumpen. Halte ihn ans Ohr oder in Wasser. Blasen zeigen das Loch. Markiere es."],["Aufrauen und kleben","Luft ablassen, trocknen und mit Schleifpapier aufrauen. Kleber dünn auftragen und warten, bis er matt ist. Dann den Flicken 1 Minute fest drücken."],["Mantel prüfen","Fühl vorsichtig innen nach, ob noch Glas oder ein Dorn steckt. Zieh es heraus."],["Einbauen und aufpumpen","Schlauch leicht aufpumpen und ohne Drehung einlegen. Mantel mit den Händen aufziehen. Druck steht auf dem Mantel. Rad fest einbauen, dann Bremsen testen."]],
+ b:[[1,2,RAD(150,100,82)],[1,1,l("M150 100h60","k dick")+l("M210 100v-22","k dick")+pi(252,64,"Spanner öffnen")],[2,2,l("M196 176L262 190M218 160L286 160","k dick")+pi(252,130,"2 Reifenheber")],[3,4,c(150,96,72,"g rohr")],[3,3,l("M66 130c14-6 24 6 38 0","w")+c(206,140,5,"x")+c(220,150,3,"w")+c(228,140,4,"w")+c(234,128,3,"w")+pi(262,166,"Blasen = Loch","w")],[4,4,r(184,122,44,32,8,"k f")+pi(262,110,"Flicken drücken")],[5,6,RAD(150,100,82)],[5,5,l("M224 60l14-10-4 16z","x f")+pi(270,34,"Glas raus","x")],[6,6,ja(150,100,2.4)+r(270,60,18,70,4)+l("M279 60V36M264 36h30M279 130c0 40-30 40-52 30","g dick")]],
+ tipp:"Ein Ersatzschlauch unterwegs ist schneller als ein Flicken. Den alten flickst du zu Hause.",sonst:["mantel","!rad2"]},
+
+mantel:{g:"fahrrad",t:"Neuen Mantel aufziehen",u:"Ein Mantel mit Riss oder ohne Profil schützt den Schlauch nicht mehr.",z:"40 Min.",s:2,k:"15–45 €",w:["Neuer Mantel","Reifenheber","Luftpumpe","Schraubenschlüssel"],si:["stand","ebike"],
+ st:[["Größe ablesen","Auf der Seite steht zum Beispiel 42-622. Beide Zahlen brauchst du beim Kauf."],["Alten Mantel abnehmen","Rad ausbauen, Luft raus, mit Reifenhebern beide Seiten abheben."],["Laufrichtung beachten","Der Pfeil auf dem neuen Mantel zeigt in Fahrtrichtung. Erst eine Seite aufziehen."],["Schlauch einlegen","Ventil gerade durch das Loch, Schlauch leicht aufgepumpt hineinlegen."],["Zweite Seite aufziehen","Mit den Daumen drücken, am Ventil aufhören. Der Schlauch darf nicht eingeklemmt sein. Aufpumpen, einbauen und Bremsen testen."]],
+ b:[[1,0,RAD(150,100,82)],[1,1,pi(150,24,"42-622")+pf(250,24,192,24)+pi(276,24,"Größe")],[2,2,l("M218 160L286 160M196 176L262 190","k dick")+pi(266,130,"Abheben")],[3,3,l("M84 40a90 90 0 0 1 120-10","k")+pf(200,27,214,36)+pi(270,60,"Laufrichtung")],[4,4,c(150,100,75,"k")+l("M150 178v-22","k dick")+pi(214,186,"Ventil gerade")],[5,5,c(150,100,82,"o")+ja(150,100,2.4)]],
+ tipp:"Mäntel mit Pannenschutz kosten etwas mehr und sparen viel Ärger.",sonst:["!rad2"]},
+
+ketteab:{g:"fahrrad",t:"Kette wieder auflegen",u:"Die Kette ist beim Schalten oder Ruckeln vom Zahnrad gerutscht.",z:"5 Min.",s:1,k:"0 €",w:["Handschuhe oder Taschentuch","Stock"],si:["stand","ebike"],
+ st:[["Klein schalten","Schalte vorne auf das kleine Zahnrad."],["Kette locker machen","Drück das Schaltwerk hinten nach vorne. Jetzt hängt die Kette durch."],["Unten auflegen","Leg die Kette unten auf die Zähne des vorderen Rads. Finger weg von den Zähnen."],["Pedal langsam rückwärts drehen","Dreh mit der anderen Hand. Die Kette zieht sich von allein auf."],["Probe drehen","Hinterrad anheben und durchschalten. Springt sie oft ab, ist die Schaltung verstellt."]],
+ b:[[1,0,KET()],[1,1,c(220,96,26,"k")+pi(220,32,"Kleines Rad")],[2,2,c(76,152,9)+l("M84 124L76 152","g dick")+pf(76,168,122,168)+pi(196,178,"Nach vorne drücken")],[3,3,l("M190 124c14 16 46 16 60 0","k dick")+pi(220,172,"Unten auflegen")],[4,4,l("M270 128a56 56 0 0 1-40 26","k")+pf(238,152,226,154)+pi(250,178,"Langsam rückwärts")],[5,5,ja(150,96,1.8)]],
+ tipp:"Beim Schalten leicht treten. Dann springt die Kette seltener.",sonst:["schaltung","!rad2"]},
+
+kette:{g:"fahrrad",t:"Kette putzen und ölen",u:"Eine trockene oder schmutzige Kette quietscht und nutzt schnell ab.",z:"15 Min.",s:1,k:"5–10 €",w:["Alte Lappen","Kettenöl","Alte Zahnbürste"],si:["stand","ebike"],
+ st:[["Kette abwischen","Lappen um die Kette legen und das Pedal langsam rückwärts drehen."],["Zahnräder bürsten","Entferne schwarzen Schmutz zwischen den Zähnen."],["Öl auftragen","Ein Tropfen auf jedes Glied, innen an der Kette. Kein Speiseöl."],["Einwirken lassen","10 Minuten warten und dabei ein paar Mal drehen."],["Überschuss abwischen","Außen soll die Kette fast trocken sein. Es darf kein Öl auf Bremse oder Felge kommen."]],
+ b:[[1,0,KET()],[1,1,r(134,58,34,26,6,"k f")+pi(150,30,"Lappen halten")],[2,2,l("M50 60l22 26","k dick")+pi(66,46,"Bürsten")],[3,3,tropf(150,96,.9)+l("M140 60h20v26h-20zM147 86h6v8h-6z","k")+pi(150,154,"1 Tropfen je Glied")],[4,4,l("M150 96v-18M150 96l12 8","k")+c(150,96,24,"k")+pi(150,154,"10 Minuten")],[5,5,ja(150,100,1.6)+c(286,40,16,"m")+nein(286,40,7)+pi(268,18,"Kein Öl: Bremse","x")]],
+ tipp:"Nach jeder Regenfahrt abwischen, etwa einmal im Monat ölen.",sonst:["schaltung","!rad2"]},
+
+schaltung:{g:"fahrrad",t:"Schaltung feiner einstellen",u:"Der Schaltzug hat sich gedehnt. Die Kette findet das Zahnrad nicht genau.",z:"20 Min.",s:2,k:"0 €",w:["Montageständer oder Helfer"],si:["stand","ebike"],gilt:"Gilt für Kettenschaltung mit Zug, nicht für Nabenschaltung.",
+ st:[["Hinterrad anheben","Eine Person hält das Rad hoch oder es hängt im Ständer."],["Auf das kleinste Zahnrad schalten","Dreh dabei das Pedal."],["Einstellrad finden","Wo der Zug ins Schaltwerk oder in den Schalthebel geht, sitzt eine kleine Tonne zum Drehen."],["Vierteldrehungen","Will die Kette nicht auf das größere Rad? Dreh das Rad heraus. Will sie nicht auf das kleinere? Dreh es hinein. Immer nur eine Vierteldrehung."],["Alle Gänge testen","Einmal rauf und runter schalten. Die kleinen Anschlag-Schrauben nicht verdrehen."]],
+ b:[[1,0,[34,29,24,19].map((q,i)=>c(110+i*3,88,q,i%2?"m":"g")).join("")+c(120,150,10)+l("M118 100L120 150M128 106l20 24","g dick")],[1,1,pf(60,180,60,120)+pi(66,104,"Anheben")],[2,2,c(119,88,19,"k")+pi(216,60,"Kleinstes Rad")+pf(180,70,142,84)],[3,5,r(148,126,30,14,4,"k")+l("M178 133c40 0 60-30 110-30","m")],[3,3,pi(220,160,"Einstellrad")],[4,4,l("M156 118a14 20 0 0 1 16 0M170 148a14 20 0 0 1-14 0","k")+pi(224,164,"¼ Drehung")],[5,5,ja(230,70,1.8)]],
+ tipp:"Merk dir, wie oft du gedreht hast. Dann kannst du immer zurück.",sonst:["!rad2"]},
+
+bremse:{g:"fahrrad",t:"Felgenbremse einstellen",u:"Beläge sind abgenutzt, sitzen schief oder der Zug ist zu locker.",z:"30 Min.",s:2,k:"0–15 €",w:["Innensechskant-Schlüssel","Lappen","Neue Beläge bei Bedarf"],si:["stand","ebike"],
+ st:[["Beläge ansehen","Sind die Rillen im Gummi weg? Dann neue Beläge kaufen."],["Felge abwischen","Schmutz und Öl müssen weg. Nimm einen sauberen Lappen, kein Öl."],["Belag ausrichten","Löse die Schraube am Belag. Er muss die Felge flach treffen, nie den Reifen. Halt ihn fest und zieh die Schraube an."],["Zug nachstellen","Dreh die Rändelschraube am Bremshebel etwas heraus. Die Beläge sollen 1 bis 2 mm Abstand haben."],["Bremsprobe machen","Hebel kräftig ziehen, 10-mal. Er darf den Lenker nicht berühren. Dann im Stand und ganz langsam testen. Unsicher? Lass die Werkstatt schauen."]],
+ b:[[1,0,l("M130 190V60a30 30 0 0 1 60 0v130","g")+r(146,40,28,150,8,"m")+l("M108 170C90 90 120 40 160 30C200 40 230 90 212 170","g dick")+r(116,96,14,34,3,"k")+r(190,96,14,34,3,"k")],[1,1,l("M116 104h14M116 112h14M116 120h14","m")+pi(56,112,"Rillen da?")],[2,2,r(200,136,26,20,5,"w f")+pi(264,146,"Abwischen","w")],[3,3,pf(80,113,112,113)+pf(240,113,208,113)+pi(262,88,"Nur die Felge")],[4,4,pi(70,140,"1–2 mm","o")+pi(160,16,"Zug spannen")],[5,5,ja(160,110,1.8)+pi(262,176,"Erst langsam testen","x")]],
+ tipp:"Beläge immer paarweise wechseln, also links und rechts zusammen.",sonst:["!bremse2"]},
+
+kabel:{g:"handy",t:"Kabel ersetzen",u:"Das Ladekabel ist innen gebrochen. Das ist die häufigste und billigste Ursache.",z:"2 Min.",s:1,k:"5–15 €",w:["Neues Kabel"],si:["akkuok"],
+ st:[["Altes Kabel aussortieren","Knicke am Stecker zeigen den Bruch. Nicht mit Klebeband flicken, das kann heiß werden."],["Passendes Kabel kaufen","Schau auf den Anschluss: USB-C, Lightning oder Micro-USB."],["Testen","Lädt es? Dann hast du ein ganzes Handy gerettet."],["Länger haltbar machen","Zieh am Stecker, nicht am Kabel. Nicht eng um das Netzteil wickeln."]],
+ b:[[1,1,l("M30 100h90l14-16 16 32 14-16h40","x dick")+r(204,84,50,32,6)+pi(142,150,"Knick = Bruch","x")],[2,2,r(40,84,50,26,13)+r(48,94,34,6,3,"m")+r(136,86,48,22,6)+l("M146 97h28","m")+l("M230 86h50l-6 22h-38z","g")+pi(65,134,"USB-C")+pi(160,134,"Lightning")+pi(256,134,"Micro-USB")],[3,3,HA()+l("M152 60l-12 30h20l-12 30","k dick")+pi(256,100,"Lädt wieder","o")],[4,4,r(200,76,60,48,8)+l("M200 100h-24","g dick")+r(140,86,36,28,6,"o")+l("M140 100H40","g dick")+pf(158,70,120,70,"o")+pi(158,140,"Hier ziehen","o")]],
+ tipp:"Alte Kabel kommen zum Elektroschrott, nicht in den Hausmüll.",sonst:["buchse","!netzteil"]},
+
+buchse:{g:"handy",t:"Ladebuchse reinigen",u:"In der Buchse sitzt Staub aus der Hosentasche. Der Stecker rastet nicht ganz ein.",z:"10 Min.",s:1,k:"0 €",w:["Zahnstocher aus Holz","Taschenlampe","Weicher Pinsel"],si:["akkuok","aus"],
+ st:[["Hineinleuchten","Siehst du grauen Filz am Boden der Buchse?"],["Zahnstocher ansetzen","Nimm Holz oder Kunststoff, nie eine Nadel oder Büroklammer. Geh am Rand entlang."],["Staub herausheben","Ganz sanft und ohne Druck. In der Mitte sitzen bei USB-C feine Kontakte. Berühr sie nicht."],["Auspinseln","Halte das Handy mit der Buchse nach unten und pinsel den Rest heraus. Nicht hineinpusten, denn Atem ist feucht."],["Stecker testen","Er muss mit einem leichten Klick sitzen. Handy einschalten und laden."]],
+ b:[[1,0,r(30,40,260,110,24)+r(90,66,140,56,28,"g")+r(116,88,88,12,5,"m")],[1,4,l("M100 108c10 8 20-4 34 6s20 0 30 4","x dick")],[1,1,l("M160 190L130 124M160 190L190 124","k strich")+pi(236,178,"Licht")],[2,3,l("M60 190L112 112","k dick")],[2,2,pi(124,176,"Holz, kein Metall")],[3,3,pf(150,138,190,164)+pi(160,54,"Kontakte schonen","x")],[4,4,l("M170 188l-10-60","k dick")+l("M150 126h20l-4-16h-12z","k f")+pi(226,176,"Pinsel")],[5,5,ja(160,94,1.8)+pi(160,172,"Klick!","o")]],
+ tipp:"Wackelt der Stecker danach noch, ist die Buchse gebrochen. Das macht die Werkstatt.",sonst:["hneu","!display"]},
+
+hakku:{g:"handy",t:"Stromfresser finden",u:"Oft leert eine App, das helle Display oder schlechter Empfang den Akku.",z:"10 Min.",s:1,k:"0 €",w:["Nur das Handy"],si:["akkuok"],
+ st:[["Akku-Liste öffnen","Einstellungen, dann „Akku“ oder „Batterie“. Dort siehst du, welche App am meisten braucht."],["Stromfresser stoppen","App aktualisieren, Hintergrund-Aktivität ausschalten oder App löschen."],["Display dunkler","Automatische Helligkeit an und Bildschirm nach 30 Sekunden aus."],["Akku-Zustand ansehen","Viele Handys zeigen die „maximale Kapazität“. Unter etwa 80 Prozent lohnt sich ein neuer Akku."],["Akku schonen","Am besten zwischen 20 und 80 Prozent halten. Nicht in der Sonne laden."]],
+ b:[[1,0,HA()],[1,2,r(134,40,52,10,3,"x f")+r(134,58,34,10,3,"k f")+r(134,76,22,10,3,"m")+r(134,94,14,10,3,"m")],[1,1,pi(252,46,"Größter Verbrauch")+pf(208,58,190,48)],[2,2,nein(160,45,12)+pi(252,46,"Stoppen","x")],[3,3,c(160,90,14,"k")+l("M160 66v-8M160 114v8M136 90h-8M184 90h8","k")+pi(262,90,"Dunkler")],[4,4,r(140,50,40,76,6)+r(153,44,14,6,2)+r(144,78,32,44,3,"o f")+pi(260,90,"Unter 80 %?")],[5,5,r(140,50,40,76,6)+r(153,44,14,6,2)+r(144,66,32,44,3,"o f")+l("M134 66h52M134 110h52","k")+pi(248,66,"80 %","o")+pi(248,110,"20 %","o")]],
+ tipp:"Ein neuer Akku macht ein altes Handy oft wieder zu einem guten Handy.",sonst:["!display"]},
+
+hneu:{g:"handy",t:"Neustart erzwingen",u:"Das Betriebssystem hat sich aufgehängt. Das sieht aus wie ein Defekt.",z:"5–40 Min.",s:1,k:"0 €",w:["Ladekabel","Weiches Tuch"],si:["akkuok"],
+ st:[["Erst laden","Lass es 30 Minuten am Kabel. Ein ganz leerer Akku zeigt zuerst nichts an."],["Hülle und Folie ab","Display trocken abwischen. Dicke Folien stören die Berührung."],["Neustart erzwingen","Android: Ein-Taste und Leiser-Taste etwa 10 bis 20 Sekunden halten. iPhone ab Modell 8: kurz lauter, kurz leiser, dann die Seitentaste halten, bis das Logo kommt."],["Aktualisieren","Wenn es wieder läuft: Daten sichern und das System-Update machen."]],
+ b:[[1,0,HA()],[1,1,l("M160 180v18","g dick")+r(142,70,36,56,5,"m")+r(145,110,30,13,2,"x f")+pi(250,100,"30 Min. laden")],[2,2,r(114,6,92,180,16,"k")+pf(212,60,250,40)+pi(268,64,"Hülle ab")],[3,3,r(198,60,5,26,2,"k f")+r(117,50,5,40,2,"k f")+pf(246,73,208,73)+pf(74,70,112,70)+pi(262,98,"Ein-Taste")+pi(54,98,"Leiser-Taste")],[4,4,l("M138 92a22 22 0 1 1 6 18","o")+pf(140,104,146,112,"o")+pi(160,140,"Update","o")]],
+ tipp:"Die genaue Tasten-Kombination für dein Modell steht auf der Hilfeseite des Herstellers.",sonst:["buchse","!display"]},
+
+nass:{g:"handy",t:"Nasses Handy retten",u:"Wasser macht zusammen mit Strom die Technik kaputt. Also schnell Strom weg.",z:"10 Min. + 48 Std.",s:1,k:"0 €",w:["Saugfähiges Tuch","SIM-Nadel"],si:["trocken"],
+ st:[["Sofort ausschalten","Nicht ausprobieren, ob noch alles geht. Nicht laden."],["Abtrocknen","Hülle ab, SIM-Fach heraus und alles abtupfen. Nicht schütteln, sonst läuft Wasser tiefer hinein."],["Buchse nach unten","Stell es schräg auf, damit Wasser herausläuft."],["48 Stunden an der Luft","Trockener Platz mit Luftzug. Kein Föhn, kein Backofen, keine Heizung. Reis hilft nicht, sein Staub schadet eher."],["Einschalten und Daten sichern","Geht es an, sichere sofort alle Daten. Wird es heiß oder wölbt es sich: aus damit und weg vom Körper. Salzwasser oder Cola? Gleich zur Werkstatt."]],
+ b:[[1,0,HA()],[1,1,c(160,90,22,"x")+l("M160 72v18","x dick")+tropf(96,50)+tropf(226,40)+tropf(240,90)+pi(160,136,"Sofort aus","x")],[2,2,r(204,70,44,34,8,"w f")+pi(250,124,"Abtupfen","w")+r(74,60,26,18,3,"k")+pf(118,69,102,69)+pi(66,42,"SIM raus")],[3,3,tropf(160,180,.8)+pf(230,130,230,176,"w")+pi(262,110,"Öffnung unten","w")],[4,4,c(56,80,26,"k")+l("M56 62v18l12 8","k")+pi(56,126,"48 Stunden")+pi(260,80,"Kein Föhn","x")+pi(260,108,"Kein Reis","x")],[5,5,ja(160,90,1.6)+pi(160,130,"Daten sichern","o")]],
+ tipp:"Auch „wasserdichte“ Handys verlieren mit den Jahren ihren Schutz.",sonst:["!display"]},
+
+hspeicher:{g:"handy",t:"Speicher frei machen",u:"Ist der Speicher fast voll, wird jedes Handy langsam.",z:"20 Min.",s:1,k:"0 €",w:["Nur das Handy","Computer für die Sicherung"],si:["akkuok"],
+ st:[["Neu starten","Einmal ganz aus und wieder an. Das hilft oft schon."],["Speicher ansehen","Einstellungen, dann „Speicher“. Sind weniger als 10 Prozent frei?"],["Videos und Fotos sichern","Kopiere sie auf den Computer. Prüfe die Kopie. Lösche sie erst danach vom Handy."],["Apps ausmisten","Lösche, was du 3 Monate nicht benutzt hast."],["Updates machen","System und Apps aktualisieren. Bekommt dein Handy keine Updates mehr? Dann kein Online-Banking mehr damit."]],
+ b:[[1,0,HA()],[1,1,l("M140 90a20 20 0 1 1 6 16","k")+pf(141,98,147,107)],[2,2,r(134,60,52,90,6)+r(138,68,44,78,3,"x f")+pi(256,90,"Fast voll","x")],[3,3,r(228,60,70,48,5)+l("M216 122h94","g dick")+pf(186,84,224,84)+pi(262,144,"Erst sichern")],[4,4,[0,1,2].map(i=>r(134+i*19,50,14,14,3,i==1?"x":"m")+r(134+i*19,72,14,14,3,i==0?"x":"m")).join("")+pi(252,64,"Weg damit","x")],[5,5,r(134,60,52,90,6)+r(138,110,44,36,3,"o f")+pi(250,120,"Wieder Platz","o")]],
+ tipp:"In Chat-Apps liegen oft viele Gigabyte Videos. Schau dort zuerst.",sonst:["hneu","!display"]},
+
+lreset:{g:"laptop",t:"Restspannung ablassen",u:"Manchmal hängt die Steuerung. Sie braucht einen vollständigen Neustart.",z:"10 Min.",s:1,k:"0 €",w:["Passendes Netzteil"],si:["akkuok","aus"],
+ st:[["Alles abstecken","Netzteil, Maus, USB-Sticks und Bildschirm."],["Akku nur, wenn er außen sitzt","Hat dein Laptop einen Akku mit Riegel? Dann nimm ihn heraus. Fest eingebaute Akkus bleiben drin."],["Ein-Taste 30 Sekunden drücken","Dabei geht nichts an. Das ist richtig so."],["Nur Netzteil anstecken","Direkt in die Wandsteckdose. 15 Minuten laden, dann einschalten."],["Bild prüfen","Leuchten Lampen, aber das Bild bleibt schwarz? Schließ einen Fernseher an. Ist dort ein Bild, ist nur das Display defekt."]],
+ b:[[1,0,LA()],[1,1,l("M20 150h40","g dick")+nein(62,150,8)+pi(48,124,"Abstecken")],[2,2,r(110,178,100,16,4,"k")+l("M120 176v-2","k")+pi(270,186,"Akku mit Riegel")],[3,3,c(222,122,5,"k f")+pf(272,96,230,118)+pi(266,82,"30 Sekunden")],[4,4,l("M20 150h52","o dick")+pi(44,124,"Laden","o")+l("M164 34l-12 24h18l-12 24","k dick")],[5,5,r(240,20,72,50,4)+l("M266 70v10h20V70","g")+l("M236 60h-12","k dick")+c(276,45,10,"o")+pi(272,96,"Test-Bild")]],
+ tipp:"Ein Netzteil mit zu wenig Watt lädt manche Laptops gar nicht. Die Watt-Zahl steht auf dem Aufkleber.",sonst:["!netzteil","!laptop"]},
+
+lluft:{g:"laptop",t:"Lüftung sauber machen",u:"Staub verstopft die Luftschlitze oder eine Decke hält sie zu.",z:"15 Min.",s:1,k:"0–8 €",w:["Druckluft-Dose","Weicher Pinsel"],si:["akkuok","aus","luft"],
+ st:[["Schlitze suchen","Sie sind unten und an der Seite oder hinten."],["Staub abpinseln","Pinsel außen über alle Schlitze."],["Kurz durchpusten","Dose aufrecht halten. Nur kurze Stöße von 1 Sekunde, mit etwas Abstand. Keinen Staubsauger nehmen, er kann sich statisch aufladen."],["Hart und frei hinstellen","Tisch statt Decke. Ein flacher Ständer hilft sehr."],["Programme prüfen","Windows: Strg + Umschalt + Esc. Mac: Aktivitätsanzeige. Welches Programm braucht viel „CPU“? Beenden oder aktualisieren."]],
+ b:[[1,4,r(50,60,220,90,10)+[0,1,2,3,4,5,6].map(i=>l(`M${120+i*13} 84v36`,"k")).join("")],[1,1,pi(160,44,"Luftschlitze")],[2,2,l("M200 170l-24-50","k dick")+l("M164 122h22l-4-18h-14z","k f")+pi(250,176,"Pinsel")],[3,3,r(262,20,28,70,6)+l("M262 34L222 80","g")+l("M214 88l-14 6M212 94l-12 12","w")+pi(196,30,"Kurze Stöße","w")],[4,4,l("M20 172h280","g dick")+l("M80 150v18M240 150v18","g dick")+pf(120,166,180,166,"o")+pi(160,186,"Luft kommt durch","o")],[5,5,LA()+r(104,36,90,10,3,"x f")+r(104,54,40,10,3,"k f")+r(104,72,20,10,3,"m")+pi(262,42,"CPU hoch","x")]],
+ tipp:"Alle paar Jahre lohnt sich eine Innenreinigung im Repair-Café oder in der Werkstatt.",sonst:["lschnell","!laptop"]},
+
+lschnell:{g:"laptop",t:"Laptop schneller machen",u:"Zu viele Programme starten mit und die Platte ist voll.",z:"30 Min.",s:1,k:"0 €",w:["Externe Festplatte oder USB-Stick"],si:["akkuok"],
+ st:[["Daten sichern","Kopiere wichtige Dateien auf eine externe Platte. Prüfe, ob du sie öffnen kannst."],["Neu starten und aktualisieren","Alle Updates machen und danach neu starten."],["Autostart aufräumen","Windows: Task-Manager, dann „Autostart“. Mac: Einstellungen, „Anmeldeobjekte“. Schalte aus, was du nicht sofort brauchst. Virenschutz bleibt an."],["Platz schaffen","Programme deinstallieren, Papierkorb leeren. Mindestens 15 Prozent sollten frei sein."],["Aufrüsten lassen","Hat er noch eine alte Festplatte? Eine SSD und mehr Arbeitsspeicher wirken oft wie ein neuer Laptop. Das macht ein Repair-Café oder eine Werkstatt."]],
+ b:[[1,0,LA()],[1,1,r(262,120,44,60,6,"k")+pf(240,150,260,150)+pi(276,104,"Sichern")],[2,2,l("M142 62a20 20 0 1 1 6 14","k")+pf(143,70,149,78)],[3,3,[0,1,2,3].map(i=>r(104,30+i*17,70,9,3,"m")+r(186,29+i*17,20,11,5,i%2?"x f":"o f")).join("")+pi(276,60,"Aus","x")],[4,4,c(160,58,26,"m")+l("M160 58V32A26 26 0 0 1 183 70Z","o f")+pi(270,60,"15 % frei","o")],[5,5,r(108,36,104,44,5,"k")+l("M116 80v6M126 80v6M136 80v6M146 80v6","k")+pi(160,58,"SSD")]],
+ tipp:"Läuft auf dem alten Laptop kein aktuelles Windows mehr? Linux ist kostenlos und oft flott.",sonst:["lluft","!laptop"]},
+
+lnass:{g:"laptop",t:"Flüssigkeit im Laptop",u:"Jetzt zählt jede Sekunde. Strom weg, bevor es einen Kurzschluss gibt.",z:"10 Min. + Werkstatt",s:1,k:"je nach Schaden",w:["Tuch","Handtuch"],si:["trocken"],
+ st:[["Steckdose zuerst","Ist das Netzteil nass? Dann nicht anfassen, sondern Sicherung ausschalten. Ist es trocken, zieh es aus der Steckdose."],["Sofort ausschalten","Ein-Taste so lange drücken, bis alles aus ist. Nicht erst speichern."],["Umdrehen","Klapp ihn auf und stell ihn wie ein Zelt auf ein Handtuch, Tastatur nach unten."],["Nicht wieder einschalten","Kein Föhn. Bring ihn möglichst am selben Tag zur Werkstatt. Bei Kaffee, Saft oder Bier ist das besonders wichtig, denn Reste greifen die Technik an."]],
+ b:[[1,2,LA()+tropf(130,122,.8)+tropf(170,120,.8)+tropf(200,130,.8)],[1,1,l("M20 150h40","g dick")+nein(62,150,8)+pi(50,124,"Strom weg","x")],[2,2,c(222,122,5,"x f")+pi(266,96,"Lange drücken","x")+pf(258,106,230,119,"x")],[3,4,l("M60 170L160 40L260 170","g rohr")+l("M40 180h240","k dick")],[3,3,tropf(120,140,.9)+tropf(160,120,.9)+tropf(200,140,.9)+pi(160,20,"Wie ein Zelt")],[4,4,nein(160,120,16)+pi(160,154,"Aus lassen","x")]],
+ tipp:"Getränke immer auf die andere Seite vom Tisch stellen.",sonst:["!laptop"]},
+
+ltaste:{g:"laptop",t:"Tasten säubern",u:"Krümel oder Staub sitzen unter der Taste.",z:"10 Min.",s:1,k:"0–8 €",w:["Druckluft-Dose","Weicher Pinsel","Mikrofasertuch"],si:["akkuok","aus","luft"],
+ st:[["Umdrehen und klopfen","Laptop aufklappen, umdrehen und sanft auf die Rückseite klopfen."],["Schräg halten und pusten","Halte ihn schräg. Kurze Luftstöße unter die Taste, von links nach rechts."],["Rand abwischen","Tuch leicht feucht machen, nie nass. Fahr um die Taste herum."],["Taste mehrmals drücken","Geht sie wieder? Heb Tasten nicht ab. Bei flachen Laptops brechen die Halter sehr leicht."]],
+ b:[[1,1,l("M50 60L160 130L270 60","g rohr")+c(130,140,2.5,"x")+c(150,150,2.5,"x")+c(176,144,2.5,"x")+c(164,164,2,"x")+pf(160,60,160,100)+pi(160,44,"Sanft klopfen")],[2,4,[0,1,2,3].map(i=>[0,1].map(j=>r(52+i*56,60+j*52,46,42,6,i==1&&j==0?"k":"g")).join("")).join("")],[2,2,r(262,10,26,54,6)+l("M262 24L160 74","g")+pi(200,26,"Kurze Stöße","w")],[3,3,l("M104 56h54v50h-54z","w strich")+pi(132,36,"Rundherum","w")],[4,4,pf(131,30,131,66)+ja(131,84,.8)+pi(131,20,"Drücken","o")]],
+ tipp:"Bis zur Reparatur hilft eine USB-Tastatur.",sonst:["!laptop"]},
+
+perlator:{g:"wasserhahn",t:"Perlator entkalken",u:"Vorne im Hahn sitzt ein kleines Sieb, der Perlator. Es ist verkalkt.",z:"10 Min. + 1 Std. einweichen",s:1,k:"0–5 €",w:["Zange mit Lappen","Glas mit Essig","Alte Zahnbürste"],si:["stopfen"],
+ st:[["Perlator abschrauben","Dreh ihn von unten gesehen gegen den Uhrzeigersinn. Sitzt er fest, nimm die Zange mit einem Lappen."],["Teile merken","Mach ein Foto, wie Sieb und Gummi liegen."],["In Essig legen","Nimm Haushaltsessig oder Zitronensäure in kaltem Wasser, etwa 1 Stunde. Nie mit Chlorreiniger mischen, dabei entsteht giftiges Gas."],["Abbürsten und spülen","Lass kurz Wasser ohne Perlator laufen. Das spült Sand heraus."],["Anschrauben","Gummi einlegen, handfest zudrehen. Der Strahl ist wieder weich und voll."]],
+ b:[[1,0,HN()],[1,1,r(168,114,28,16,3,"k")+l("M156 140a28 10 0 0 0 52 0","k")+pi(256,122,"Abdrehen")],[2,4,r(232,52,34,16,3,"k")+c(249,86,15,"k")+l("M236 82h26M236 90h26M243 74v24M255 74v24","m")],[2,2,pi(256,30,"Foto machen")],[3,3,l("M222 46v66h54V46","g")+l("M224 60c10-5 16 5 26 0s16 5 24 0","w")+pi(250,132,"1 Std. Essig","w")],[4,4,l("M300 60l-34 24","k dick")+l("M182 116v60","w dick")+pi(256,124,"Bürsten")],[5,5,r(168,114,28,16,3,"o")+l("M176 134v44M183 134v44M190 134v44","w")+ja(250,120,1.4)]],
+ tipp:"Perlatoren zum Wassersparen kosten nur ein paar Euro.",sonst:["!wasser"]},
+
+dichtung:{g:"wasserhahn",t:"Dichtung wechseln (2 Griffe)",u:"Unter dem Griff sitzt eine kleine Gummischeibe. Sie ist hart geworden.",z:"30 Min.",s:2,k:"2–15 €",w:["Schraubendreher","Schraubenschlüssel oder Zange mit Lappen","Neue Dichtung","Handtuch"],si:["haupt","stopfen"],
+ st:[["Kalt oder warm?","Fühl vorher am Tropfen, welche Seite undicht ist. An dieser Seite arbeitest du."],["Griff abnehmen","Heb die farbige Kappe ab. Darunter ist eine Schraube. Löse sie und zieh den Griff ab."],["Oberteil herausdrehen","Setz den Schraubenschlüssel an und dreh gegen den Uhrzeigersinn. Halt den Hahn mit der anderen Hand fest."],["Dichtung tauschen","Unten sitzt die Gummischeibe. Nimm sie mit zum Baumarkt und kauf die gleiche Größe. Hat dein Oberteil keine Gummischeibe, tausch es ganz aus."],["Zusammenbauen","Oberteil eindrehen und mit Gefühl festziehen. Griff drauf, Schraube, Kappe."],["Wasser langsam aufdrehen","Beobachte alles 10 Minuten. Tropft nichts? Geschafft."]],
+ b:[[1,2,HN()],[1,1,tropf(183,120)+tropf(183,146,.8)+pi(258,136,"Kalt oder warm?","w")],[2,2,l("M88 54H132","k dick")+pf(110,44,110,14)+pi(190,28,"Griff abziehen")],[3,5,r(140,30,40,24,4)+r(134,54,52,22,3)+r(142,76,36,40,3)+l("M142 84h36M142 92h36M142 100h36","m")],[3,3,l("M186 65h90","k dick")+pi(248,42,"Lösen")+l("M126 40a40 14 0 0 0 0 40","k")],[4,4,r(140,124,40,12,4,"k f")+pf(220,130,186,130)+pi(262,130,"Dichtung")],[5,5,r(140,118,40,12,4,"o f")+pf(110,150,110,90)+pi(62,166,"Zurück")],[6,6,HN()+ja(240,120,1.6)+pi(244,160,"Tropft nicht","o")]],
+ tipp:"Wechsle gleich beide Seiten. Dann hast du lange Ruhe.",sonst:["!wasser"]},
+
+kartusche:{g:"wasserhahn",t:"Kartusche wechseln (1 Hebel)",u:"Im Hebel-Hahn regelt eine Kartusche das Wasser. Sie ist abgenutzt oder verkalkt.",z:"40 Min.",s:3,k:"10–40 €",w:["Kleiner Schraubendreher","Innensechskant-Schlüssel","Zange mit Lappen","Passende Kartusche"],si:["haupt","stopfen"],
+ st:[["Marke und Modell suchen","Kartuschen passen nur zum Modell. Mach ein Foto. Oft ist es klüger, die alte erst auszubauen und mitzunehmen."],["Hebel abnehmen","Heb den kleinen roten und blauen Punkt ab. Dahinter sitzt eine Schraube. Lösen und Hebel abziehen."],["Abdeckung und Ring lösen","Dreh die runde Kappe ab. Darunter ist ein Ring. Löse ihn mit der Zange und einem Lappen."],["Kartusche tauschen","Zieh die alte gerade nach oben heraus. Wisch den Sitz sauber. Die neue hat unten Nasen, die in die Löcher passen."],["Zusammenbauen und testen","Ring mit Gefühl anziehen, Kappe und Hebel aufsetzen. Wasser langsam öffnen und 10 Minuten beobachten."]],
+ b:[[1,2,E1()],[1,1,tropf(226,150)+pi(258,40,"Welches Modell?")],[2,2,c(140,84,5,"x f")+pi(62,84,"Punkt abheben")+pf(196,40,236,20)],[3,0,r(120,112,40,74,6)+l("M158 128L232 142V158L158 150Z","g")+r(84,186,130,5,2)],[3,3,r(116,96,48,14,4,"k")+l("M108 90a34 10 0 0 1 64 0","k")+pi(228,84,"Ring lösen")],[4,4,r(124,40,32,50,5,"k")+r(134,26,12,14,2,"k")+r(128,90,6,6,1,"k")+r(146,90,6,6,1,"k")+pf(180,90,180,40)+pi(244,60,"Kartusche")],[5,5,l("M122 112C122 92 158 92 158 112Z","g")+l("M140 98L196 70","g dick")+ja(244,90,1.6)+pi(244,176,"Tropft nicht","o")]],
+ tipp:"Wohnst du zur Miete? Ein tropfender Hahn ist oft Sache der Vermietung. Erst melden, dann schrauben.",sonst:["!wasser"]},
+
+scharnier:{g:"moebel",t:"Schranktür gerade stellen",u:"Die Schrauben im Scharnier haben sich verstellt.",z:"10 Min.",s:1,k:"0 €",w:["Kreuz-Schraubendreher"],si:["kipp"],gilt:"Gilt für Topfscharniere, wie sie fast jeder Küchenschrank hat.",
+ st:[["Scharnier ansehen","Du siehst meist zwei bis drei Schrauben hintereinander."],["Seite einstellen","Die vordere Schraube schiebt die Tür nach links oder rechts. Dreh nur eine halbe Umdrehung und schau."],["Tiefe einstellen","Die hintere Schraube holt die Tür näher an den Schrank."],["Höhe einstellen","Löse die Schrauben an der Montageplatte etwas. Jemand hält die Tür in der richtigen Höhe. Dann festziehen."],["Beide Scharniere vergleichen","Oben und unten abwechselnd drehen, bis der Spalt überall gleich ist."]],
+ b:[[1,4,r(20,20,26,160,3)+r(210,20,90,160,5)+c(226,100,26)+r(46,84,170,32,5)+r(56,62,46,76,5)+c(78,74,6)+c(78,126,6)+c(98,100,7)+c(160,100,7)],[1,1,pi(130,164,"Topfscharnier")],[2,2,c(160,100,10,"k")+l("M154 100h12M160 94v12","k")+pf(180,46,140,46)+pf(180,46,220,46)+pi(150,26,"Seite")],[3,3,c(98,100,10,"k")+l("M92 100h12M98 94v12","k")+pf(170,144,116,144)+pi(160,164,"Tiefe")],[4,4,c(78,74,9,"k")+c(78,126,9,"k")+pf(134,60,134,28)+pf(134,140,134,176)+pi(172,40,"Höhe")],[5,5,r(60,20,200,160,5)+r(66,26,91,148,3)+r(163,26,91,148,3)+c(148,100,3)+c(172,100,3)+pi(160,190,"Spalt überall gleich","o")]],
+ tipp:"Zu zweit geht es viel leichter: Eine Person hält, eine dreht.",sonst:["schraube"]},
+
+schraube:{g:"moebel",t:"Ausgerissenes Schraubloch retten",u:"Das Loch im Holz ist zu groß geworden. Die Schraube findet keinen Halt.",z:"20 Min. + 12 Std. trocknen",s:1,k:"unter 5 €",w:["Holzleim","Streichhölzer ohne Kopf oder Zahnstocher","Messer","Schraubendreher"],si:["kipp"],
+ st:[["Schraube herausdrehen","Hol auch lose Krümel aus dem Loch."],["Leim ins Loch","Gib Holzleim hinein und tauch die Hölzchen in Leim."],["Loch füllen","Steck so viele Hölzchen hinein, bis es fest ist."],["Trocknen und abschneiden","12 Stunden warten. Dann bündig abschneiden. Schneide immer vom Körper weg."],["Schraube eindrehen","Langsam und gerade. Sie greift jetzt im neuen Holz."]],
+ b:[[1,0,l("M20 60H140V150H180V60H300V186H20Z","g")],[1,1,l("M150 20h20v10h-6v50l-4 8-4-8V30h-6z","k")+pf(200,60,200,20)+pi(256,34,"Heraus")],[2,3,l("M142 110h36v38h-36z","w f")],[2,2,l("M150 10h20l-4 34h-12z","k")+tropf(160,54,.9)+pi(236,28,"Holzleim","w")],[3,3,[145,152,159,166,173].map(x=>l(`M${x} 26V146`,"k dick")).join("")+pi(248,34,"Hölzchen")],[4,5,[145,152,159,166,173].map(x=>l(`M${x} 62V146`,"k dick")).join("")],[4,4,l("M196 52L130 58","g dick")+pi(236,30,"Bündig schneiden")],[5,5,l("M146 44h28v12h-8v60l-6 14-6-14V56h-8z","o")+ja(236,40,1.2)]],
+ tipp:"In dünnen Spanplatten hält das nicht unter schwerer Last. Dort hilft ein Dübel oder Reparaturblech.",sonst:["!holz"]},
+
+schub:{g:"moebel",t:"Schublade leicht laufen lassen",u:"Holz reibt an Holz oder die Schiene ist schmutzig oder verbogen.",z:"20 Min.",s:1,k:"0–10 €",w:["Kerze oder trockene Seife","Feines Schleifpapier","Tuch","Schraubendreher"],si:["kipp"],
+ st:[["Schublade ausräumen und herausziehen","Bei Metallschienen an beiden Seiten den kleinen Hebel drücken. Immer nur eine Schublade öffnen, sonst kippt der Schrank."],["Nach Spuren suchen","Glänzende oder dunkle Stellen zeigen, wo es reibt. Lose Schrauben gleich festziehen."],["Reinigen oder schleifen","Schienen mit dem Tuch auswischen. Holz an der Reibestelle leicht anschleifen."],["Wachs auftragen","Reib mit der Kerze über die Holz-Laufflächen. Metallschienen brauchen kein Wachs, dort hilft ein Tropfen Nähmaschinenöl."],["Einsetzen","Gerade ansetzen und ein paar Mal hin und her schieben."]],
+ b:[[1,0,r(60,20,200,40,4)+l("M60 60V180M260 60V180","g dick")+r(76,80,168,60,5)+c(160,110,6)],[1,1,pf(160,140,160,184)+pi(232,166,"Herausziehen")],[2,2,l("M76 90v40M244 90v40","x dick")+pi(160,164,"Hier reibt es","x")],[3,3,r(234,96,22,28,3,"k f")+pi(160,164,"Leicht schleifen")],[4,4,l("M76 84v52M244 84v52","k dick")+r(30,90,16,50,3,"k")+l("M38 90v-8","k")+pi(56,164,"Kerze reiben")],[5,5,pf(160,184,160,146,"o")+ja(216,110,1)+pi(236,172,"Gleitet","o")]],
+ tipp:"Schränke mit schweren Schubladen immer an der Wand befestigen. Frag vorher, wo Leitungen liegen.",sonst:["schraube","!holz"]},
+
+leim:{g:"moebel",t:"Lose Verbindung leimen",u:"Der alte Leim ist trocken. Zapfen oder Dübel sitzen locker.",z:"30 Min. + 24 Std. trocknen",s:2,k:"5 €",w:["Holzleim","Schraubzwinge oder Spanngurt","Schleifpapier","Feuchtes Tuch"],si:["kipp"],
+ st:[["Auseinandernehmen","Zieh nur Teile auseinander, die schon lose sind. Markiere sie mit Klebeband."],["Alten Leim entfernen","Mit Schleifpapier abreiben. Neuer Leim hält nicht auf altem."],["Leim auftragen","Dünn auf beide Seiten."],["Pressen","Zusammenstecken und mit Zwinge oder Gurt spannen. Leg Holzstücke unter, damit nichts eindrückt. Austretenden Leim gleich feucht abwischen."],["24 Stunden warten","Stell den Stuhl gerade auf den Boden. Erst morgen vorsichtig belasten."]],
+ b:[[1,3,r(40,70,100,40,4)+r(140,80,34,20,3,"m")+r(214,30,40,140,4)+r(214,80,26,20,3,"m")],[1,1,pf(196,52,150,52)+pi(100,40,"Auseinander")],[2,2,l("M144 78l8 24M154 78l8 24M164 78l8 24","x")+pi(110,134,"Alten Leim weg","x")],[3,3,r(140,78,34,6,2,"w f")+r(140,96,34,6,2,"w f")+l("M150 24h20l-4 30h-12z","k")+tropf(160,58,.7)+pi(96,40,"Dünn leimen","w")],[4,5,r(114,70,100,40,4)+r(214,30,40,140,4)],[4,4,l("M100 60V130M90 90H270M264 60V130","k dick")+pf(84,90,110,90)+pi(160,160,"Fest pressen")],[5,5,ja(160,90,1)+pi(140,150,"24 Stunden","o")]],
+ tipp:"Ein alter Fahrradschlauch oder ein Seil ersetzt den Spanngurt.",sonst:["!holz"]},
+
+kratzer:{g:"moebel",t:"Kratzer verschwinden lassen",u:"Die Oberfläche ist verletzt, das Holz darunter ist meist gesund.",z:"15 Min.",s:1,k:"0–10 €",w:["Walnuss oder Möbelpolitur","Wachsstift in Holzfarbe","Weiches Tuch","Alte Plastikkarte"],si:["luft"],
+ st:[["Sauber wischen","Staub weg, trocknen lassen."],["An einer versteckten Stelle testen","So siehst du, ob die Farbe passt."],["Feiner Kratzer","Reib mit einer halben Walnuss schräg über den Kratzer. Vorsicht bei Nussallergie, dann Politur nehmen."],["Tiefer Kratzer","Drück den Wachsstift hinein, bis er voll ist. Zieh den Rest mit der Plastikkarte glatt."],["Polieren","Mit dem Tuch in Richtung der Maserung reiben. Tücher mit Öl flach ausgebreitet draußen trocknen, sie können sich sonst selbst entzünden."]],
+ b:[[1,0,r(20,60,280,120,6)+l("M20 90c60-16 120 14 280-4M20 120c80 16 160-14 280 4M20 150c60-10 180 12 280-2","m")],[1,3,l("M110 96L200 142","x")],[1,1,pi(160,40,"Erst sauber wischen","w")],[2,2,c(272,160,10,"k")+pi(250,132,"Hier testen")],[3,3,c(150,112,18,"k f")+l("M138 112c8-8 16 8 24 0","g")+pi(160,40,"Mit Walnuss reiben")],[4,4,l("M110 96L200 142","k dick")+l("M196 60l-24 60","k dick")+pi(250,46,"Wachsstift")],[5,5,r(130,102,44,28,6,"o f")+pf(180,116,240,120,"o")+pi(160,40,"Mit der Maserung","o")]],
+ tipp:"Auf Hochglanz und Lack funktioniert das nicht. Dafür gibt es Lackstifte.",sonst:["!holz"]},
+
+knopf:{g:"kleidung",t:"Knopf annähen",u:"Der Faden ist durchgescheuert.",z:"10 Min.",s:1,k:"0 €",w:["Nadel","Faden in passender Farbe","Schere","Streichholz"],si:["nadel"],
+ st:[["Faden vorbereiten","Etwa 60 cm Faden doppelt nehmen und unten verknoten."],["Stelle finden","Alte Fadenreste entfernen. Stich von hinten nach vorne durch."],["Durch die Löcher nähen","Leg ein Streichholz unter oder auf den Knopf, damit etwas Abstand bleibt. 4- bis 6-mal durch jedes Lochpaar."],["Hals wickeln","Streichholz heraus. Den Faden 4-mal unter dem Knopf herumwickeln."],["Vernähen","Hinten zwei kleine Schlingen machen, durchziehen, abschneiden."]],
+ b:[[1,1,nadel(130,130,0)+l("M160 98c60-40 80 40 20 50s-90 20-120 0","w")+c(58,146,5,"w")+pi(66,170,"Knoten")],[2,5,STOFF()],[2,2,nadel(160,110,0)+pf(150,150,158,116)+pi(160,176,"Von hinten")],[3,5,c(160,100,34)+c(160,100,27,"m")+c(150,90,4)+c(170,90,4)+c(150,110,4)+c(170,110,4)],[3,5,l("M150 90L170 110M170 90L150 110","w")],[3,3,l("M112 100h96","k dick")+pi(250,82,"Streichholz")],[4,4,c(160,100,39,"w")+c(160,100,43,"w")+pi(160,166,"4-mal wickeln","w")],[5,5,ja(236,100,1.4)+pi(160,166,"Hinten vernähen","o")]],
+ tipp:"Ersatzknöpfe hängen oft innen an der Seitennaht.",sonst:["!schneider"]},
+
+naht:{g:"kleidung",t:"Offene Naht schließen",u:"Nur der Faden ist gerissen. Der Stoff ist heil.",z:"15 Min.",s:1,k:"0 €",w:["Nadel","Faden","Stecknadeln","Schere"],si:["nadel"],
+ st:[["Auf links drehen","Die Innenseite zeigt nach außen."],["Stecken","Leg die Kanten genau aufeinander und steck sie mit Nadeln fest."],["Anfang sichern","Fang 2 cm vor dem Loch in der alten Naht an. Stich 2-mal an derselben Stelle."],["Rückstich nähen","Ein Stich zurück, dann doppelt so weit nach vorne. Das hält fast wie eine Maschinennaht."],["Ende sichern","2 cm weiter nähen als das Loch, verknoten, Nadeln herausnehmen und zählen."]],
+ b:[[1,0,r(20,40,280,56,5)+r(20,104,280,56,5)],[1,1,l("M132 84c-20-34 76-34 56-4","k")+pf(194,70,186,86)+pi(160,20,"Innen nach außen")],[1,0,l("M30 100h60M230 100h60","w strich")],[2,3,[110,150,190].map(x=>l(`M${x} 80v40`,"k")+c(x,78,4,"k f")).join("")],[2,2,pi(160,178,"Kanten feststecken")],[3,3,c(76,100,7,"o")+pi(76,178,"2 cm vorher")],[4,5,l("M90 100h16M112 100h16M134 100h16M156 100h16M178 100h16M200 100h16M222 100h10","w dick")],[4,4,l("M150 92c-6-20-24-20-28 0","k")+pf(124,84,122,94)+nadel(200,96)+pi(110,60,"Zurück, dann vor")],[5,5,ja(160,130,1.2)+pi(240,178,"Knoten","o")]],
+ tipp:"Bei dehnbarem Stoff im Zickzack nähen, sonst reißt der Faden wieder.",sonst:["!schneider"]},
+
+loch:{g:"kleidung",t:"Loch mit Flicken schließen",u:"Der Stoff ist durchgescheuert oder eingerissen.",z:"30 Min.",s:2,k:"0–8 €",w:["Stoffrest oder Bügelflicken","Nadel und Faden","Schere","Bügeleisen"],si:["nadel"],
+ st:[["Loch versäubern","Lange Fäden abschneiden. Das Loch nicht größer machen."],["Flicken zuschneiden","Rundherum 2 cm größer als das Loch. Runde Ecken lösen sich nicht so leicht."],["Unterlegen und stecken","Leg den Flicken von innen unter das Loch und steck ihn fest. Lass die andere Stoffseite frei."],["Festnähen","Rundherum kleine Stiche. Bei Bügelflicken: Zeit und Hitze von der Packung nehmen und trocken bügeln. Das Eisen nie stehen lassen."],["Loch-Rand sichern","Näh noch einmal eng um das Loch herum. Dann reißt es nicht weiter."]],
+ b:[[1,0,STOFF()],[1,2,l("M140 84c14-12 40-6 42 12s-16 28-34 20-20-22-8-32z","x")],[1,1,pi(160,150,"Fäden kürzen")],[2,2,r(108,58,104,84,18,"k")+pi(240,46,"2 cm größer")],[3,5,r(108,58,104,84,18,"k f")+l("M140 84c14-12 40-6 42 12s-16 28-34 20-20-22-8-32z","g")],[3,3,[[118,66],[202,66],[118,134],[202,134]].map(p=>c(p[0],p[1],4,"x f")).join("")+pi(160,166,"Von innen")],[4,5,r(114,64,92,72,14,"w strich")],[4,4,nadel(206,90)+pi(256,150,"Kleine Stiche","w")],[5,5,l("M134 78c18-16 54-10 56 16s-22 38-44 28-26-30-12-44z","w strich")+pi(160,166,"Hält","o")]],
+ tipp:"Ein Flicken in einer anderen Farbe sieht nach Absicht aus und oft richtig gut.",sonst:["!schneider"]},
+
+stopf:{g:"kleidung",t:"Socke stopfen",u:"In Strick lösen sich die Maschen. Du webst die Stelle neu.",z:"25 Min.",s:2,k:"0–3 €",w:["Stopfnadel","Stopfgarn oder Wolle","Glühlampe oder Holzei","Schere"],si:["nadel"],
+ st:[["Etwas Rundes hineinstecken","Eine alte Glühlampe oder ein Holzei spannt die Socke. Nicht zu stramm."],["Fäden längs spannen","Fang 1 cm neben dem Loch an. Zieh Fäden dicht nebeneinander über das Loch. Keinen Knoten machen, er drückt beim Laufen."],["Quer weben","Jetzt quer: einmal über, einmal unter den Faden."],["Reihe für Reihe","In der nächsten Reihe genau umgekehrt. Mit der Nadel zusammenschieben."],["Ende sichern","1 cm in den gesunden Stoff weiternähen und abschneiden."]],
+ b:[[1,0,c(160,100,82)],[1,4,l("M126 76c20-16 60-12 66 14s-20 44-46 38-38-36-20-52z","x")],[1,1,pi(160,20,"Glühlampe innen")],[2,5,[118,128,138,148,158,168,178,188,198].map(x=>l(`M${x} 54V146`,"k")).join("")],[2,2,pi(270,100,"Längs")],[3,3,[70,80].map(y=>l(`M106 ${y}h104`,"w strich")).join("")+pi(270,76,"Quer","w")],[4,5,[62,72,82,92,102,112,122,132].map((y,i)=>l(`M${106+(i%2)*6} ${y}h104`,"w strich")).join("")],[4,4,pi(262,100,"Über, unter","w")],[5,5,ja(280,100,1.2)]],
+ tipp:"Kleine Löcher gleich stopfen. Dann dauert es nur 5 Minuten.",sonst:["!schneider"]},
+
+zipklemm:{g:"kleidung",t:"Reißverschluss gängig machen",u:"Stoff ist eingeklemmt oder die Zähne sind trocken.",z:"5 Min.",s:1,k:"0 €",w:["Bleistift oder Kerze","Pinzette"],si:[],
+ st:[["Nicht reißen","Schau, ob Stoff im Schieber steckt."],["Stoff herausziehen","Zieh den Stoff mit der Pinzette zur Seite. Beweg den Schieber dabei in kleinen Schritten zurück."],["Zähne einreiben","Bleistift bei Metall, Kerze bei Kunststoff. Auf beiden Seiten."],["Auf und zu","Mehrmals bewegen, bis es leicht läuft. Reste abwischen."]],
+ b:[[1,0,r(30,20,106,160,4)+r(184,20,106,160,4)+l("M160 92L144 22M160 92L176 22M160 104v76","g dick")+[0,1,2,3,4,5].map(i=>l(`M150 ${122+i*10}h20`,"m")).join("")+l("M144 78h32l-5 32h-22z","k f")+r(155,108,10,26,4,"k")],[1,1,l("M136 72c14-8 16 14 26 8","x dick")+pi(80,96,"Stoff steckt drin","x")],[2,2,pf(138,76,88,76,"x")+pf(204,60,204,30)+pi(250,60,"Kleine Schritte")],[3,3,l("M236 34l-58 14","k dick")+pi(250,60,"Bleistift, Kerze")],[4,4,pf(210,150,210,50,"o")+pf(210,50,210,150,"o")+ja(260,96,1.2)]],
+ tipp:"Vor dem Waschen immer schließen. Das schont die Zähne.",sonst:["zipauf","!schneider"]},
+
+zipauf:{g:"kleidung",t:"Schieber enger drücken",u:"Der Schieber ist ausgeleiert und drückt die Zähne nicht mehr zusammen.",z:"10 Min.",s:2,k:"0–5 €",w:["Kleine Zange","Stück Stoff als Schutz"],si:[],
+ st:[["Schieber ganz nach unten","Dorthin, wo der Reißverschluss offen ist."],["Hinteren Rand suchen","Du drückst nur das Ende, an dem die geschlossene Kette herauskommt."],["Links sanft drücken","Leg Stoff dazwischen und drück mit der Zange ganz leicht."],["Rechts genauso","Dann testen. Lieber dreimal wenig als einmal zu viel, sonst bricht er."],["Hilft es nicht?","Ein neuer Schieber kostet wenig. Die Größe steht auf der Rückseite, zum Beispiel 5."]],
+ b:[[1,0,l("M100 20C130 60 150 40 150 70M220 20C190 60 170 40 170 70","g dick")+l("M124 70h72l-8 70h-56z","k")+l("M160 140v50","g dick")+[0,1,2,3].map(i=>l(`M150 ${150+i*11}h20`,"m")).join("")],[1,1,pf(250,60,250,120)+pi(250,44,"Nach unten")],[2,2,l("M126 126h16M178 126h16","x dick")+pi(248,132,"Nur dieses Ende","x")],[3,3,pf(80,128,122,128)+pi(56,106,"Ganz sanft")],[4,4,pf(240,128,198,128)+pi(262,106,"Und hier")],[5,5,pi(160,100,"Größe 5")+pi(262,132,"Neuer Schieber")]],
+ tipp:"Ersatzschieber zum Aufklemmen passen auch ohne Nähen.",sonst:["!schneider"]}
+};
+
+/* ===== Wissen: Rechte (geprüft per Websuche am 23.12.2026), Tabus, Quiz ===== */
+const STAND_RECHT="23.12.2026";
+const Q={
+ vzr:["Verbraucherzentrale: Recht auf Reparatur","https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/recht-auf-reparatur-mehr-rechte-seit-31-juli-2026-124253"],
+ vzg:["Verbraucherzentrale: Gewährleistung und Garantie","https://www.verbraucherzentrale.de/wissen/vertraege-reklamation/kundenrechte/alles-zu-gewaehrleistung-und-garantie-5057"],
+ bgbl:["Bundesgesetzblatt 2026 I Nr. 212","https://www.recht.bund.de/bgbl/1/2026/212/regelungstext.pdf?__blob=publicationFile&v=1"],
+ b475:["§ 475e BGB","https://dejure.org/gesetze/BGB/475e.html"],b476:["§ 476 BGB","https://www.gesetze-im-internet.de/bgb/__476.html"],b477:["§ 477 BGB","https://www.gesetze-im-internet.de/bgb/__477.html"],
+ eu:["EU-Richtlinie 2024/1799, Anhang II","https://eur-lex.europa.eu/legal-content/DE/TXT/PDF/?uri=OJ%3AL_202401799"],
+ vzp:["Verbraucherzentrale: Gebraucht von privat","https://www.verbraucherzentrale.de/wissen/digitale-welt/onlinehandel/secondhandverkauf-gebrauchtes-online-sicher-und-erfolgreich-verkaufen-110584"],
+ vzhh:["Verbraucherzentrale Hamburg: Selbst reparieren","https://www.vzhh.de/themen/umwelt-nachhaltigkeit/elektrogeraete-muessen-einfacher-zu-reparieren-sein"],
+ cafe:["Verbraucherzentrale: Repair-Cafés","https://www.verbraucherzentrale.de/wissen/umwelt-haushalt/nachhaltigkeit/repaircafes-reparieren-statt-wegwerfen-8208"],
+ sab:["SAB Sachsen: Reparaturbonus","https://sab.sachsen.de/en/reparaturbonus"],ber:["Berlin.de: ReparaturBONUS","https://www.berlin.de/sen/uvk/umwelt/kreislaufwirtschaft/projekte/reparaturbonus/"],
+ thu:["Verbraucherzentrale Thüringen: Reparaturbonus","https://www.vzth.de/reparaturbonus"],tst:["Stiftung Warentest: Recht auf Reparatur","https://www.test.de/Recht-auf-Reparatur-EU-verpflichtet-Hersteller-zu-Reparatur-defekter-Geraete-6116340-0/"],
+ uba:["Umweltbundesamt: Geräte länger nutzen (Englisch)","https://www.umweltbundesamt.de/en/press/pressinformation/using-household-appliances-for-longer-pays-off"],
+ kwh:["Umweltbundesamt: Kühlschrank","https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/kuehlschrank-kleinen-tipps-unnoetigen"],
+ safe:["Beobachter: Grenzwerte der Energieagentur SAFE (2013)","https://www.beobachter.ch/umwelt/okologie/adieu-alte-energieschleuder-5563"]
+};
+const RECHTE=[
+ {f:"grn",t:"Gewährleistung: 2 Jahre",x:"Sie gilt gegenüber dem Händler, nicht gegenüber dem Hersteller. Du hast sie automatisch. War die Ware von Anfang an mangelhaft, darfst du Reparatur oder Ersatz verlangen. Das kostet dich nichts.",q:["vzg"]},
+ {f:"blue",t:"Im 1. Jahr muss der Händler beweisen",x:"Zeigt sich der Fehler in den ersten 12 Monaten, wird vermutet, dass er schon beim Kauf da war. Danach musst du das im Streitfall beweisen.",q:["b477","vzg"]},
+ {f:"gold",t:"Reparatur statt Ersatz: 12 Monate extra",x:"Wählst du bei einem Gewährleistungsfall die Reparatur, verlängert sich die Frist einmal um 12 Monate. Das gilt für Käufe ab dem 31. Juli 2026. Der Händler muss dich darauf hinweisen.",q:["vzr","b475","bgbl"]},
+ {f:"tuerkis",t:"Recht auf Reparatur beim Hersteller",x:"Seit dem 31. Juli 2026 müssen Hersteller bestimmte Geräte auch nach der Gewährleistung reparieren. Das gilt auch für Geräte, die du vorher gekauft hast. Kostenlos ist es nicht: Der Hersteller darf einen angemessenen Preis verlangen.",q:["vzr","tst"]},
+ {f:"lila",t:"Für welche Geräte?",x:"Auf der EU-Liste stehen unter anderem: Waschmaschinen, Wäschetrockner, Geschirrspüler, Kühlgeräte, Bildschirme und Fernseher, Staubsauger, Handys und Tablets sowie Fahrzeuge wie E-Bikes mit ihrem Akku. Laptops und Kopfhörer stehen nicht darauf. Bei Waschmaschinen gilt die Pflicht 10 Jahre, bei Smartphones 7 Jahre, nachdem das letzte Stück des Modells an den Handel ging. Bei Staubsaugern fehlt laut Verbraucherzentrale noch eine klare Pflicht, Ersatzteile vorzuhalten.",q:["eu","vzr"]},
+ {f:"orange",t:"Garantie ist freiwillig",x:"Eine Garantie kommt meist vom Hersteller. Er bestimmt Dauer und Regeln. Deine Gewährleistung beim Händler bleibt immer daneben bestehen.",q:["vzg"]},
+ {f:"red",t:"Erst zum Händler, dann schrauben",x:"Läuft die Gewährleistung noch, repariere nicht selbst. Geht dabei etwas schief, kannst du deinen Anspruch verlieren. Reinigen nach Bedienungsanleitung ist in Ordnung.",q:["vzhh"]},
+ {f:"blue",t:"Gebraucht gekauft",x:"Beim Händler gelten auch hier grundsätzlich 2 Jahre. Er darf die Frist auf 1 Jahr verkürzen, muss dir das aber vorher extra sagen und es gesondert mit dir vereinbaren. Privatleute dürfen die Gewährleistung ganz ausschließen. Verschweigen sie einen bekannten Fehler absichtlich, hilft ihnen das nicht.",q:["b476","vzp"]}
+];
+const TABU=[
+ ["Mikrowelle öffnen","Im Inneren bleibt Hochspannung gespeichert, auch ohne Stecker. Sie kann töten."],
+ ["Netzteil oder Ladegerät öffnen","Auch hier bleibt Spannung im Bauteil. Netzteile werden getauscht, nicht repariert."],
+ ["Arbeiten an Gas","Gasherd, Therme, Leitung: nur Fachbetrieb. Bei Gasgeruch: Fenster auf, kein Licht und kein Schalter, raus, von draußen den Gas-Notdienst oder 112 anrufen."],
+ ["Feste Elektroinstallation","Steckdosen, Lichtschalter, Sicherungskasten, Herdanschluss: nur Elektro-Fachbetrieb."],
+ ["Aufgeblähte Akkus","Nicht drücken, nicht laden, nicht öffnen. Auf nicht brennbaren Boden legen und Fachleute fragen."],
+ ["Kühlkreislauf","Das Kältemittel steht unter Druck und kann brennbar sein."],
+ ["Feste Wasserleitungen","Rohre in der Wand, Eckventile und Boiler gehören in die Hände der Installation."],
+ ["Bildröhren, Blitzgeräte, Laserdrucker innen","Alte Röhrenfernseher und Blitzgeräte speichern Hochspannung. Nicht öffnen."]
+];
+const WERKZEUG=[
+ ["Schraubendreher-Set","Kreuz und Schlitz in mehreren Größen. Passt er nicht genau, rutscht er ab und macht die Schraube kaputt.","Schraubendreher"],
+ ["Zange","Eine Wasserpumpenzange reicht für fast alles. Mit einem Lappen gibt es keine Kratzer.","Zange"],
+ ["Innensechskant-Schlüssel","Sechseckige Stifte, oft „Inbus“ genannt. Für Fahrrad, Möbel und Wasserhahn.","Innensechskant"],
+ ["Taschenlampe","Sehen ist die halbe Reparatur.","Taschenlampe"],
+ ["Eimer und flache Schale","Bei allem mit Wasser zuerst hinstellen.","Eimer|Schale"],
+ ["Alte Zahnbürste","Das beste Werkzeug gegen Kalk, Krümel und Kettenschmutz.","Zahnbürste"],
+ ["Holzleim","Für Stühle, Schubladen und ausgerissene Schraublöcher.","Holzleim"],
+ ["Nadel, Faden, Schere","Damit rettest du die meiste Kleidung.","Nadel"],
+ ["Flickzeug und Luftpumpe","Kleine Dose, große Wirkung.","Flickzeug|Luftpumpe"],
+ ["Weicher Pinsel und Druckluft","Für Laptop, Tastatur und Ladebuchse.","Pinsel|Druckluft"]
+];
+/* Quiz: [Frage, richtige Antwort, falsch, falsch, falsch, Erklärung, Ziel] */
+const FRAGEN=[
+ ["Was machst du immer zuerst, bevor du an einem Elektrogerät arbeitest?","Stecker ziehen","Gerät schütteln","Schrauben lösen","Bedienungsanleitung kaufen","Ausschalten reicht nicht. Nur ohne Stecker ist das Gerät sicher vom Strom getrennt.","sicher"],
+ ["Dein Handy-Akku ist aufgebläht. Was ist richtig?","Ausschalten, nicht laden, Fachleute fragen","Vorsichtig aufstechen","Flach drücken und weiter benutzen","In den Hausmüll werfen","Ein aufgeblähter Akku kann brennen. Nie drücken oder öffnen.","sicher"],
+ ["Warum darfst du eine Mikrowelle nie öffnen?","Innen bleibt Hochspannung gespeichert","Man verliert die Uhrzeit","Die Schrauben sind zu klein","Das Licht geht kaputt","Die Spannung bleibt auch, wenn der Stecker gezogen ist.","sicher"],
+ ["Es riecht nach Gas. Was machst du?","Fenster auf, keine Schalter, raus und draußen anrufen","Licht an und suchen","Mit dem Feuerzeug prüfen","Die Leitung selbst festziehen","Schon ein Funke am Lichtschalter kann das Gas entzünden.","sicher"],
+ ["Das Netzteil vom Laptop ist kaputt. Was tun?","Ein passendes Netzteil kaufen","Aufschrauben und löten","Mit Klebeband umwickeln","In Wasser legen","Netzteile werden getauscht, nie geöffnet.","sicher"],
+ ["Wie lange gilt die Gewährleistung bei neuer Ware?","2 Jahre","6 Monate","1 Jahr","5 Jahre","Sie gilt gegenüber dem Händler, zwei Jahre ab Übergabe.","rechte"],
+ ["Wer muss im ersten Jahr beweisen, ob die Ware schon beim Kauf mangelhaft war?","Der Händler","Du","Der Paketdienst","Niemand","In den ersten 12 Monaten wird vermutet, dass der Mangel schon da war.","rechte"],
+ ["Du wählst bei der Gewährleistung die Reparatur. Kauf war im August 2026. Was bekommst du?","12 Monate mehr Gewährleistung","Das Geld doppelt","Ein zweites Gerät","Nichts Besonderes","Bei Käufen ab dem 31. Juli 2026 verlängert eine Reparatur die Frist einmal um 12 Monate.","rechte"],
+ ["Das Recht auf Reparatur beim Hersteller bedeutet:","Er muss reparieren, darf aber Geld verlangen","Alles ist kostenlos","Es gilt für jedes Produkt","Es gilt nur für Autos","Es gilt für bestimmte Geräte und zu einem angemessenen Preis.","rechte"],
+ ["Welches Gerät steht auf der EU-Liste für das Recht auf Reparatur?","Waschmaschine","Kopfhörer","Laptop","Zahnbürste aus Holz","Waschmaschinen gehören dazu, Laptops und Kopfhörer bisher nicht.","rechte"],
+ ["Eine Garantie ist …","freiwillig, meist vom Hersteller","gesetzlich vorgeschrieben","dasselbe wie Gewährleistung","immer 10 Jahre lang","Die Gewährleistung ist Pflicht, die Garantie ist ein Extra.","rechte"],
+ ["Eine Reparatur kostet 60 €. Neu kostet das Gerät 400 €. Wie viel Prozent sind das?","15 %","60 %","25 %","6 %","60 geteilt durch 400 ist 0,15. Das sind 15 Prozent.","entscheiden"],
+ ["Reparatur 90 €, das Gerät hält noch 3 Jahre. Was kostet ein Jahr?","30 €","90 €","270 €","3 €","90 geteilt durch 3 ergibt 30 Euro pro Jahr.","entscheiden"],
+ ["Was kostet die Hilfe im Repair-Café meist?","Nichts, nur Ersatzteile, gern eine Spende","50 € pro Stunde","So viel wie ein Neugerät","Eine Jahresgebühr","Die Helfenden arbeiten ehrenamtlich. Du hilfst mit.","cafe"],
+ ["Die Waschmaschine pumpt nicht ab. Wo schaust du zuerst?","Im Flusensieb","Im Motor","In der Steuerung","Im Trommellager","Das Flusensieb ist die häufigste Stelle und kostet nichts.","l-flusensieb"],
+ ["Womit taust du einen Kühlschrank ab?","Mit einer Schüssel warmem Wasser","Mit dem Messer","Mit dem Föhn","Mit dem Schraubendreher","Messer verletzen den Kühlkreislauf, Föhn und Wasser vertragen sich nicht.","l-abtauen"],
+ ["Womit reinigst du die Ladebuchse vom Handy?","Mit einem Zahnstocher aus Holz","Mit einer Nadel","Mit Wasser","Mit einer Büroklammer","Metall kann einen Kurzschluss machen.","l-buchse"],
+ ["Dein Handy ist nass. Was hilft wirklich?","Ausschalten und 48 Stunden trocknen lassen","In Reis legen","Backofen bei 100 Grad","Gleich aufladen","Reis zieht kaum Wasser heraus und bringt Staub in die Buchse.","l-nass"],
+ ["Wo darf beim Fahrrad nie Öl hinkommen?","Auf Bremse und Felge","Auf die Kette","Auf die Kettenglieder","Auf das Gelenk der Kette","Öl auf der Bremse nimmt dir die Bremskraft.","l-kette"],
+ ["Der Wasserhahn spritzt und läuft schwach. Was ist es meist?","Kalk im Perlator","Ein Rohrbruch","Zu viel Druck","Falsches Wasser","Abschrauben, in Essig legen, fertig.","l-perlator"],
+ ["Was darfst du nie mit Essig oder Zitronensäure mischen?","Chlorreiniger","Wasser","Salz","Spülmittel","Dabei entsteht giftiges Gas.","l-perlator"],
+ ["Wie rettest du ein ausgerissenes Schraubloch?","Mit Holzleim und Hölzchen füllen","Mit Papier umwickeln","Mit Wasser aufquellen","Kürzere Schraube nehmen","Die Schraube greift dann wieder in Holz.","l-schraube"],
+ ["Die Sicherung fliegt immer wieder heraus. Was tun?","Aus lassen und Fachleute rufen","So oft einschalten, bis sie hält","Eine stärkere einbauen","Mit Klebeband festhalten","Die Sicherung schützt dich. Sie zeigt einen echten Fehler.","l-start"],
+ ["Der Laptop ist heiß und laut. Was prüfst du zuerst?","Ob die Luftschlitze frei sind","Ob der Bildschirm hell ist","Ob die Maus geht","Ob das WLAN an ist","Auf Bett und Sofa bekommt er oft keine Luft.","l-lluft"]
+];
+
+"use strict";
+/* ===== Speicher ===== */
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const KEY="reparieren-v1";
+const S=Object.assign({ges:[],ret:[],best:0,thema:"auto",e:{}},(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})());
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"']/g,z=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[z]));
+const G=Object.fromEntries(GERAETE.map(g=>[g.id,g])),P=Object.fromEntries(PROBLEME.map(p=>[p.id,p]));
+const eur=n=>n.toLocaleString("de-DE",{maximumFractionDigits:0})+" €",proz=n=>Math.round(n*100)+" %";
+const datum=d=>d.toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"});
+const SCHWER=["","Leicht","Mittel","Schwer"];
+
+/* ===== Hell / Dunkel / Auto ===== */
+const TH=[["dunkel","☾ Dunkel"],["hell","☀ Hell"],["auto","◐ Auto"]];
+const mq=matchMedia("(prefers-color-scheme: dark)");
+function thema(){const r=document.documentElement,v=r.dataset.theme;
+ const t=S.thema==="auto"?(v==="light"?"hell":v==="dark"?"dunkel":mq.matches?"dunkel":"hell"):S.thema;
+ if(r.dataset.thema!==t)r.dataset.thema=t;$("#thema").textContent=TH.find(x=>x[0]===S.thema)[1];
+ $('meta[name="theme-color"]').content=t==="hell"?"#f3f5f8":"#05080d"}
+$("#thema").onclick=()=>{S.thema=TH[(TH.findIndex(x=>x[0]===S.thema)+1)%3][0];save();thema()};
+mq.addEventListener("change",thema);
+new MutationObserver(thema).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+/* ===== Fehlersuche: Weg merken ===== */
+let weg={p:null,a:[]};
+const knoten=()=>{let n=P[weg.p].f;for(const i of weg.a.slice(1))n=n.a[i][1];return n};
+const notiz=(extra)=>{const p=P[weg.p];let t="Gerät: "+(p?G[p.g].n:"")+"\nProblem: "+(p?p.t:"");
+ if(p){let n=p.f;for(const i of weg.a.slice(1)){t+="\n"+n.q+" "+n.a[i][0];n=n.a[i][1]}}
+ return t+(extra?"\n"+extra:"")+"\nMarke und Modellnummer: "};
+
+/* ===== Bausteine ===== */
+const kopf=(zu,zt,f,meta,t,sub)=>`<div class="zeile1"><a class="zurueck" href="#${zu}">‹ ${zt}</a></div><header class="kopf" style="--acc:var(--${f})">${meta?`<div class="meta">${meta}</div>`:""}<h1 tabindex="-1">${t}</h1>${sub?`<p class="sub">${sub}</p>`:""}</header>`;
+const quellen=a=>`<p class="quelle">Quelle: ${a.map(k=>`<a href="${Q[k][1]}" target="_blank" rel="noopener">${Q[k][0]}</a>`).join(" · ")}</p>`;
+const bild=(id,s,ohne)=>`<svg class="bild${ohne?" ohne":""}" viewBox="0 0 320 200" role="img" aria-label="Zeichnung: ${esc(LOES[id].t)}, Schritt ${s}">${LOES[id].b.filter(b=>s>=b[0]&&(b[1]===0||s<=b[1])).map(b=>`<g class="${b[0]===s?"neu":""}">${b[2]}</g>`).join("")}</svg>`;
+const punkte=n=>`<span class="pk" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=n?"an":""}"></i>`).join("")}</span>`;
+const anl=g=>Object.keys(LOES).filter(k=>LOES[k].g===g);
+const karte=k=>{const o=LOES[k];return `<a class="lk ${S.ges.includes(k)?"ges":""}" href="#l-${k}"><b>${o.t}</b><span class="d">${o.z} · ${SCHWER[o.s]} · ${o.k}</span><span class="ok" aria-label="${S.ges.includes(k)?"schon gelesen":""}">✓</span></a>`};
+
+/* ===== Seiten ===== */
+function start(){
+ const n=S.ret.length;
+ return `<div class="zeile1"><span class="meta">Kompass Schule</span></div>
+ <header class="kopf"><h1 tabindex="-1">Reparieren statt Wegwerfen</h1><p class="sub">Was ist kaputt? Beantworte ein paar einfache Fragen. Dann siehst du die wahrscheinliche Ursache und jeden Schritt.</p></header>
+ <div class="suche"><label class="weg" for="such">Problem suchen</label><input id="such" type="search" placeholder="Zum Beispiel: Wasser, klemmt, Akku" autocomplete="off"><div id="treffer"></div></div>
+ <h2>Wähle dein Gerät</h2>
+ <div class="bento">${GERAETE.map(g=>{const a=anl(g.id),z=a.filter(k=>S.ges.includes(k)).length;
+  return `<a class="k" href="#g-${g.id}" style="--acc:var(--${g.f})">${sym(g.id)}<span class="kn">${g.n}</span><span class="kd">${g.d}</span><span class="fort"><span class="bal"><i style="width:${z/a.length*100}%"></i></span><span class="kz">${z}/${a.length}</span></span></a>`}).join("")}</div>
+ <a class="warn" href="#sicher">${sym("stopp")}<span><b>Das darfst du nie selbst öffnen</b>Mikrowelle, Netzteil, Gas, Steckdose, aufgeblähter Akku. Hier steht, warum.</span></a>
+ <h2>Gut zu wissen</h2>
+ <div class="bento">
+ ${[["entscheiden","waage","gold","Reparieren oder neu?","Rechne aus, was sich lohnt."],["rechte","recht","grn","Deine Rechte","Gewährleistung und Recht auf Reparatur, mit Quellen."],["cafe","cafe","orange","Repair-Café","Gemeinsam reparieren, meist kostenlos."],["werkzeug","kiste","blue","Werkzeugkiste","10 Dinge reichen für fast alles."],["quiz","quiz","lila","Quiz","10 Fragen. "+(S.best?"Dein Bestwert: "+S.best+" von 10.":"Wie viel weißt du schon?")],["gerettet","herz","red","Gerettet: "+n,n?"Deine Reparaturen auf einen Blick.":"Noch nichts. Dein erstes Teil wartet."]]
+  .map(k=>`<a class="k klein" href="#${k[0]}" style="--acc:var(--${k[2]})">${sym(k[1])}<span class="kn">${k[3]}</span><span class="kd">${k[4]}</span></a>`).join("")}</div>
+ <p class="fuss">Diese App hilft bei einfachen Arbeiten. Sie ersetzt keine Fachleute. Preise und Zeiten sind grobe Schätzungen. Bei Unsicherheit: aufhören und fragen.</p>`}
+
+function suche(t){t=t.trim().toLowerCase();if(t.length<2)return "";const w=t.split(/\s+/);
+ const a=[...PROBLEME.map(p=>["p-"+p.id,p.t,G[p.g].n,G[p.g].n+" "+p.t+" "+JSON.stringify(p.f)]),...Object.keys(LOES).map(k=>["l-"+k,LOES[k].t,"Anleitung · "+G[LOES[k].g].n,LOES[k].t+" "+LOES[k].u+" "+G[LOES[k].g].n])]
+  .filter(x=>w.every(y=>x[3].toLowerCase().includes(y))).slice(0,9);
+ return a.length?a.map(x=>`<a href="#${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></a>`).join(""):`<p>Nichts gefunden. Wähle unten dein Gerät.</p>`}
+
+function geraet(id){const g=G[id];
+ return kopf("start","Start",g.f,"Gerät",g.n,"Was ist das Problem?")+`<div class="schutz">${sym("recht")}<span><b>Zuerst:</b> ${g.schutz}</span></div>
+ <div class="liste" style="--acc:var(--${g.f})">${PROBLEME.filter(p=>p.g===id).map(p=>`<a class="lk frage" href="#p-${p.id}"><b>${p.t}</b><span class="d">Fehlersuche starten</span><span class="pfeil" aria-hidden="true">›</span></a>`).join("")}</div>
+ <h2>Alle Anleitungen zum Lernen</h2><div class="liste zwei" style="--acc:var(--${g.f})">${anl(id).map(karte).join("")}</div>`}
+
+function suchlauf(id){const p=P[id],g=G[p.g];if(weg.p!==id)weg={p:id,a:[]};
+ const gf=g.gef&&GEFAHR[g.gef];if(!gf&&!weg.a.length)weg.a=[-1];
+ const nr=weg.a.length+(gf?1:0);let h;
+ if(!weg.a.length)h=`<h2 class="q">${gf.q}</h2><ul class="gef">${gf.l.map(x=>`<li>${x}</li>`).join("")}</ul><button class="ant rot" data-z="stopp">Ja, mindestens eins davon</button><button class="ant gruen" data-z="ok">Nein, nichts davon</button>`;
+ else{const n=knoten();h=`<h2 class="q">${n.q}</h2>${n.h?`<p class="hilfe">${n.h}</p>`:""}${n.a.map((a,i)=>`<button class="ant" data-a="${i}">${a[0]}</button>`).join("")}`}
+ return kopf("g-"+g.id,g.n,g.f,"Fehlersuche · "+g.n,p.t,"")+`<section class="card qk" style="--acc:var(--${g.f})"><div class="nr">Frage ${nr}</div>${h}</section>
+ ${weg.a.length>(gf?0:1)?'<button class="btn grau" id="frzurueck">‹ Eine Frage zurück</button>':""}`}
+
+function ziel(z){location.hash=z[0]==="!"?"s-"+z.slice(1):"l-"+z}
+
+function stopp(id){const s=STOPP[id],p=P[weg.p],zu=p?"p-"+p.id:"start";
+ return kopf(zu,p?"Fehlersuche":"Start","red","Stopp · hier nicht selbst weitermachen",s.t,s.w)+`
+ <section class="card stopp"><div class="t">Das machst du jetzt</div><ol>${s.so.map(x=>`<li>${x}</li>`).join("")}</ol><div class="wer"><b>Hier bekommst du Hilfe:</b> ${s.wer}</div></section>
+ ${notizfeld("Hinweis: "+s.t)}
+ <div class="nav2"><a class="btn" href="#entscheiden">Lohnt sich das?</a><a class="btn grau" href="#rechte">Meine Rechte</a><a class="btn grau" href="#cafe">Repair-Café</a></div>`}
+const notizfeld=x=>`<section class="card notiz"><label for="notiz"><b>Zettel für die Werkstatt</b><span>Ergänze Marke und Modellnummer. Dann kopieren und mitnehmen.</span></label><textarea id="notiz" rows="6">${esc(notiz(x))}</textarea><button class="btn" id="kopieren">Text kopieren</button></section>`;
+
+/* ===== Anleitung ===== */
+let L={id:null,s:1,auf:false,hak:[],lauf:null};
+function anleitung(id){const o=LOES[id],p=P[weg.p],aus=p&&p.g,g=G[aus||o.g];
+ if(L.id!==id)L={id,s:1,auf:!o.si.length,hak:o.si.map(()=>false),lauf:null};
+ return kopf(p?"p-"+p.id:"g-"+o.g,p?"Fehlersuche":G[o.g].n,g.f,p?"Wahrscheinliche Ursache":"Anleitung · "+G[o.g].n,o.t,o.u)+`<div style="--acc:var(--${g.f})">
+ ${o.gilt?`<p class="hilfe">${o.gilt}</p>`:""}
+ <dl class="fakten"><div><dt>Dauer</dt><dd>${o.z}</dd></div><div><dt>Schwierigkeit</dt><dd>${punkte(o.s)} ${SCHWER[o.s]}</dd></div><div><dt>Kosten etwa</dt><dd>${o.k}</dd></div></dl>
+ <section class="card wz"><div class="t">Das brauchst du</div><ul>${o.w.map(x=>`<li>${x}</li>`).join("")}</ul></section>
+ <div id="arbeit"></div></div>`}
+function arbeit(){const o=LOES[L.id],el=$("#arbeit");
+ if(!L.auf){el.innerHTML=`<section class="card check"><div class="t">${sym("recht")} Sicherheits-Check</div><p>Hake alles ab. Dann öffnen sich die Schritte.</p>${o.si.map((x,i)=>`<label for="hk${i}"><input type="checkbox" id="hk${i}" ${L.hak[i]?"checked":""}><span>${SICHER[x]}</span></label>`).join("")}<button class="btn" id="los" ${L.hak.every(Boolean)?"":"disabled"}>Schritte zeigen</button><p class="mini">Kannst du einen Punkt nicht abhaken? Dann fang nicht an, sondern hol dir Hilfe.</p></section>`;
+  $$("input",el).forEach((c,i)=>c.onchange=()=>{L.hak[i]=c.checked;$("#los").disabled=!L.hak.every(Boolean)});
+  $("#los").onclick=()=>{L.auf=true;arbeit();$("#video").scrollIntoView({block:"start",behavior:"smooth"})};return}
+ if(!S.ges.includes(L.id)){S.ges.push(L.id);save();seite()}
+ el.innerHTML=`<section class="card" id="video"><div id="bild"></div><div class="schritt" id="text" aria-live="polite"></div>
+ <div class="strg"><button class="b gross" id="play" aria-label="Abspielen">▶</button><input type="range" id="regler" min="1" max="${o.st.length}" step="1" value="${L.s}" aria-label="Schritt wählen"><button class="b" id="tempo" aria-label="Geschwindigkeit">1×</button><button class="b" id="neu" aria-label="Von vorne">↺</button><span class="trenner"></span><div class="gruppe">${o.st.map((_,i)=>`<button class="b" data-s="${i+1}" aria-label="Schritt ${i+1}">${i+1}</button>`).join("")}</div></div>
+ <div class="nav2 innen"><button class="btn grau" id="vor">‹ Zurück</button><button class="btn" id="weiter">Weiter ›</button></div></section>
+ <div class="infos"><div class="info" style="--acc:var(--blue)"><div class="t">Was ist das Problem?</div><p>${o.u}</p></div><div class="info" style="--acc:var(--grn)"><div class="t">So erkennst du Erfolg</div><p>${o.st[o.st.length-1][1]}</p></div><div class="info" style="--acc:var(--gold)"><div class="t">Tipp</div><p>${o.tipp}</p></div><div class="info" style="--acc:var(--red)"><div class="t">Aufhören, wenn …</div><p>etwas nur mit Gewalt geht, verbrannt riecht oder du unsicher bist. Dann ist Hilfe holen die richtige Entscheidung.</p></div></div>
+ <section class="card erg" id="erg"><b>Hat es geholfen?</b><div class="nav2"><button class="btn gr" id="ja">Ja, gerettet!</button><button class="btn grau" id="nein">Nein, noch nicht</button></div><div id="ergt"></div></section>`;
+ $("#play").onclick=()=>L.lauf?halt():spiel();$("#regler").oninput=e=>{halt();zeig(+e.target.value)};$("#neu").onclick=()=>{halt();zeig(1)};
+ $("#tempo").onclick=()=>{S.tempo={1:2,2:.5}[S.tempo||1]||1;save();tempo();if(L.lauf){halt();spiel()}};tempo();
+ $$("[data-s]",el).forEach(b=>b.onclick=()=>{halt();zeig(+b.dataset.s)});
+ $("#vor").onclick=()=>{halt();zeig(L.s-1)};$("#weiter").onclick=()=>{halt();if(L.s<o.st.length)zeig(L.s+1);else $("#erg").scrollIntoView({block:"center",behavior:"smooth"})};
+ $("#ja").onclick=()=>{if(!L.ok){L.ok=true;S.ret.push({l:L.id,g:P[weg.p]?P[weg.p].g:LOES[L.id].g,d:Date.now()});save()}$("#ergt").innerHTML=`<p class="gut">Stark! Das ist Reparatur Nummer ${S.ret.length}. <a href="#gerettet">Alle ansehen</a></p>`};
+ $("#nein").onclick=()=>{$("#ergt").innerHTML=`<p>Kein Problem. Das ist als Nächstes wahrscheinlich:</p>${o.sonst.map(z=>{const f=z[0]==="!";return `<button class="ant${f?" rot":""}" data-ziel="${z}">${f?"Fachleute fragen: "+STOPP[z.slice(1)].t:LOES[z].t}</button>`}).join("")}`;$$("[data-ziel]").forEach(b=>b.onclick=()=>ziel(b.dataset.ziel))};
+ zeig(L.s)}
+const tempo=()=>{$("#tempo").textContent={1:"1×",2:"2×",.5:"½×"}[S.tempo||1]};
+function zeig(s){const o=LOES[L.id],n=o.st.length;L.s=Math.max(1,Math.min(n,s));$("#bild").innerHTML=bild(L.id,L.s);
+ $("#text").innerHTML=`<div class="nr">Schritt ${L.s} / ${n}</div><b>${o.st[L.s-1][0]}</b><p>${o.st[L.s-1][1]}</p>`;$("#regler").value=L.s;
+ $$("[data-s]").forEach(b=>{const an=+b.dataset.s===L.s;b.classList.toggle("an",an);b.setAttribute("aria-current",an?"step":"false")});$("#vor").disabled=L.s===1;$("#weiter").textContent=L.s===n?"Fertig ›":"Weiter ›"}
+function spiel(){const o=LOES[L.id];if(L.s===o.st.length)zeig(1);$("#play").textContent="❚❚";$("#play").setAttribute("aria-label","Pause");
+ const tick=()=>{const z=(2200+o.st[L.s-1].join(" ").length*55)/(S.tempo||1);L.lauf=setTimeout(()=>{if(L.s>=o.st.length)return halt();zeig(L.s+1);tick()},z)};tick()}
+function halt(){clearTimeout(L.lauf);L.lauf=null;const p=$("#play");if(p){p.textContent="▶";p.setAttribute("aria-label","Abspielen")}}
+
+/* ===== Reparieren oder neu? ===== */
+const ARTEN=[["waschmaschine","Waschmaschine"],["spuelmaschine","Spülmaschine"],["kuehl","Kühlschrank"],["kuehlkombi","Kühl-Gefrier-Kombination"],["gefrier","Gefrierschrank"],["staubsauger","Staubsauger"],["handy","Handy"],["laptop","Laptop"],["fahrrad","Fahrrad"],["anderes","Etwas anderes"]];
+const KWH={kuehl:240,kuehlkombi:340,gefrier:430};
+const EV={art:"waschmaschine",alter:6,neu:500,rep:120,mehr:4,leben:10,gew:"nein",kwh:""};
+function entscheiden(){const v=Object.assign({},EV,S.e);
+ const f=(id,t,e,h)=>`<label for="e-${id}"><span>${t}</span><span class="feld"><input id="e-${id}" type="number" inputmode="decimal" min="0" value="${esc(v[id])}"><i>${e}</i></span>${h?`<small>${h}</small>`:""}</label>`;
+ return kopf("start","Start","gold","Entscheidungshilfe","Reparieren oder neu kaufen?","Trag deine Zahlen ein. Das Ergebnis ändert sich sofort.")+`<div style="--acc:var(--gold)">
+ <section class="card form"><label for="e-art"><span>Was ist kaputt?</span><select id="e-art">${ARTEN.map(a=>`<option value="${a[0]}" ${v.art===a[0]?"selected":""}>${a[1]}</option>`).join("")}</select></label>
+ <label for="e-gew"><span>Vor weniger als 2 Jahren beim Händler gekauft?</span><select id="e-gew"><option value="nein" ${v.gew==="nein"?"selected":""}>Nein</option><option value="ja" ${v.gew==="ja"?"selected":""}>Ja</option></select></label>
+ ${f("alter","Wie alt ist es?","Jahre")}${f("rep","Was kostet die Reparatur?","€","Frag nach einem Kostenvoranschlag.")}${f("neu","Was kostet ein ähnliches neues?","€")}${f("mehr","Wie lange hält es danach wohl noch?","Jahre","Nur eine Schätzung.")}${f("leben","Wie lange hält ein neues?","Jahre","Nur eine Schätzung.")}
+ <div id="kwhf">${f("kwh","Stromverbrauch pro Jahr, falls bekannt","kWh","Messbar mit einem Strommessgerät.")}</div></section>
+ <div id="urteil" aria-live="polite"></div>
+ <section class="card text"><div class="t">So rechnet die App</div><p>1. Sie teilt die Kosten durch die Jahre. So siehst du, was ein Jahr Nutzung kostet.</p><p>2. Sie vergleicht die Reparatur mit dem Neupreis. Je älter das Gerät, desto weniger Prozent lohnen sich. Bis 4 Jahre gelten 65 bis 80 %, bei 5 bis 7 Jahren 35 bis 70 %, bei 8 bis 10 Jahren 30 bis 50 %. Diese Werte sind von 2013 und für Haushaltsgeräte gemacht. Für ältere Geräte nimmt die App 20 bis 30 % an. Das ist eine eigene, vorsichtige Annahme.</p><p>3. Fürs Klima lohnt sich Weiternutzen und Reparieren laut Umweltbundesamt in den meisten Fällen.</p>${quellen(["safe","uba","kwh"])}</section></div>`}
+function urteil(){const v={};["art","gew","alter","rep","neu","mehr","leben","kwh"].forEach(k=>v[k]=$("#e-"+k).value);S.e=v;save();
+ $("#kwhf").hidden=!KWH[v.art];
+ const n=k=>parseFloat(String(v[k]).replace(",",".")),al=n("alter"),re=n("rep"),ne=n("neu"),me=n("mehr"),le=n("leben"),kw=n("kwh"),el=$("#urteil");
+ if(v.gew==="ja"){el.innerHTML=`<section class="card urt" style="--acc:var(--blue)"><h2>Erst zum Händler!</h2><p>Du hast wahrscheinlich noch Gewährleistung. War das Gerät von Anfang an mangelhaft, ist die Reparatur kostenlos. Schraub nichts selbst auf.</p><a class="btn" href="#rechte">Meine Rechte prüfen</a></section>`;return}
+ if(!(re>=0&&ne>0&&me>0&&le>0&&al>=0)){el.innerHTML=`<section class="card urt"><p>Bitte fülle alle Felder mit Zahlen über 0 aus.</p></section>`;return}
+ const [lo,hi]=al<=4?[.65,.8]:al<=7?[.35,.7]:al<=10?[.3,.5]:[.2,.3],p=re/ne,jr=re/me,jn=ne/le,fress=KWH[v.art]&&kw>KWH[v.art];
+ let t,f,x;
+ if(fress){t="Eher austauschen";f="orange";x=`Das Gerät braucht mehr als ${KWH[v.art]} kWh im Jahr. Ab dieser Grenze lohnt sich laut Umweltbundesamt ein sparsames neues.`}
+ else if(p<=lo&&jr<=jn*1.2){t="Reparieren lohnt sich";f="grn";x="Die Reparatur ist günstig im Vergleich zum neuen Gerät."}
+ else if(p>hi&&jr>jn){t="Eher neu oder gebraucht kaufen";f="orange";x="Die Reparatur ist für dieses Alter teuer. Schau auch nach einem geprüften gebrauchten Gerät."}
+ else if(jr<=jn){t="Eher reparieren";f="grn";x="Pro Jahr ist die Reparatur günstiger. Hol zur Sicherheit einen zweiten Preis."}
+ else{t="Knapp. Hol einen zweiten Preis";f="gold";x="Beides ist vertretbar. Frag im Repair-Café oder in einer freien Werkstatt nach."}
+ const m=Math.max(jr,jn);
+ el.innerHTML=`<section class="card urt" style="--acc:var(--${f})"><h2>${t}</h2><p>${x}</p><div class="vgl"><div><span>Reparatur</span><span class="bal gr"><i style="width:${jr/m*100}%"></i></span><b>${eur(jr)} pro Jahr</b></div><div><span>Neu</span><span class="bal gr neu2"><i style="width:${jn/m*100}%"></i></span><b>${eur(jn)} pro Jahr</b></div></div><p class="mini">Die Reparatur kostet ${proz(p)} vom Neupreis. Bei ${al.toLocaleString("de-DE")} Jahren lohnen sich nach der Faustregel ${proz(lo)} bis ${proz(hi)}.${["handy","laptop","fahrrad","anderes"].includes(v.art)?" Für diese Sache ist die Regel nur ein grober Anhalt.":""}</p></section>`}
+
+/* ===== Rechte ===== */
+function rechte(){const v=S.r||{};
+ return kopf("start","Start","grn","Stand "+STAND_RECHT+" · Deutschland","Deine Rechte","Kaputt heißt nicht immer selbst zahlen. Prüfe zuerst, was dir zusteht.")+`<div style="--acc:var(--grn)">
+ <section class="card form"><div class="t">Rechte-Check</div><label for="r-tag"><span>Wann hast du es bekommen?</span><input id="r-tag" type="date" value="${esc(v.tag||"")}"></label><label for="r-von"><span>Von wem?</span><select id="r-von">${[["neu","Neu vom Händler"],["alt","Gebraucht vom Händler"],["priv","Von einer Privatperson"]].map(a=>`<option value="${a[0]}" ${v.von===a[0]?"selected":""}>${a[1]}</option>`).join("")}</select></label><div id="rerg" aria-live="polite"></div></section>
+ <div class="infos">${RECHTE.map(r=>`<div class="info" style="--acc:var(--${r.f})"><div class="t">${r.t}</div><p>${r.x}</p>${quellen(r.q)}</div>`).join("")}</div>
+ <h2>Gibt es Geld für Reparaturen?</h2>
+ <div class="infos"><div class="info" style="--acc:var(--gold)"><div class="t">Sachsen</div><p>50 % der Kosten, höchstens 200 € pro Reparatur. Die Rechnung muss mindestens 115 € betragen. Seit dem 2. Dezember 2026 ist Pause: Anträge sind gerade nicht möglich. Ab 11. Januar 2027 soll es weitergehen, wenn genug Geld da ist.</p>${quellen(["sab"])}</div>
+ <div class="info" style="--acc:var(--red)"><div class="t">Berlin und Thüringen</div><p>In Berlin ist das Geld aufgebraucht. In Thüringen endete der Bonus am 31. Dezember 2025. Neue Anträge sind nicht möglich.</p>${quellen(["ber","thu"])}</div>
+ <div class="info" style="--acc:var(--blue)"><div class="t">Rest von Deutschland</div><p>Einen Bonus vom Bund gibt es nicht. Manche Städte haben eigene Programme. Frag bei deiner Stadt nach „Reparaturbonus“.</p>${quellen(["tst"])}</div></div>
+ <p class="fuss">Das ist eine einfache Erklärung und keine Rechtsberatung. Die Angaben wurden am ${STAND_RECHT} per Websuche geprüft. Gesetze können sich ändern. Im Streit hilft die Verbraucherzentrale.</p></div>`}
+function rcheck(){const t=$("#r-tag").value,v=$("#r-von").value,el=$("#rerg");S.r={tag:t,von:v};save();
+ if(v==="priv"){el.innerHTML=`<div class="erkl"><b>Von privat</b><p>Schau in den Kaufvertrag oder die Anzeige. Steht dort „keine Gewährleistung“, hast du meist keinen Anspruch. Ein Recht auf Reparatur beim Hersteller kann trotzdem bestehen.</p></div>`;return}
+ if(!/^\d{4}-\d\d-\d\d$/.test(t)){el.innerHTML='<p class="mini">Trag das Datum ein. Dann siehst du, was für dich gilt.</p>';return}
+ const [y,m,d]=t.split("-").map(Number),k=new Date(y,m-1,d),j=a=>new Date(y+a,m-1,d),h=new Date();h.setHours(0,0,0,0);let a;
+ if(k>h)a=["Datum prüfen","Dieser Tag liegt in der Zukunft."];
+ else if(h<=j(1))a=["Beste Lage: Geh zum Händler",`Bis ${datum(j(1))} wird vermutet, dass der Fehler schon beim Kauf da war. Deine Gewährleistung läuft grundsätzlich bis ${datum(j(2))}.`];
+ else if(h<=j(2))a=["Gewährleistung läuft noch",`Sie gilt grundsätzlich bis ${datum(j(2))}. Du musst jetzt aber beweisen, dass der Fehler von Anfang an da war. Frag trotzdem nach. Viele Händler sind kulant.`];
+ else a=["Gewährleistung ist wohl vorbei",`Sie endete grundsätzlich am ${datum(j(2))}. Prüfe eine Hersteller-Garantie. Steht dein Gerät auf der EU-Liste, muss der Hersteller es gegen Bezahlung reparieren.`];
+ const plus=k>=new Date(2026,6,31)&&k<=h&&h<=j(2)?" Lässt du reparieren statt tauschen, bekommst du einmal 12 Monate dazu.":"",alt=v==="alt"&&k<=h&&h<=j(2)?" Bei gebrauchter Ware kann die Frist auf 1 Jahr verkürzt sein. Schau in den Vertrag.":"";
+ el.innerHTML=`<div class="erkl"><b>${a[0]}</b><p>${a[1]}${plus}${alt}</p></div>`}
+
+/* ===== Weitere Seiten ===== */
+const cafe=()=>kopf("start","Start","orange","Gemeinsam statt allein","Repair-Café finden","Dort reparierst du zusammen mit Menschen, die sich auskennen. In Deutschland gibt es rund 1.900 davon.")+`<div style="--acc:var(--orange)">
+ <div class="bento zwei2"><a class="k klein" href="https://www.reparatur-initiativen.de/" target="_blank" rel="noopener">${sym("cafe")}<span class="kn">reparatur-initiativen.de</span><span class="kd">Karte und Termine für Deutschland. Dort steht auch, was repariert wird.</span></a><a class="k klein" href="https://www.repaircafe.org/de/" target="_blank" rel="noopener">${sym("cafe")}<span class="kn">repaircafe.org</span><span class="kd">Suche nach Ort oder Postleitzahl, auch außerhalb von Deutschland.</span></a></div>
+ <div class="infos"><div class="info" style="--acc:var(--blue)"><div class="t">Was kostet das?</div><p>Die Hilfe ist meist kostenlos. Ersatzteile zahlst du selbst. Eine kleine Spende ist gern gesehen.</p></div><div class="info" style="--acc:var(--grn)"><div class="t">So bereitest du dich vor</div><p>Melde dich möglichst vorher an, oft ist viel los. Mach das Gerät sauber. Bring Kabel, Zubehör und Anleitung mit und schreib den Fehler auf.</p></div><div class="info" style="--acc:var(--gold)"><div class="t">Was du wissen solltest</div><p>Niemand kann versprechen, dass es klappt. Eine Garantie gibt es nicht. Läuft die Gewährleistung noch, geh zuerst zum Händler.</p></div><div class="info" style="--acc:var(--red)"><div class="t">Frag vorher nach</div><p>Große Geräte wie Waschmaschinen, Mikrowellen und Sachen mit beschädigtem Akku nehmen viele nicht an.</p></div></div>
+ ${quellen(["cafe"])}<p class="mini">Kein Repair-Café in der Nähe? Such auch nach „Offene Werkstatt“, „Nähcafé“ oder „Fahrrad-Selbsthilfe“.</p></div>`;
+const sicher=()=>kopf("start","Start","red","Sicherheit geht vor","Das darfst du nie selbst öffnen","Hier gibt es keine Anleitung. Diese Arbeiten sind lebensgefährlich oder nur Fachleuten erlaubt.")+`<div class="infos">${TABU.map(t=>`<div class="info" style="--acc:var(--red)"><div class="t">${t[0]}</div><p>${t[1]}</p></div>`).join("")}</div>
+ <h2>Vor jeder Reparatur</h2><section class="card text" style="--acc:var(--grn)"><ol><li><b>Strom weg.</b> Stecker ziehen. Ausschalten allein reicht nicht.</li><li><b>Wasser weg.</b> Hahn oder Eckventil zudrehen. Weißt du, wo dein Haupthahn ist? Schau heute nach.</li><li><b>Abkühlen lassen.</b> Heißes Wasser und heiße Teile verletzen.</li><li><b>Platz und Licht.</b> Handtuch unterlegen, Schrauben in eine Schale.</li><li><b>Fotos machen.</b> Vor jedem Schritt eins. So weißt du, wie es zusammengehört.</li></ol></section>
+ <section class="card stopp"><div class="t">Notfall</div><p><b>112</b> Feuerwehr und Rettungsdienst. Bei Stromschlag: erst Strom abschalten, dann helfen. Auch wenn es dir danach gut geht, lass dich untersuchen.</p></section>`;
+const werkzeug=()=>kopf("start","Start","blue","Lernen","Deine Werkzeugkiste","Mit diesen 10 Dingen schaffst du fast alle Anleitungen in dieser App.")+`<div class="liste" style="--acc:var(--blue)">${WERKZEUG.map(w=>{const r=new RegExp(w[2]),a=Object.keys(LOES).filter(k=>LOES[k].w.some(x=>r.test(x)));return `<details class="card wzg"><summary><b>${w[0]}</b><span>${a.length} ${a.length===1?"Anleitung":"Anleitungen"}</span></summary><p>${w[1]}</p><p class="links">${a.map(k=>`<a href="#l-${k}">${LOES[k].t}</a>`).join("")}</p></details>`}).join("")}</div>`;
+const gerettet=()=>kopf("start","Start","red","Dein Erfolg","Gerettet: "+S.ret.length,S.ret.length?"Jedes davon liegt nicht im Müll.":"Tippe nach einer Reparatur auf „Ja, gerettet!“. Dann erscheint sie hier.")+`<div class="liste" style="--acc:var(--red)">${S.ret.map((r,i)=>[r,i]).reverse().filter(([r])=>LOES[r.l]&&G[r.g]).map(([r,i])=>`<div class="lk ges">${sym(r.g)}<b>${LOES[r.l].t}</b><span class="d">${G[r.g].n} · ${datum(new Date(r.d))}</span><button class="b weg2" data-weg="${i}" aria-label="Eintrag löschen">✕</button></div>`).join("")||`<a class="btn" href="#start">Gerät wählen</a>`}</div>`;
+
+/* ===== Quiz ===== */
+let qz=null;const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function qneu(){const ks=misch(Object.keys(LOES).filter(k=>k!=="start")).slice(0,3);
+ const b=ks.map(k=>{const f=misch(Object.keys(LOES).filter(x=>x!==k&&LOES[x].g!==LOES[k].g)).slice(0,3).map(x=>LOES[x].t);return {q:"Welche Reparatur zeigt das Bild?",b:k,r:LOES[k].t,a:misch([LOES[k].t,...f]),e:LOES[k].u,z:"l-"+k}});
+ qz={i:0,p:0,f:[],l:misch([...b,...misch(FRAGEN).slice(0,7).map(f=>({q:f[0],r:f[1],a:misch(f.slice(1,5)),e:f[5],z:f[6]}))])}}
+const zname=z=>z.startsWith("l-")?LOES[z.slice(2)].t:{sicher:"Das darfst du nie selbst öffnen",rechte:"Deine Rechte",entscheiden:"Reparieren oder neu?",cafe:"Repair-Café"}[z];
+function quiz(){if(!qz)qneu();
+ if(qz.i>=10){const p=qz.p,neu=p>S.best;if(neu){S.best=p;save()}const f=[...new Set(qz.f)];qz.ende=1;
+  return kopf("start","Start","lila","Quiz","Geschafft!","")+`<section class="card qk" style="--acc:var(--lila)"><div class="punkte">${p} / 10</div><p>${p>=9?"Du bist ein Reparatur-Profi.":p>=6?"Gut gemacht. Da geht noch mehr.":"Guter Anfang. Schau dir die Themen unten an."} ${neu?"Neuer Bestwert!":"Bestwert: "+S.best+" von 10."}</p>${f.length?`<h2>Zum Wiederholen</h2><div class="liste">${f.map(z=>`<a class="lk" href="#${z}"><b>${zname(z)}</b></a>`).join("")}</div>`:""}<button class="btn" id="qnoch">Neue Runde</button></section>`}
+ const q=qz.l[qz.i];
+ return kopf("start","Start","lila","Frage "+(qz.i+1)+" von 10 · "+qz.p+" richtig","Quiz","")+`<section class="card qk" style="--acc:var(--lila)">${q.b?bild(q.b,LOES[q.b].st.length>3?3:2,true):""}<div class="frage">${q.q}</div>${q.a.map((a,i)=>`<button class="ant" data-q="${i}">${a}</button>`).join("")}<div id="qe" aria-live="polite"></div></section>`}
+function qbind(){const n=$("#qnoch");if(n){n.onclick=()=>{qz=null;zeichne()};return}
+ const q=qz.l[qz.i];$$("[data-q]").forEach(b=>b.onclick=()=>{const w=q.a[b.dataset.q],ok=w===q.r;if(ok)qz.p++;else qz.f.push(q.z);
+  $$("[data-q]").forEach(x=>{x.disabled=true;if(q.a[x.dataset.q]===q.r)x.classList.add("ri");else if(x===b)x.classList.add("fa")});
+  const letzt=qz.i===9;qz.i++;
+  $("#qe").innerHTML=`<div class="erkl"><b>${ok?"Richtig":"Leider falsch"}</b><p>${q.e}</p><a href="#${q.z}">Mehr dazu: ${zname(q.z)}</a></div><button class="btn" id="qw">${letzt?"Ergebnis zeigen":"Nächste Frage"}</button>`;$("#qw").onclick=()=>zeichne();$("#qw").scrollIntoView({block:"nearest"})})}
+
+/* ===== Seitenleiste am PC ===== */
+function seite(){const el=$("#leiste"),h=location.hash.slice(1),alt=$("#ssuch")?$("#ssuch").value:"";
+ el.innerHTML=`<a class="marke" href="#start">Reparieren statt Wegwerfen</a><label class="weg" for="ssuch">Suchen</label><input id="ssuch" type="search" placeholder="Suchen …" value="${esc(alt)}" autocomplete="off"><div id="sl"></div>`;
+ const f=()=>{const t=$("#ssuch").value.trim().toLowerCase();$("#sl").innerHTML=GERAETE.map(g=>{const a=anl(g.id).filter(k=>!t||(LOES[k].t+" "+LOES[k].u+" "+g.n).toLowerCase().includes(t));return a.length?`<a class="bh" style="--acc:var(--${g.f})" href="#g-${g.id}">${g.n}</a>`+a.map(k=>`<a class="sl ${h==="l-"+k?"an":""}" href="#l-${k}"><span>${LOES[k].t}</span>${S.ges.includes(k)?"<i>✓</i>":""}</a>`).join(""):""}).join("")||'<p class="mini">Nichts gefunden.</p>'};
+ $("#ssuch").oninput=f;f()}
+
+/* ===== Navigation ===== */
+function zeichne(){halt();const h=location.hash.slice(1)||"start",[a,...r]=h.split("-"),id=r.join("-"),m=$("#haupt");let html,nach;
+ if(a==="g"&&G[id]){weg={p:null,a:[]};html=geraet(id)}
+ else if(a==="p"&&P[id]){html=suchlauf(id);nach=()=>{$$("[data-a]").forEach(b=>b.onclick=()=>{const n=knoten().a[b.dataset.a][1];if(typeof n==="string"){L.id=null;ziel(n)}else{weg.a.push(+b.dataset.a);zeichne()}});
+   $$("[data-z]").forEach(b=>b.onclick=()=>{if(b.dataset.z==="stopp")ziel(GEFAHR[G[P[id].g].gef].z);else{weg.a=[-1];zeichne()}});const z=$("#frzurueck");if(z)z.onclick=()=>{weg.a.pop();zeichne()}}}
+ else if(a==="l"&&LOES[id]){html=anleitung(id);nach=arbeit}
+ else if(a==="s"&&STOPP[id]){html=stopp(id);nach=()=>{$("#kopieren").onclick=async e=>{const t=$("#notiz");let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(x){t.select();try{ok=document.execCommand("copy")}catch(y){}}e.target.textContent=ok?"Kopiert ✓":"Text ist markiert. Bitte selbst kopieren."}}}
+ else if(h==="entscheiden"){html=entscheiden();nach=()=>{$$(".form input,.form select").forEach(x=>x.oninput=urteil);urteil()}}
+ else if(h==="rechte"){html=rechte();nach=()=>{$$(".form input,.form select").forEach(x=>x.oninput=rcheck);rcheck()}}
+ else if(h==="cafe")html=cafe();else if(h==="sicher")html=sicher();else if(h==="werkzeug")html=werkzeug();
+ else if(h==="gerettet"){html=gerettet();nach=()=>$$("[data-weg]").forEach(b=>b.onclick=()=>{S.ret.splice(+b.dataset.weg,1);save();zeichne()})}
+ else if(h==="quiz"){if(qz&&qz.ende)qz=null;html=quiz();nach=qbind}
+ else{weg={p:null,a:[]};html=start();nach=()=>{$("#such").oninput=e=>$("#treffer").innerHTML=suche(e.target.value)}}
+ m.innerHTML=html;if(nach)nach();seite();scrollTo(0,0);const t=$("h1",m);if(t&&zeichne.n)t.focus({preventScroll:true});zeichne.n=1}
+addEventListener("hashchange",zeichne);
+addEventListener("keydown",e=>{if(!$("#video")||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowRight"){halt();zeig(L.s+1)}if(e.key==="ArrowLeft"){halt();zeig(L.s-1)}});
+thema();zeichne();
+}
+</script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script src="kompass-start.js" data-ziel=".wrap"></script>
+<script src="kompass-farben.js"></script>
+</body>
+</html>
