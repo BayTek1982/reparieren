@@ -5,10 +5,10 @@ from pathlib import Path
 H=Path(__file__).parent
 lies=lambda n:(H/n).read_text(encoding="utf-8")
 T="Reparieren statt Wegwerfen"; D="Fehler finden und einfach selbst reparieren: 10 Geräte, einfache Fragen, Zeichnungen Schritt für Schritt, deine Rechte und Repair-Cafés."
-foto=sorted((H/"foto").glob("*.png")) if (H/"foto").exists() else []
-FOTO="const FOTO={"+",".join(f'{f.stem}:"data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}"' for f in foto)+"};\n"
-js=FOTO+"\n".join(lies(n) for n in("bilder.js","daten.js","anleitungen.js","wissen.js","app.js"))
-def seite(kopf,stil,fuss):
+foto=sorted((H.parent/"foto").glob("*.webp"))
+fotos=lambda eingebettet:"const FOTO={"+",".join(f'{f.stem}:"'+("data:image/webp;base64,"+base64.b64encode(f.read_bytes()).decode() if eingebettet else "foto/"+f.name)+'"' for f in foto)+"};\n"
+js="\n".join(lies(n) for n in("bilder.js","daten.js","anleitungen.js","wissen.js","app.js"))
+def seite(kopf,stil,fuss,eingebettet=False):
     return f'''<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -29,13 +29,13 @@ def seite(kopf,stil,fuss):
 </div>
 <script>
 {{
-{js}}}
+{fotos(eingebettet)}{js}}}
 </script>
 {fuss}</body>
 </html>
 '''
 gf='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">\n'
-(H/"artefakt.html").write_text(seite(gf,"",""),encoding="utf-8")
+(H/"artefakt.html").write_text(seite(gf,"","",True),encoding="utf-8")
 U="https://reparieren.kompassapps.de/"
 kopf=f'''<link rel="canonical" href="{U}">
 <link rel="manifest" href="manifest.json">

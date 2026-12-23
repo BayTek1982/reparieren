@@ -17,12 +17,12 @@ Zuletzt bearbeitet: 23.12.2026
 1. App auf start.kompassapps.de eintragen (nur nach Rückfrage)
 2. Shorts und Reels: noch nicht bauen. Vorlese-Stimme: nur auf Wunsch
 3. Reparaturbonus Sachsen nach dem 11.01.2027 neu prüfen (Text in quelle/app.js, Funktion rechte)
-## Probe: Fotos statt Zeichnungen (Zweig fotos-probe, NICHT live)
-- 3 Produktfotos (Waschmaschine, Kühlschrank, Staubsauger), mit Canva KI-erzeugt, keine echten Marken-Geräte. Liegen in quelle/foto/ nur als Vorschau mit 200 Pixeln. Originale (2048 Pixel) in Canva: MAHekx6OGiw, MAHekyI0wHc, MAHek13DQMk
-- Wenn Tekin Ja sagt: 7 weitere Fotos erzeugen, große Originale einsetzen, in main übernehmen, Zahl in sw.js erhöhen
-- Wikimedia Commons (echte Fotos) hat die Suche aus der Cloud gebremst, Higgsfield hat zu wenig Credits
+## Fotos statt Zeichnungen auf den Kacheln (Zweig fotos-probe, noch NICHT live)
+- 10 Produktfotos in foto/ (600 Pixel), mit Canva KI-erzeugt, zeigen keine echten Modelle. Große Originale im Canva-Design „Waschmaschine Produktfoto“ (DAHek4rPmow)
+- Die Schritt-Zeichnungen in den Anleitungen bleiben
+- Nach Tekins Ja: fotos-probe in main übernehmen und hochladen
 ## Warten auf Tekin
-- Entscheiden, ob die Fotos für alle Geräte kommen sollen
+- Entscheiden, ob die Fotos live gehen sollen
 - „Enforce HTTPS“ anhaken, falls noch nicht geschehen: https://github.com/BayTek1982/reparieren/settings/pages
 - Entscheiden, ob die App auf die Startseite start.kompassapps.de soll
 ## Ungeprüft

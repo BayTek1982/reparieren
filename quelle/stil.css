@@ -23,7 +23,7 @@ h2{font:800 18px/1.3 var(--mono);margin:28px 0 12px}
 .sub{color:var(--mut);margin:10px 0 18px;max-width:62ch;font-size:17px}
 /* Kacheln */
 .bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:680px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}.bento .k:first-child:not(.klein){grid-column:span 2;grid-row:span 1}.bento .k:nth-child(10):not(.klein){grid-column:span 1}.zwei2{grid-template-columns:1fr 1fr}}
+@media(min-width:680px){.bento{grid-template-columns:repeat(3,minmax(0,1fr))}.bento .k:first-child:not(.klein){grid-column:span 2;grid-row:span 1}.bento .k:nth-child(10):not(.klein){grid-column:span 2}.zwei2{grid-template-columns:1fr 1fr}}
 .k{position:relative;display:flex;flex-direction:column;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;min-height:176px;text-decoration:none;color:var(--txt);overflow:hidden;transition:border-color .2s}
 .k::before,.card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--acc)}
 .k:hover,.lk:hover{border-color:var(--acc)}
