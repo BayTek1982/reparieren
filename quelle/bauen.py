@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Baut aus quelle/ zwei Fassungen: ../index.html (Webseite) und artefakt.html (Claude-Artefakt, eine Datei)."""
+import base64
 from pathlib import Path
 H=Path(__file__).parent
 lies=lambda n:(H/n).read_text(encoding="utf-8")
 T="Reparieren statt Wegwerfen"; D="Fehler finden und einfach selbst reparieren: 10 Geräte, einfache Fragen, Zeichnungen Schritt für Schritt, deine Rechte und Repair-Cafés."
-js="\n".join(lies(n) for n in("bilder.js","daten.js","anleitungen.js","wissen.js","app.js"))
+foto=sorted((H/"foto").glob("*.png")) if (H/"foto").exists() else []
+FOTO="const FOTO={"+",".join(f'{f.stem}:"data:image/png;base64,{base64.b64encode(f.read_bytes()).decode()}"' for f in foto)+"};\n"
+js=FOTO+"\n".join(lies(n) for n in("bilder.js","daten.js","anleitungen.js","wissen.js","app.js"))
 def seite(kopf,stil,fuss):
     return f'''<!DOCTYPE html>
 <html lang="de">

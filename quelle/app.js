@@ -36,6 +36,8 @@ const punkte=n=>`<span class="pk" aria-hidden="true">${[1,2,3].map(i=>`<i class=
 const anl=g=>Object.keys(LOES).filter(k=>LOES[k].g===g);
 const karte=k=>{const o=LOES[k];return `<a class="lk ${S.ges.includes(k)?"ges":""}" href="#l-${k}"><b>${o.t}</b><span class="d">${o.z} · ${SCHWER[o.s]} · ${o.k}</span><span class="ok" aria-label="${S.ges.includes(k)?"schon gelesen":""}">✓</span></a>`};
 
+/* Produktfoto, wenn vorhanden, sonst Zeichnung */
+const ding=(id,kl="")=>FOTO[id]?`<span class="foto ${kl}"><img src="${FOTO[id]}" alt=""></span>`:sym(id);
 /* ===== Seiten ===== */
 function start(){
  const n=S.ret.length;
@@ -44,7 +46,7 @@ function start(){
  <div class="suche"><label class="weg" for="such">Problem suchen</label><input id="such" type="search" placeholder="Zum Beispiel: Wasser, klemmt, Akku" autocomplete="off"><div id="treffer"></div></div>
  <h2>Wähle dein Gerät</h2>
  <div class="bento">${GERAETE.map(g=>{const a=anl(g.id),z=a.filter(k=>S.ges.includes(k)).length;
-  return `<a class="k" href="#g-${g.id}" style="--acc:var(--${g.f})">${sym(g.id)}<span class="kn">${g.n}</span><span class="kd">${g.d}</span><span class="fort"><span class="bal"><i style="width:${z/a.length*100}%"></i></span><span class="kz">${z}/${a.length}</span></span></a>`}).join("")}</div>
+  return `<a class="k" href="#g-${g.id}" style="--acc:var(--${g.f})">${ding(g.id)}<span class="kn">${g.n}</span><span class="kd">${g.d}</span><span class="fort"><span class="bal"><i style="width:${z/a.length*100}%"></i></span><span class="kz">${z}/${a.length}</span></span></a>`}).join("")}</div>
  <a class="warn" href="#sicher">${sym("stopp")}<span><b>Das darfst du nie selbst öffnen</b>Mikrowelle, Netzteil, Gas, Steckdose, aufgeblähter Akku. Hier steht, warum.</span></a>
  <h2>Gut zu wissen</h2>
  <div class="bento">
@@ -58,7 +60,8 @@ function suche(t){t=t.trim().toLowerCase();if(t.length<2)return "";const w=t.spl
  return a.length?a.map(x=>`<a href="#${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></a>`).join(""):`<p>Nichts gefunden. Wähle unten dein Gerät.</p>`}
 
 function geraet(id){const g=G[id];
- return kopf("start","Start",g.f,"Gerät",g.n,"Was ist das Problem?")+`<div class="schutz">${sym("recht")}<span><b>Zuerst:</b> ${g.schutz}</span></div>
+ const np=PROBLEME.filter(p=>p.g===id).length,na=anl(id).length;
+ return (FOTO[id]?`<div class="zeile1"><a class="zurueck" href="#start">‹ Start</a></div><nav class="wahl" aria-label="Gerät wechseln">${GERAETE.map(x=>`<a href="#g-${x.id}" ${x.id===id?'aria-current="page"':""} style="--acc:var(--${x.f})">${ding(x.id,"mini2")}${x.n}</a>`).join("")}</nav><header class="held" style="--acc:var(--${g.f})">${ding(id,"gross")}<div><h1 tabindex="-1">${g.n}</h1><p class="sub">${np} Probleme, ${na} Anleitungen. Was ist bei dir kaputt?</p></div></header>`:kopf("start","Start",g.f,"Gerät",g.n,"Was ist das Problem?"))+`<div class="schutz">${sym("recht")}<span><b>Zuerst:</b> ${g.schutz}</span></div>
  <div class="liste" style="--acc:var(--${g.f})">${PROBLEME.filter(p=>p.g===id).map(p=>`<a class="lk frage" href="#p-${p.id}"><b>${p.t}</b><span class="d">Fehlersuche starten</span><span class="pfeil" aria-hidden="true">›</span></a>`).join("")}</div>
  <h2>Alle Anleitungen zum Lernen</h2><div class="liste zwei" style="--acc:var(--${g.f})">${anl(id).map(karte).join("")}</div>`}
 
@@ -193,12 +196,12 @@ function qbind(){const n=$("#qnoch");if(n){n.onclick=()=>{qz=null;zeichne()};ret
 /* ===== Seitenleiste am PC ===== */
 function seite(){const el=$("#leiste"),h=location.hash.slice(1),alt=$("#ssuch")?$("#ssuch").value:"";
  el.innerHTML=`<a class="marke" href="#start">Reparieren statt Wegwerfen</a><label class="weg" for="ssuch">Suchen</label><input id="ssuch" type="search" placeholder="Suchen …" value="${esc(alt)}" autocomplete="off"><div id="sl"></div>`;
- const f=()=>{const t=$("#ssuch").value.trim().toLowerCase();$("#sl").innerHTML=GERAETE.map(g=>{const a=anl(g.id).filter(k=>!t||(LOES[k].t+" "+LOES[k].u+" "+g.n).toLowerCase().includes(t));return a.length?`<a class="bh" style="--acc:var(--${g.f})" href="#g-${g.id}">${g.n}</a>`+a.map(k=>`<a class="sl ${h==="l-"+k?"an":""}" href="#l-${k}"><span>${LOES[k].t}</span>${S.ges.includes(k)?"<i>✓</i>":""}</a>`).join(""):""}).join("")||'<p class="mini">Nichts gefunden.</p>'};
+ const f=()=>{const t=$("#ssuch").value.trim().toLowerCase();$("#sl").innerHTML=GERAETE.map(g=>{const a=anl(g.id).filter(k=>!t||(LOES[k].t+" "+LOES[k].u+" "+g.n).toLowerCase().includes(t));return a.length?`<a class="bh" style="--acc:var(--${g.f})" href="#g-${g.id}">${FOTO[g.id]?ding(g.id,"mini2"):""}${g.n}</a>`+a.map(k=>`<a class="sl ${h==="l-"+k?"an":""}" href="#l-${k}"><span>${LOES[k].t}</span>${S.ges.includes(k)?"<i>✓</i>":""}</a>`).join(""):""}).join("")||'<p class="mini">Nichts gefunden.</p>'};
  $("#ssuch").oninput=f;f()}
 
 /* ===== Navigation ===== */
 function zeichne(){halt();const h=location.hash.slice(1)||"start",[a,...r]=h.split("-"),id=r.join("-"),m=$("#haupt");let html,nach;
- if(a==="g"&&G[id]){weg={p:null,a:[]};html=geraet(id)}
+ if(a==="g"&&G[id]){weg={p:null,a:[]};html=geraet(id);nach=()=>{const w=$(".wahl"),x=w&&$("[aria-current]",w);if(x)w.scrollLeft=x.offsetLeft-w.offsetLeft-16}}
  else if(a==="p"&&P[id]){html=suchlauf(id);nach=()=>{$$("[data-a]").forEach(b=>b.onclick=()=>{const n=knoten().a[b.dataset.a][1];if(typeof n==="string"){L.id=null;ziel(n)}else{weg.a.push(+b.dataset.a);zeichne()}});
    $$("[data-z]").forEach(b=>b.onclick=()=>{if(b.dataset.z==="stopp")ziel(GEFAHR[G[P[id].g].gef].z);else{weg.a=[-1];zeichne()}});const z=$("#frzurueck");if(z)z.onclick=()=>{weg.a.pop();zeichne()}}}
  else if(a==="l"&&LOES[id]){html=anleitung(id);nach=arbeit}
