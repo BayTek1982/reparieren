@@ -17,12 +17,10 @@ Zuletzt bearbeitet: 23.12.2026
 1. App auf start.kompassapps.de eintragen (nur nach Rückfrage)
 2. Shorts und Reels: noch nicht bauen. Vorlese-Stimme: nur auf Wunsch
 3. Reparaturbonus Sachsen nach dem 11.01.2027 neu prüfen (Text in quelle/app.js, Funktion rechte)
-## Fotos statt Zeichnungen auf den Kacheln (Zweig fotos-probe, noch NICHT live)
+## Fotos statt Zeichnungen auf den Kacheln (live seit 23.12.2026)
 - 10 Produktfotos in foto/ (600 Pixel), mit Canva KI-erzeugt, zeigen keine echten Modelle. Große Originale im Canva-Design „Waschmaschine Produktfoto“ (DAHek4rPmow)
 - Die Schritt-Zeichnungen in den Anleitungen bleiben
-- Nach Tekins Ja: fotos-probe in main übernehmen und hochladen
 ## Warten auf Tekin
-- Entscheiden, ob die Fotos live gehen sollen
 - „Enforce HTTPS“ anhaken, falls noch nicht geschehen: https://github.com/BayTek1982/reparieren/settings/pages
 - Entscheiden, ob die App auf die Startseite start.kompassapps.de soll
 ## Ungeprüft
