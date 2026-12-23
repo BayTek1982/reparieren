@@ -194,9 +194,15 @@ function qbind(){const n=$("#qnoch");if(n){n.onclick=()=>{qz=null;zeichne()};ret
   $("#qe").innerHTML=`<div class="erkl"><b>${ok?"Richtig":"Leider falsch"}</b><p>${q.e}</p><a href="#${q.z}">Mehr dazu: ${zname(q.z)}</a></div><button class="btn" id="qw">${letzt?"Ergebnis zeigen":"Nächste Frage"}</button>`;$("#qw").onclick=()=>zeichne();$("#qw").scrollIntoView({block:"nearest"})})}
 
 /* ===== Seitenleiste am PC ===== */
+const offen=new Set();
 function seite(){const el=$("#leiste"),h=location.hash.slice(1),alt=$("#ssuch")?$("#ssuch").value:"";
  el.innerHTML=`<a class="marke" href="#start">Reparieren statt Wegwerfen</a><label class="weg" for="ssuch">Suchen</label><input id="ssuch" type="search" placeholder="Suchen …" value="${esc(alt)}" autocomplete="off"><div id="sl"></div>`;
- const f=()=>{const t=$("#ssuch").value.trim().toLowerCase();$("#sl").innerHTML=GERAETE.map(g=>{const a=anl(g.id).filter(k=>!t||(LOES[k].t+" "+LOES[k].u+" "+g.n).toLowerCase().includes(t));return a.length?`<a class="bh" style="--acc:var(--${g.f})" href="#g-${g.id}">${FOTO[g.id]?ding(g.id,"mini2"):""}${g.n}</a>`+a.map(k=>`<a class="sl ${h==="l-"+k?"an":""}" href="#l-${k}"><span>${LOES[k].t}</span>${S.ges.includes(k)?"<i>✓</i>":""}</a>`).join(""):""}).join("")||'<p class="mini">Nichts gefunden.</p>'};
+ /* aufklappen: von Hand geöffnete Geräte merken, das aktuelle Gerät öffnet sich von selbst, bei der Suche ist alles offen */
+ const jetzt=h.startsWith("g-")?h.slice(2):h.startsWith("p-")&&P[h.slice(2)]?P[h.slice(2)].g:h.startsWith("l-")&&LOES[h.slice(2)]?LOES[h.slice(2)].g:null;
+ if(jetzt&&seite.h!==h)offen.add(jetzt);seite.h=h;
+ const f=()=>{const t=$("#ssuch").value.trim().toLowerCase();$("#sl").innerHTML=GERAETE.map(g=>{const a=anl(g.id).filter(k=>!t||(LOES[k].t+" "+LOES[k].u+" "+g.n).toLowerCase().includes(t));if(!a.length)return "";const o=!!t||offen.has(g.id);
+  return `<div class="grp ${o?"auf":""}" style="--acc:var(--${g.f})"><button class="bh" data-auf="${g.id}" aria-expanded="${o}" aria-controls="gr-${g.id}">${FOTO[g.id]?ding(g.id,"mini2"):""}<span>${g.n}</span><i class="anz">${a.length}</i><i class="pf2" aria-hidden="true">›</i></button><div id="gr-${g.id}" ${o?"":"hidden"}><a class="sl start ${h==="g-"+g.id?"an":""}" href="#g-${g.id}"><span>Fehlersuche starten</span></a>${a.map(k=>`<a class="sl ${h==="l-"+k?"an":""}" href="#l-${k}"><span>${LOES[k].t}</span>${S.ges.includes(k)?"<i>✓</i>":""}</a>`).join("")}</div></div>`}).join("")||'<p class="mini">Nichts gefunden.</p>';
+  $$("[data-auf]",el).forEach(b=>b.onclick=()=>{const z=b.nextElementSibling,o=z.hidden;z.hidden=!o;b.setAttribute("aria-expanded",o);b.parentNode.classList.toggle("auf",o);if(!t){o?offen.add(b.dataset.auf):offen.delete(b.dataset.auf)}})};
  $("#ssuch").oninput=f;f()}
 
 /* ===== Navigation ===== */

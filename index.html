@@ -146,7 +146,11 @@ input[type=checkbox]{width:26px;height:26px;accent-color:var(--grn);flex:none}.c
 #leiste{display:none}
 @media(min-width:1040px){body{padding-left:326px}#leiste{display:block;position:fixed;left:0;top:0;bottom:0;width:300px;padding:18px 14px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto}}
 .marke{display:block;font:800 16px/1.25 var(--mono);color:var(--grn);text-decoration:none;margin-bottom:12px}#leiste input{background:var(--card2);margin-bottom:8px}
-.bh{display:block;font:700 13px var(--mono);color:var(--acc);text-decoration:none;margin:12px 0 2px;padding:4px 8px}.sl{display:flex;justify-content:space-between;gap:8px;color:var(--txt);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:14.5px;border:1px solid transparent}.sl:hover{background:var(--card2)}.sl.an{border-color:var(--grn);color:var(--grn)}.sl i{font-style:normal;color:var(--grn)}
+.bh{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 10px 6px 6px;background:none;border:1px solid transparent;border-radius:12px;font:700 14px var(--mono);color:var(--acc);text-align:left;cursor:pointer}
+.bh:hover{background:var(--card2)}.auf .bh{background:var(--card2);border-color:var(--line)}.bh>span:not(.foto){flex:1}.bh i{font-style:normal}.anz{color:var(--mut);font-size:13px}.pf2{font-size:20px;line-height:1;transition:transform .2s}.auf .pf2{transform:rotate(90deg)}
+.grp{margin-bottom:4px}.grp>div{padding:4px 0 8px 14px;margin-left:24px;border-left:2px solid color-mix(in srgb,var(--acc) 40%,transparent)}.sl.start{color:var(--acc);font-weight:600}
+#leiste{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.sl{display:flex;justify-content:space-between;gap:8px;color:var(--txt);text-decoration:none;padding:6px 8px;border-radius:8px;font-size:14.5px;border:1px solid transparent}.sl:hover{background:var(--card2)}.sl.an{border-color:var(--grn);color:var(--grn)}.sl i{font-style:normal;color:var(--grn)}
 /* Produktfotos: immer auf weißem Grund, auch im Dunkelmodus */
 .foto{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;flex:none}.foto img{display:block;width:100%;height:100%;object-fit:contain}
 .k .foto{height:138px;margin:-4px -4px 8px;padding:6px}
@@ -156,7 +160,6 @@ input[type=checkbox]{width:26px;height:26px;accent-color:var(--grn);flex:none}.c
 @media(max-width:430px){.held h1{font-size:22px}.held .sub{font-size:16px}}
 .wahl{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px 8px}
 .wahl a{flex:none;display:flex;align-items:center;gap:9px;min-height:52px;padding:6px 14px 6px 8px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--txt);text-decoration:none;font-weight:600;font-size:15px}.wahl a[aria-current]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card))}.wahl .sym{width:34px;height:34px}
-.bh{display:flex;align-items:center;gap:9px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -869,9 +872,15 @@ function qbind(){const n=$("#qnoch");if(n){n.onclick=()=>{qz=null;zeichne()};ret
   $("#qe").innerHTML=`<div class="erkl"><b>${ok?"Richtig":"Leider falsch"}</b><p>${q.e}</p><a href="#${q.z}">Mehr dazu: ${zname(q.z)}</a></div><button class="btn" id="qw">${letzt?"Ergebnis zeigen":"Nächste Frage"}</button>`;$("#qw").onclick=()=>zeichne();$("#qw").scrollIntoView({block:"nearest"})})}
 
 /* ===== Seitenleiste am PC ===== */
+const offen=new Set();
 function seite(){const el=$("#leiste"),h=location.hash.slice(1),alt=$("#ssuch")?$("#ssuch").value:"";
  el.innerHTML=`<a class="marke" href="#start">Reparieren statt Wegwerfen</a><label class="weg" for="ssuch">Suchen</label><input id="ssuch" type="search" placeholder="Suchen …" value="${esc(alt)}" autocomplete="off"><div id="sl"></div>`;
- const f=()=>{const t=$("#ssuch").value.trim().toLowerCase();$("#sl").innerHTML=GERAETE.map(g=>{const a=anl(g.id).filter(k=>!t||(LOES[k].t+" "+LOES[k].u+" "+g.n).toLowerCase().includes(t));return a.length?`<a class="bh" style="--acc:var(--${g.f})" href="#g-${g.id}">${FOTO[g.id]?ding(g.id,"mini2"):""}${g.n}</a>`+a.map(k=>`<a class="sl ${h==="l-"+k?"an":""}" href="#l-${k}"><span>${LOES[k].t}</span>${S.ges.includes(k)?"<i>✓</i>":""}</a>`).join(""):""}).join("")||'<p class="mini">Nichts gefunden.</p>'};
+ /* aufklappen: von Hand geöffnete Geräte merken, das aktuelle Gerät öffnet sich von selbst, bei der Suche ist alles offen */
+ const jetzt=h.startsWith("g-")?h.slice(2):h.startsWith("p-")&&P[h.slice(2)]?P[h.slice(2)].g:h.startsWith("l-")&&LOES[h.slice(2)]?LOES[h.slice(2)].g:null;
+ if(jetzt&&seite.h!==h)offen.add(jetzt);seite.h=h;
+ const f=()=>{const t=$("#ssuch").value.trim().toLowerCase();$("#sl").innerHTML=GERAETE.map(g=>{const a=anl(g.id).filter(k=>!t||(LOES[k].t+" "+LOES[k].u+" "+g.n).toLowerCase().includes(t));if(!a.length)return "";const o=!!t||offen.has(g.id);
+  return `<div class="grp ${o?"auf":""}" style="--acc:var(--${g.f})"><button class="bh" data-auf="${g.id}" aria-expanded="${o}" aria-controls="gr-${g.id}">${FOTO[g.id]?ding(g.id,"mini2"):""}<span>${g.n}</span><i class="anz">${a.length}</i><i class="pf2" aria-hidden="true">›</i></button><div id="gr-${g.id}" ${o?"":"hidden"}><a class="sl start ${h==="g-"+g.id?"an":""}" href="#g-${g.id}"><span>Fehlersuche starten</span></a>${a.map(k=>`<a class="sl ${h==="l-"+k?"an":""}" href="#l-${k}"><span>${LOES[k].t}</span>${S.ges.includes(k)?"<i>✓</i>":""}</a>`).join("")}</div></div>`}).join("")||'<p class="mini">Nichts gefunden.</p>';
+  $$("[data-auf]",el).forEach(b=>b.onclick=()=>{const z=b.nextElementSibling,o=z.hidden;z.hidden=!o;b.setAttribute("aria-expanded",o);b.parentNode.classList.toggle("auf",o);if(!t){o?offen.add(b.dataset.auf):offen.delete(b.dataset.auf)}})};
  $("#ssuch").oninput=f;f()}
 
 /* ===== Navigation ===== */

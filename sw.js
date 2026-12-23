@@ -1,6 +1,6 @@
 // Reparieren statt Wegwerfen – Service Worker: zuerst Netz, ohne Netz aus dem Zwischenspeicher.
 // Bei jeder neuen Fassung die Zahl erhöhen.
-const CACHE = "reparieren-v2";
+const CACHE = "reparieren-v3";
 const DATEIEN = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "schrift/inter.woff2", "schrift/jetbrains-mono.woff2", "kompass-start.js", "kompass-farben.js",
   "foto/waschmaschine.webp", "foto/kuehlschrank.webp", "foto/staubsauger.webp", "foto/spuelmaschine.webp", "foto/fahrrad.webp", "foto/handy.webp", "foto/laptop.webp", "foto/wasserhahn.webp", "foto/moebel.webp", "foto/kleidung.webp"];
 
