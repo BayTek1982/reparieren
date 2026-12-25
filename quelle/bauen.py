@@ -4,10 +4,10 @@ import base64
 from pathlib import Path
 H=Path(__file__).parent
 lies=lambda n:(H/n).read_text(encoding="utf-8")
-T="Reparieren statt Wegwerfen"; D="Fehler finden und einfach selbst reparieren: 10 Geräte, einfache Fragen, Zeichnungen Schritt für Schritt, deine Rechte und Repair-Cafés."
+T="Reparieren statt Wegwerfen"; D="Fehler finden und einfach selbst reparieren: 25 Themen vom Handy bis zum Heizkörper, einfache Fragen, Zeichnungen Schritt für Schritt, deine Rechte und Repair-Cafés."
 foto=sorted((H.parent/"foto").glob("*.webp"))
 fotos=lambda eingebettet:"const FOTO={"+",".join(f'{f.stem}:"'+("data:image/webp;base64,"+base64.b64encode(f.read_bytes()).decode() if eingebettet else "foto/"+f.name)+'"' for f in foto)+"};\n"
-js="\n".join(lies(n) for n in("bilder.js","daten.js","anleitungen.js","wissen.js","app.js"))
+js="\n".join(lies(n) for n in("bilder.js","daten.js","anleitungen.js","wissen.js","paket0.js","paket1.js","paket2.js","paket3.js","app.js"))
 def seite(kopf,stil,fuss,eingebettet=False):
     return f'''<!DOCTYPE html>
 <html lang="de">

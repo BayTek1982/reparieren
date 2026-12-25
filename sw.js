@@ -1,8 +1,9 @@
 // Reparieren statt Wegwerfen – Service Worker: zuerst Netz, ohne Netz aus dem Zwischenspeicher.
 // Bei jeder neuen Fassung die Zahl erhöhen.
-const CACHE = "reparieren-v3";
+const CACHE = "reparieren-v4";
 const DATEIEN = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "schrift/inter.woff2", "schrift/jetbrains-mono.woff2", "kompass-start.js", "kompass-farben.js",
-  "foto/waschmaschine.webp", "foto/kuehlschrank.webp", "foto/staubsauger.webp", "foto/spuelmaschine.webp", "foto/fahrrad.webp", "foto/handy.webp", "foto/laptop.webp", "foto/wasserhahn.webp", "foto/moebel.webp", "foto/kleidung.webp"];
+  "foto/waschmaschine.webp", "foto/kuehlschrank.webp", "foto/staubsauger.webp", "foto/spuelmaschine.webp", "foto/fahrrad.webp", "foto/handy.webp", "foto/laptop.webp", "foto/wasserhahn.webp", "foto/moebel.webp", "foto/kleidung.webp",
+  "foto/trockner.webp", "foto/kaffeemaschine.webp", "foto/backofen.webp", "foto/toilette.webp", "foto/abfluss.webp", "foto/fenster.webp", "foto/heizung.webp", "foto/wand.webp", "foto/rollladen.webp", "foto/garten.webp", "foto/fernseher.webp", "foto/drucker.webp", "foto/wlan.webp", "foto/konsole.webp", "foto/schuhe.webp"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)).then(() => self.skipWaiting()));
