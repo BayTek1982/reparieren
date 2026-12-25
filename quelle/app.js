@@ -58,7 +58,7 @@ function start(){
 const WORT={waschmaschine:"wäsche",trockner:"wäschetrockner",spuelmaschine:"geschirrspüler spülmaschine",kuehlschrank:"gefrierschrank tiefkühler",backofen:"herd ofen kochfeld ceran induktion",kaffeemaschine:"kaffeevollautomat espresso",staubsauger:"sauger",wasserhahn:"armatur spüle waschbecken",toilette:"wc klo spülkasten",abfluss:"rohr verstopft bad badewanne duschkopf",moebel:"schrank stuhl tisch regal kommode",fenster:"tür haustür schloss",heizung:"heizung radiator thermostat",wand:"loch tapete laminat parkett schimmel decke",rollladen:"rollo jalousie",garten:"mäher rasen gartenschere",handy:"smartphone telefon iphone android",laptop:"computer notebook pc",fernseher:"tv fernsehen",wlan:"internet wifi netz",konsole:"controller gamepad playstation xbox switch",fahrrad:"rad bike e-bike",kleidung:"hose jacke hemd socke nähen",schuhe:"stiefel tasche leder",drucker:"scanner tinte toner"};
 function suche(t){t=t.trim().toLowerCase();if(t.length<2)return "";const w=t.split(/\s+/);
  const a=[...PROBLEME.map(p=>["p-"+p.id,p.t,G[p.g].n,G[p.g].n+" "+WORT[p.g]+" "+p.t+" "+JSON.stringify(p.f)]),...Object.keys(LOES).map(k=>["l-"+k,LOES[k].t,"Anleitung · "+G[LOES[k].g].n,LOES[k].t+" "+LOES[k].u+" "+G[LOES[k].g].n+" "+WORT[LOES[k].g]])]
-  .filter(x=>w.every(y=>x[3].toLowerCase().includes(y))).slice(0,9);
+  .filter(x=>w.every(y=>x[3].toLowerCase().includes(y))).map(x=>[x,w.filter(y=>x[1].toLowerCase().includes(y)).length]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,9);
  return a.length?a.map(x=>`<a href="#${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></a>`).join(""):`<p>Nichts gefunden. Wähle unten dein Gerät.</p>`}
 
 function geraet(id){const g=G[id];
