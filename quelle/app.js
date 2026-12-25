@@ -54,8 +54,10 @@ function start(){
   .map(k=>`<a class="k klein" href="#${k[0]}" style="--acc:var(--${k[2]})">${sym(k[1])}<span class="kn">${k[3]}</span><span class="kd">${k[4]}</span></a>`).join("")}</div>
  <p class="fuss">Diese App hilft bei einfachen Arbeiten. Sie ersetzt keine Fachleute. Preise und Zeiten sind grobe Schätzungen. Bei Unsicherheit: aufhören und fragen.</p>`}
 
+/* andere Wörter, nach denen Leute suchen */
+const WORT={waschmaschine:"wäsche",trockner:"wäschetrockner",spuelmaschine:"geschirrspüler spülmaschine",kuehlschrank:"gefrierschrank tiefkühler",backofen:"herd ofen kochfeld ceran induktion",kaffeemaschine:"kaffeevollautomat espresso",staubsauger:"sauger",wasserhahn:"armatur spüle waschbecken",toilette:"wc klo spülkasten",abfluss:"rohr verstopft bad badewanne duschkopf",moebel:"schrank stuhl tisch regal kommode",fenster:"tür haustür schloss",heizung:"heizung radiator thermostat",wand:"loch tapete laminat parkett schimmel decke",rollladen:"rollo jalousie",garten:"mäher rasen gartenschere",handy:"smartphone telefon iphone android",laptop:"computer notebook pc",fernseher:"tv fernsehen",wlan:"internet wifi netz",konsole:"controller gamepad playstation xbox switch",fahrrad:"rad bike e-bike",kleidung:"hose jacke hemd socke nähen",schuhe:"stiefel tasche leder",drucker:"scanner tinte toner"};
 function suche(t){t=t.trim().toLowerCase();if(t.length<2)return "";const w=t.split(/\s+/);
- const a=[...PROBLEME.map(p=>["p-"+p.id,p.t,G[p.g].n,G[p.g].n+" "+p.t+" "+JSON.stringify(p.f)]),...Object.keys(LOES).map(k=>["l-"+k,LOES[k].t,"Anleitung · "+G[LOES[k].g].n,LOES[k].t+" "+LOES[k].u+" "+G[LOES[k].g].n])]
+ const a=[...PROBLEME.map(p=>["p-"+p.id,p.t,G[p.g].n,G[p.g].n+" "+WORT[p.g]+" "+p.t+" "+JSON.stringify(p.f)]),...Object.keys(LOES).map(k=>["l-"+k,LOES[k].t,"Anleitung · "+G[LOES[k].g].n,LOES[k].t+" "+LOES[k].u+" "+G[LOES[k].g].n+" "+WORT[LOES[k].g]])]
   .filter(x=>w.every(y=>x[3].toLowerCase().includes(y))).slice(0,9);
  return a.length?a.map(x=>`<a href="#${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></a>`).join(""):`<p>Nichts gefunden. Wähle unten dein Gerät.</p>`}
 
@@ -200,7 +202,7 @@ function seite(){const el=$("#leiste"),h=location.hash.slice(1),alt=$("#ssuch")?
  /* aufklappen: von Hand geöffnete Geräte merken, das aktuelle Gerät öffnet sich von selbst, bei der Suche ist alles offen */
  const jetzt=h.startsWith("g-")?h.slice(2):h.startsWith("p-")&&P[h.slice(2)]?P[h.slice(2)].g:h.startsWith("l-")&&LOES[h.slice(2)]?LOES[h.slice(2)].g:null;
  if(jetzt&&seite.h!==h)offen.add(jetzt);seite.h=h;
- const f=()=>{const t=$("#ssuch").value.trim().toLowerCase();$("#sl").innerHTML=GRUPPEN.map(x=>{const y=x.g.map(id=>G[id]).map(g=>{const a=anl(g.id).filter(k=>!t||(LOES[k].t+" "+LOES[k].u+" "+g.n).toLowerCase().includes(t));if(!a.length)return "";const o=!!t||offen.has(g.id);
+ const f=()=>{const t=$("#ssuch").value.trim().toLowerCase();$("#sl").innerHTML=GRUPPEN.map(x=>{const y=x.g.map(id=>G[id]).map(g=>{const a=anl(g.id).filter(k=>!t||(LOES[k].t+" "+LOES[k].u+" "+g.n+" "+WORT[g.id]).toLowerCase().includes(t));if(!a.length)return "";const o=!!t||offen.has(g.id);
   return `<div class="grp ${o?"auf":""}" style="--acc:var(--${g.f})"><button class="bh" data-auf="${g.id}" aria-expanded="${o}" aria-controls="gr-${g.id}">${FOTO[g.id]?ding(g.id,"mini2"):""}<span>${g.n}</span><i class="anz">${a.length}</i><i class="pf2" aria-hidden="true">›</i></button><div id="gr-${g.id}" ${o?"":"hidden"}><a class="sl start ${h==="g-"+g.id?"an":""}" href="#g-${g.id}"><span>Fehlersuche starten</span></a>${a.map(k=>`<a class="sl ${h==="l-"+k?"an":""}" href="#l-${k}"><span>${LOES[k].t}</span>${S.ges.includes(k)?"<i>✓</i>":""}</a>`).join("")}</div></div>`}).join("");return y?`<div class="gt">${x.n}</div>`+y:""}).join("")||'<p class="mini">Nichts gefunden.</p>';
   $$("[data-auf]",el).forEach(b=>b.onclick=()=>{const z=b.nextElementSibling,o=z.hidden;z.hidden=!o;b.setAttribute("aria-expanded",o);b.parentNode.classList.toggle("auf",o);if(!t){o?offen.add(b.dataset.auf):offen.delete(b.dataset.auf)}})};
  $("#ssuch").oninput=f;f()}
